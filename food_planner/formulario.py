@@ -33,6 +33,12 @@ class Formulario:
         self.electrodomesticos = set(self.electrodomesticos)
         self.alergias = {normalizar(a).replace(" ", "_") for a in self.alergias}
         self.basicos_en_casa = set(self.basicos_en_casa)
+        if not self.dias:
+            raise ValueError("Elegí al menos un día.")
+        if not self.comidas:
+            raise ValueError("Elegí almuerzo, cena o las dos.")
+        if not self.supermercados:
+            raise ValueError("Elegí al menos un súper.")
         if self.presupuesto <= 0:
             raise ValueError("El presupuesto tiene que ser mayor a cero.")
         if self.personas < 1:

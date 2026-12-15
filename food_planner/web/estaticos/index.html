@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f6f4a">
+  <title>Food Planner</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>Food Planner</h1>
+      <p>Decinos cuánta plata tenés y con qué cocinás. Te armamos el menú de la semana, la lista de compras y las recetas paso a paso.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <form id="formulario" novalidate>
+      <fieldset class="tarjeta">
+        <legend>Plata y personas</legend>
+        <div class="fila-campos">
+          <label class="campo">
+            <span>Presupuesto para la semana</span>
+            <span class="con-prefijo"><span aria-hidden="true">$</span>
+              <input type="number" name="presupuesto" inputmode="numeric" min="1" step="1" placeholder="Ej: 40000" required>
+            </span>
+          </label>
+          <label class="campo campo-chico">
+            <span>Para cuántas personas</span>
+            <input type="number" name="personas" inputmode="numeric" min="1" max="20" step="1" value="1" required>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Qué días querés cocinar</legend>
+        <div class="atajos">
+          <button type="button" class="atajo" data-dias="lunes,martes,miercoles,jueves,viernes">Lunes a viernes</button>
+          <button type="button" class="atajo" data-dias="lunes,martes,miercoles,jueves,viernes,sabado,domingo">Toda la semana</button>
+        </div>
+        <div class="opciones" id="dias"></div>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Qué comidas</legend>
+        <div class="opciones" id="comidas"></div>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Con qué cocinás</legend>
+        <div class="opciones" id="electrodomesticos"></div>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Comida fit</legend>
+        <label class="interruptor">
+          <input type="checkbox" name="fit">
+          <span>Quiero solo recetas fit</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Alergias</legend>
+        <div class="opciones" id="alergias"></div>
+        <label class="campo">
+          <span>¿Otra? Escribila (si son varias, separalas con comas)</span>
+          <input type="text" name="otras_alergias" placeholder="Ej: kiwi, sésamo" autocomplete="off">
+        </label>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Lo que no te gusta</legend>
+        <label class="campo">
+          <span>Separalo con comas</span>
+          <input type="text" name="no_le_gusta" placeholder="Ej: cebolla, morrón" autocomplete="off">
+        </label>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Qué tenés en casa</legend>
+        <p class="ayuda">Tildá lo que ya tenés. Lo que no tildes va a la lista de compras.</p>
+        <div class="opciones" id="basicos"></div>
+      </fieldset>
+
+      <fieldset class="tarjeta">
+        <legend>Dónde querés comprar</legend>
+        <div class="opciones" id="supermercados"></div>
+      </fieldset>
+
+      <p class="error" id="error-formulario" role="alert" hidden></p>
+      <button type="submit" class="boton-principal" id="enviar">Armar mi semana</button>
+    </form>
+
+    <section id="cargando" class="tarjeta cargando" hidden aria-live="polite">
+      <div class="ruedita" aria-hidden="true"></div>
+      <p><strong>Buscando precios en el súper…</strong></p>
+      <p class="ayuda">La primera vez puede tardar un minuto.</p>
+    </section>
+
+    <section id="resultado" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="pie contenedor">
+    <p>Los precios son de las páginas de los súper para Palermo (CABA) y pueden cambiar.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

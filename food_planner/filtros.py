@@ -35,7 +35,7 @@ def no_es_fit(receta, quiere_fit):
     return "no es fit" if quiere_fit and not receta["fit"] else None
 
 
-def _prohibido(ingrediente, formulario):
+def motivo_prohibido(ingrediente, formulario):
     """Por qué el usuario no puede o no quiere este ingrediente, o None."""
     alergenos = set(ingrediente["alergenos"]) & formulario.alergias
     if alergenos:
@@ -57,7 +57,7 @@ def adaptar_a_gustos_y_alergias(receta, formulario):
     """
     avisos, quedan = [], []
     for ingrediente in receta["ingredientes"]:
-        motivo = _prohibido(ingrediente, formulario)
+        motivo = motivo_prohibido(ingrediente, formulario)
         if motivo is None:
             quedan.append(ingrediente)
         elif ingrediente.get("opcional"):

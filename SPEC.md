@@ -46,6 +46,18 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
    - Por defecto, todo se compra en un solo súper: el que sale más barato en total. La compra se divide entre súper solo si así se ahorran más de $3.000. Si no se divide y dividir igual ahorraría algo, se muestra "si también vas a <súper> ahorrás $X". Si ningún súper tiene todo, se divide.
 7. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar comidas desde el final de la semana, de a una, y armar el plan más barato posible para las que quedan, hasta entrar en el presupuesto. Nunca quedan huecos en el medio de la semana. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
 8. Si el usuario tiene alguna alergia, el plan muestra "revisá la etiqueta".
+9. Respuestas cuando falta un producto: la app muestra cada receta que no entró por un faltante y pregunta qué hacer. Con las respuestas se vuelve a armar el plan:
+   - Buscarlo en el otro súper: se suma el otro súper de la versión 1 a la búsqueda (solo aparece si el usuario no los eligió a los dos).
+   - Reemplazarlo: el usuario elige el reemplazo de una lista de ingredientes de la base que se miden igual (gramos, mililitros o unidades), que en la base se usan en cantidades parecidas (entre un tercio y el triple; así no se ofrece cambiar papa por ajo) y que pasan sus filtros de alergias y lo que no le gusta. Se usa la misma cantidad y la receta suma al principio "donde diga X, usá Y".
+   - Sacar la receta: la receta no se vuelve a proponer.
+   La receta con el faltante resuelto puede entrar al menú como cualquier otra (si es de las más baratas).
+
+## Interfaz web (versión 1)
+- Un servidor en Python, solo con la biblioteca estándar, sirve una página y una API en la misma computadora.
+- Una sola pantalla con el formulario: presupuesto, días, comidas, personas, electrodomésticos, fit, alergias (con "otro"), lo que no le gusta, básicos que tiene en casa (casillas) y súper. Coto, Jumbo, Disco y Vea aparecen como "próximamente", sin poder elegirse.
+- Al enviar, muestra: los avisos ("revisá la etiqueta", si no alcanza), el menú de la semana, la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
+- Se tiene que ver bien en el celular.
+- Los precios consultados se guardan en memoria una hora, para que volver a armar el plan (por ejemplo, después de responder una pregunta) sea rápido. La fecha que se muestra es la de la consulta real.
 
 ## De dónde salen las recetas
 - Una base fija de recetas propia (archivo JSON), cada una con: ingredientes y cantidades por porción, electrodomésticos que necesita, alérgenos, si es fit, tiempo y paso a paso.
