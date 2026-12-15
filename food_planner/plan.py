@@ -150,6 +150,10 @@ def costo_por_porcion(receta, catalogo, formulario):
 
 # ---------------------------------------------------------------- resultado
 
+MAXIMO_POR_RECETA = 2        # Veces que se puede cocinar la misma receta en la semana.
+UMBRAL_PARA_DIVIDIR = 3000   # La compra se divide entre súper solo si ahorra más que esto.
+
+
 @dataclass
 class ItemCompra:
     ingrediente: str
@@ -178,6 +182,7 @@ class Plan:
     total: float
     ya_tenes: list            # Básicos que no se compran.
     sin_comida: list          # Comidas que quedaron sin receta.
+    aviso_compra: str = None  # Por ejemplo "Si también vas a Día ahorrás $1.200."
 
     def comida_de(self, comida):
         for c in self.cocciones:
@@ -191,7 +196,7 @@ class Recorte:
     """Sacar estas comidas ahorra `ahorro`. Puede ser más de una receta cuando comparten paquetes
     (sacar una sola no ahorra nada porque el paquete se compra igual)."""
     recetas: list             # Nombres de las recetas que se sacan.
-    comidas: list             # Comida que quedan sin cocinar.
+    comidas: list             # Comidas que quedan sin cocinar.
     ahorro: float
 
 
@@ -211,10 +216,33 @@ class Resultado:
         return max(0.0, self.total_sin_recortes - self.presupuesto)
 
 
-# ---------------------------------------------------------------- armado
+# ---------------------------------------------------------------- lista de compras
+
+@dataclass
+class ListaDeCompras:
+    items: list
+    total: float
+    ya_tenes: list
+    elegidos: dict            # {ingrediente: Producto o None}
+    aviso: str = None
+
+
+def _mejor_por_super(ingrediente, normal, seco, opciones):
+    """{súper: (costo, producto, paquetes, cantidad)} con la compra más barata de cada súper."""
+    mejores = {}
+    for producto in opciones:
+        compra = compra_minima(ingrediente, normal, seco, producto)
+        if not compra:
+            continue
+        paquetes, costo, cantidad = compra
+        unitario = precio_comparable(producto, ingrediente["unidad"], ingrediente.get("gramos_por_unidad")) or 0
+        actual = mejores.get(producto.supermercado)
+        if actual is None or (costo, unitario) < (actual[0], actual[4]):
+            mejores[producto.supermercado] = (costo, producto, paquetes, cantidad, unitario)
+    return mejores
+
 
 def _lista_de_compras(asignacion, catalogo, formulario):
-    """Devuelve (items, total, ya_tenes, elegidos {ingrediente: Producto o None})."""
     necesidades = {}   # nombre -> [ingrediente, normal, seco, recetas]
     for receta, grupo in asignacion:
         p = porciones(receta, formulario, grupo)
@@ -225,33 +253,64 @@ def _lista_de_compras(asignacion, catalogo, formulario):
             if receta["nombre"] not in n[3]:
                 n[3].append(receta["nombre"])
 
-    items, ya_tenes, elegidos = [], [], {}
+    ya_tenes, elegidos, a_comprar = [], {}, {}
     for nombre, (ingrediente, normal, seco, recetas) in necesidades.items():
         if ingrediente.get("basico") and nombre in formulario.basicos_en_casa:
             ya_tenes.append(nombre)
             continue
         opciones, _ = catalogo.opciones(ingrediente, formulario.alergias)
-        mejores = []
-        for producto in opciones:
-            compra = compra_minima(ingrediente, normal, seco, producto)
-            if compra:
-                paquetes, costo, cantidad = compra
-                unitario = precio_comparable(producto, ingrediente["unidad"], ingrediente.get("gramos_por_unidad"))
-                mejores.append((costo, unitario or 0, producto, paquetes, cantidad))
-        if not mejores:
+        mejores = _mejor_por_super(ingrediente, normal, seco, opciones)
+        if mejores:
+            a_comprar[nombre] = (ingrediente, recetas, mejores)
+        else:
             elegidos[nombre] = None
-            continue
-        costo, _, producto, paquetes, cantidad = min(mejores, key=lambda m: (m[0], m[1]))
+
+    def elegir(nombre, supermercado=None):
+        mejores = a_comprar[nombre][2]
+        if supermercado is None:
+            return min(mejores.values(), key=lambda m: (m[0], m[4]))
+        return mejores[supermercado]
+
+    # Todo en un solo súper (el más barato en total), salvo que dividir ahorre más que el umbral.
+    nombres_supers = [s.nombre for s in catalogo.supermercados]
+    dividido = sum(elegir(n)[0] for n in a_comprar)
+    en_uno = {s: sum(elegir(n, s)[0] for n in a_comprar) for s in nombres_supers
+              if all(s in a_comprar[n][2] for n in a_comprar)}
+    aviso = None
+    if en_uno:
+        principal = min(en_uno, key=lambda s: (en_uno[s], nombres_supers.index(s)))
+        ahorro = en_uno[principal] - dividido
+        if ahorro > UMBRAL_PARA_DIVIDIR:
+            supermercado = None
+            otros = sorted({elegir(n)[1].supermercado for n in a_comprar} - {principal})
+            todos = sorted({elegir(n)[1].supermercado for n in a_comprar})
+            aviso = (f"Dividimos la compra entre {' y '.join(todos)} porque ahorrás {pesos(ahorro)} "
+                     f"frente a comprar todo en {principal}.")
+        else:
+            supermercado = principal
+            if ahorro > 0.5:
+                otros = sorted({elegir(n)[1].supermercado for n in a_comprar} - {principal})
+                aviso = f"Si también vas a {' y '.join(otros)} ahorrás {pesos(ahorro)}."
+    else:
+        supermercado = None
+        if a_comprar and len(nombres_supers) > 1:
+            aviso = "Ningún súper tiene todo, así que la compra se divide."
+
+    items = []
+    for nombre, (ingrediente, recetas, _) in a_comprar.items():
+        costo, producto, paquetes, cantidad, _ = elegir(nombre, supermercado)
         elegidos[nombre] = producto
         items.append(ItemCompra(nombre, producto, paquetes, costo, cantidad, ingrediente["unidad"], recetas))
-    return items, sum(i.costo for i in items), ya_tenes, elegidos
+    return ListaDeCompras(items, sum(i.costo for i in items), ya_tenes, elegidos, aviso)
 
+
+# ---------------------------------------------------------------- armado
 
 def _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas):
-    items, total, ya_tenes, elegidos = _lista_de_compras(asignacion, catalogo, formulario)
+    lista = _lista_de_compras(asignacion, catalogo, formulario)
     cocciones = []
     for receta, grupo in asignacion:
-        adaptada = adaptar_receta(receta, elegidos)
+        adaptada = adaptar_receta(receta, lista.elegidos)
         p = porciones(receta, formulario, grupo)
         ingredientes = [dict(i, cantidad=i["cantidad"] * p) for i in adaptada.ingredientes]
         avisos = list(avisos_por_receta.get(receta["id"], [])) + adaptada.avisos
@@ -259,32 +318,42 @@ def _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas):
             avisos.append(f"Cociná para {p} porciones y guardá la mitad para {grupo[1]}.")
         cocciones.append(Coccion(receta, list(grupo), p, ingredientes, adaptada.pasos, avisos))
     cubiertas = {c for receta, grupo in asignacion for c in grupo}
-    return Plan(cocciones, items, total, ya_tenes, [c for c in comidas if c not in cubiertas])
+    return Plan(cocciones, lista.items, lista.total, lista.ya_tenes,
+                [c for c in comidas if c not in cubiertas], lista.aviso)
+
+
+def _veces(asignacion):
+    veces = {}
+    for receta, _ in asignacion:
+        veces[receta["id"]] = veces.get(receta["id"], 0) + 1
+    return veces
 
 
 def _asignar(grupos, candidatas):
-    """Elige una receta por grupo: la más barata, sin repetir mientras haya otras."""
-    asignacion, usadas, anterior = [], set(), None
+    """Elige una receta por grupo: la más barata, sin repetir mientras haya otras y
+    nunca más de MAXIMO_POR_RECETA veces la misma."""
+    asignacion, veces, anterior = [], {}, None
     pendientes = list(grupos)
     while pendientes:
         grupo = pendientes.pop(0)
-        posibles = [r for r in candidatas if puede_cubrir(r, grupo)]
+        posibles = [r for r in candidatas if puede_cubrir(r, grupo) and veces.get(r["id"], 0) < MAXIMO_POR_RECETA]
         if not posibles:
-            if len(grupo) == 2:   # Ninguna aguanta: se cocina cada comida por separado.
+            if len(grupo) == 2:   # Se prueba cocinar cada comida por separado.
                 pendientes[0:0] = [[grupo[0]], [grupo[1]]]
-            continue
-        nuevas = [r for r in posibles if r["id"] not in usadas]
+            continue              # Si no, esa comida queda sin receta.
+        nuevas = [r for r in posibles if r["id"] not in veces]
         distintas = [r for r in posibles if r["id"] != anterior]
         receta = (nuevas or distintas or posibles)[0]
         asignacion.append((receta, grupo))
-        usadas.add(receta["id"])
+        veces[receta["id"]] = veces.get(receta["id"], 0) + 1
         anterior = receta["id"]
     return asignacion
 
 
 def _abaratar(asignacion, candidatas, total_de, presupuesto):
-    """Mientras no alcance, cambia la receta que más baja el total por otra que pueda cubrir esas comidas.
-    Para apenas entra en el presupuesto (así se cambia lo menos posible) o cuando ya no puede bajar más."""
+    """Mientras no alcance, cambia la receta que más baja el total por otra que pueda cubrir esas comidas
+    (sin pasar de MAXIMO_POR_RECETA veces la misma). Para apenas entra en el presupuesto o cuando
+    ya no puede bajar más."""
     total = total_de(asignacion)
     while total > presupuesto:
         mejor = None
@@ -297,6 +366,8 @@ def _abaratar(asignacion, candidatas, total_de, presupuesto):
                     cambios.append([(r, [grupo[0]]), (r, [grupo[1]])])
                 for cambio in cambios:
                     prueba = asignacion[:i] + cambio + asignacion[i + 1:]
+                    if max(_veces(prueba).values()) > MAXIMO_POR_RECETA:
+                        continue
                     t = total_de(prueba)
                     if t < total - 0.01 and (mejor is None or t < mejor[0]):
                         mejor = (t, prueba)
@@ -332,35 +403,39 @@ def armar_plan(recetas, formulario, catalogo):
     candidatas.sort(key=lambda r: (costos[r["id"]], r["id"]))
 
     def total_de(asignacion):
-        return _lista_de_compras(asignacion, catalogo, formulario)[1]
+        return _lista_de_compras(asignacion, catalogo, formulario).total
 
     if not candidatas:
         avisos.append("No hay recetas que cumplan con todo lo que elegiste y tengan todos sus productos en el súper.")
         plan = Plan([], [], 0.0, [], comidas)
         return Resultado(formulario.presupuesto, plan, True, 0.0, [], con_faltantes, descartadas, avisos)
 
-    asignacion = _asignar(agrupar_de_a_dos(comidas), candidatas)
-    asignacion, total = _abaratar(asignacion, candidatas, total_de, formulario.presupuesto)
+    def mejor_para(primeras):
+        """El plan más barato posible para las primeras comidas de la semana."""
+        asignacion = _asignar(agrupar_de_a_dos(primeras), candidatas)
+        return _abaratar(asignacion, candidatas, total_de, formulario.presupuesto)
+
+    asignacion, total = mejor_para(comidas)
+    if sum(len(g) for _, g in asignacion) < len(comidas):
+        avisos.append(f"No hay suficientes recetas distintas para todas las comidas (cada receta se cocina "
+                      f"como máximo {MAXIMO_POR_RECETA} veces por semana).")
     total_sin_recortes = total
 
-    # Si igual no alcanza, se proponen recortes: sacar las comidas que más ahorran hasta entrar.
-    recortes, pendientes, ahorro_pendiente = [], [], 0.0
-    while total > formulario.presupuesto and asignacion:
-        opciones = []
-        for i, (receta, grupo) in enumerate(asignacion):
-            resto = asignacion[:i] + asignacion[i + 1:]
-            # Si ninguna ahorra por sí sola, se saca primero la que más gasta. Si empatan,
-            # la más tarde en la semana, para que el principio de la semana quede cubierto.
-            estimado = costos[receta["id"]] * porciones(receta, formulario, grupo)
-            opciones.append((round(total - total_de(resto), 2), estimado, i, resto))
-        ahorro, _, i, resto = max(opciones, key=lambda o: o[:3])
-        pendientes.append(asignacion[i])
-        ahorro_pendiente += ahorro
-        asignacion, total = resto, total_de(resto)
-        if ahorro_pendiente > 0.01:
-            recortes.append(Recorte([r["nombre"] for r, _ in pendientes],
-                                    [c for _, grupo in pendientes for c in grupo], ahorro_pendiente))
-            pendientes, ahorro_pendiente = [], 0.0
+    # Si igual no alcanza, se recorta desde el final de la semana: se arma el mejor plan para
+    # las primeras comidas, sacando de a una desde la última, hasta que entra. Nunca quedan huecos.
+    recortes = []
+    if total > formulario.presupuesto:
+        completa = asignacion
+        for cuantas in range(len(comidas) - 1, -1, -1):
+            asignacion, total = mejor_para(comidas[:cuantas]) if cuantas else ([], 0.0)
+            if total <= formulario.presupuesto:
+                break
+        sacadas = comidas[cuantas:]
+        recetas_sacadas = []
+        for receta, grupo in completa:
+            if any(c in sacadas for c in grupo) and receta["nombre"] not in recetas_sacadas:
+                recetas_sacadas.append(receta["nombre"])
+        recortes.append(Recorte(recetas_sacadas, sacadas, total_sin_recortes - total))
 
     plan = _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas)
     assert plan.total <= formulario.presupuesto + 1e-6

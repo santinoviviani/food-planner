@@ -50,12 +50,14 @@ def texto_resultado(r):
     if plan.ya_tenes:
         lineas.append(f"  Ya tenés en casa: {', '.join(plan.ya_tenes)}")
     lineas.append(f"  TOTAL: {pesos(plan.total)} de {pesos(r.presupuesto)} (te sobran {pesos(r.presupuesto - plan.total)})")
+    if plan.aviso_compra:
+        lineas.append(f"  {plan.aviso_compra}")
 
     if r.recortes:
         lineas += ["", f"NO ALCANZA: faltan {pesos(r.falta)} para la semana completa ({pesos(r.total_sin_recortes)})."]
-        lineas.append("Para entrar en el presupuesto, proponemos sacar:")
+        lineas.append("Para entrar en el presupuesto, proponemos sacar los últimos días:")
         for x in r.recortes:
-            lineas.append(f"  - {' y '.join(x.recetas)} ({', '.join(map(str, x.comidas))}): ahorrás {pesos(x.ahorro)}")
+            lineas.append(f"  - {', '.join(map(str, x.comidas))}: el resto de la semana se reorganiza y ahorrás {pesos(x.ahorro)}")
 
     if r.recetas_con_faltantes:
         lineas += ["", "RECETAS QUE NO ENTRARON PORQUE FALTA ALGO (¿querés buscarlo en otro súper, reemplazarlo o dejarla afuera?):"]

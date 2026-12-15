@@ -37,13 +37,14 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
    - Fit: si quiere comida fit, solo entran recetas fit.
    - Si a la receta le falta en el súper un producto obligatorio, no se elige sola: queda en una lista de "recetas con faltantes" para preguntarle al usuario.
 3. Cocinar una vez, comer dos: cada vez que se cocina, la comida alcanza para esa comida y la siguiente, si la receta aguanta en la heladera los días que hay entre las dos (`dias_heladera`). Máximo dos comidas por vez.
-4. Elección de recetas: primero las más baratas por porción, sin repetir mientras haya recetas distintas para elegir.
+4. Elección de recetas: primero las más baratas por porción, sin repetir mientras haya recetas distintas para elegir. Una misma receta se cocina como máximo 2 veces por semana, también cuando no alcanza la plata. Si no hay suficientes recetas distintas, las comidas que faltan quedan sin receta y se avisa.
 5. Porciones: personas × comidas que cubre. Si la receta se hace por tanda (por ejemplo una tarta de 4), se redondea para arriba a tandas enteras.
 6. Lista de compras:
    - Se suman las cantidades de cada ingrediente en todo el menú.
    - Los básicos que el usuario tildó como que tiene no se compran.
-   - Se compran paquetes enteros. Entre los productos que coinciden con el ingrediente en los súper elegidos, se compra el que cuesta menos en total para la cantidad que hace falta (así no se compra un maple de 30 huevos si hacen falta 4). En la lista figura el súper de cada producto.
-7. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar las comidas que más ahorran hasta entrar en el presupuesto. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
+   - Se compran paquetes enteros. Entre los productos que coinciden con el ingrediente, se compra el que cuesta menos en total para la cantidad que hace falta (así no se compra un maple de 30 huevos si hacen falta 4). En la lista figura el súper de cada producto.
+   - Por defecto, todo se compra en un solo súper: el que sale más barato en total. La compra se divide entre súper solo si así se ahorran más de $3.000. Si no se divide y dividir igual ahorraría algo, se muestra "si también vas a <súper> ahorrás $X". Si ningún súper tiene todo, se divide.
+7. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar comidas desde el final de la semana, de a una, y armar el plan más barato posible para las que quedan, hasta entrar en el presupuesto. Nunca quedan huecos en el medio de la semana. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
 8. Si el usuario tiene alguna alergia, el plan muestra "revisá la etiqueta".
 
 ## De dónde salen las recetas

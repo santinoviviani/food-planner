@@ -224,6 +224,99 @@ class TestPresupuesto(unittest.TestCase):
                         self.assertEqual(r.plan.total, sum(i.costo for i in r.plan.lista))
 
 
+def dos_supers(precios_carrefour, precios_dia):
+    """Cada súper con arroz y fideos a los precios dados (paquetes de 1 kg)."""
+    def productos(precios, supermercado):
+        return {t: [producto(f"{t.capitalize()} {supermercado} 1 kg", precio, 1000, supermercado=supermercado)]
+                for t, precio in precios.items()}
+    return catalogo(SuperFalso("Carrefour", productos(precios_carrefour, "Carrefour")),
+                    SuperFalso("Día", productos(precios_dia, "Día")))
+
+
+ARROZ_Y_FIDEOS = receta("mezcla", [ing("arroz", 100), ing("fideos", 100)])
+AMBOS = dict(supermercados=["Carrefour", "Día"])
+
+
+class TestUnSoloSuper(unittest.TestCase):
+    def test_todo_en_el_mas_barato_si_dividir_ahorra_poco(self):
+        # Carrefour: 5.000 + 3.000 = 8.000. Día: 4.000 + 5.000 = 9.000. Dividido: 4.000 + 3.000 = 7.000.
+        r = armar_plan([ARROZ_Y_FIDEOS], formulario(**AMBOS), dos_supers({"arroz": 5000, "fideos": 3000},
+                                                                          {"arroz": 4000, "fideos": 5000}))
+        self.assertEqual({i.producto.supermercado for i in r.plan.lista}, {"Carrefour"})
+        self.assertEqual(r.plan.total, 8000)
+        self.assertEqual(r.plan.aviso_compra, "Si también vas a Día ahorrás $1.000.")
+
+    def test_divide_si_ahorra_mas_de_3000(self):
+        # Carrefour: 9.000 + 1.000 = 10.000. Día: 2.000 + 6.000 = 8.000. Dividido: 2.000 + 1.000 = 3.000.
+        r = armar_plan([ARROZ_Y_FIDEOS], formulario(**AMBOS), dos_supers({"arroz": 9000, "fideos": 1000},
+                                                                          {"arroz": 2000, "fideos": 6000}))
+        self.assertEqual({i.ingrediente: i.producto.supermercado for i in r.plan.lista},
+                         {"arroz": "Día", "fideos": "Carrefour"})
+        self.assertEqual(r.plan.total, 3000)
+        self.assertEqual(r.plan.aviso_compra,
+                         "Dividimos la compra entre Carrefour y Día porque ahorrás $5.000 frente a comprar todo en Día.")
+
+    def test_ahorro_justo_de_3000_no_divide(self):
+        # Carrefour: 4.000 + 4.000 = 8.000. Día: 1.000 + 9.000 = 10.000. Dividido: 1.000 + 4.000 = 5.000.
+        r = armar_plan([ARROZ_Y_FIDEOS], formulario(**AMBOS), dos_supers({"arroz": 4000, "fideos": 4000},
+                                                                          {"arroz": 1000, "fideos": 9000}))
+        self.assertEqual({i.producto.supermercado for i in r.plan.lista}, {"Carrefour"})
+        self.assertEqual(r.plan.aviso_compra, "Si también vas a Día ahorrás $3.000.")
+
+    def test_sin_ahorro_no_hay_aviso(self):
+        r = armar_plan([ARROZ_Y_FIDEOS], formulario(**AMBOS), dos_supers({"arroz": 1000, "fideos": 1000},
+                                                                          {"arroz": 2000, "fideos": 2000}))
+        self.assertIsNone(r.plan.aviso_compra)
+
+    def test_si_ningun_super_tiene_todo_se_divide(self):
+        r = armar_plan([ARROZ_Y_FIDEOS], formulario(**AMBOS), dos_supers({"arroz": 1000}, {"fideos": 1000}))
+        self.assertEqual({i.producto.supermercado for i in r.plan.lista}, {"Carrefour", "Día"})
+        self.assertIn("Ningún súper tiene todo", r.plan.aviso_compra)
+
+
+class TestRepeticiones(unittest.TestCase):
+    def test_una_receta_como_maximo_dos_veces(self):
+        # 6 cenas y una sola receta que rinde dos: 3 cocciones harían falta, pero se cocina 2 veces.
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"])
+        r = armar_plan([ARROZ], f, catalogo())
+        self.assertEqual(len(r.plan.cocciones), 2)
+        self.assertEqual(r.plan.sin_comida, [Comida("viernes", "cena"), Comida("sabado", "cena")])
+        self.assertTrue(any("como máximo 2 veces" in a for a in r.avisos))
+
+    def test_tampoco_repite_mas_de_dos_cuando_no_alcanza(self):
+        # La carne es cara; el arroz no aguanta en la heladera. Abaratando, el arroz no puede pasar de 2.
+        arroz = receta("arroz", [ing("arroz", 100)], dias_heladera=0)
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves"], presupuesto=2000)
+        r = armar_plan([CARA, receta("carne2", [ing("carne", 200)]), arroz], f, catalogo())
+        veces = {}
+        for c in r.plan.cocciones:
+            veces[c.receta["id"]] = veces.get(c.receta["id"], 0) + 1
+        self.assertLessEqual(max(veces.values()), 2)
+        for x in r.recortes:
+            self.assertTrue(x.recetas)
+        self.assertLessEqual(r.plan.total, 2000)
+
+
+class TestRecortesDesdeElFinal(unittest.TestCase):
+    def test_sacan_los_ultimos_dias_sin_huecos(self):
+        dias = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado"]
+        recetas = [receta("carne", [ing("carne", 250)]), receta("arroz", [ing("arroz", 300)]),
+                   receta("fideos", [ing("fideos", 500)])]
+        for presupuesto in (1000, 2000, 5000, 9500, 11000, 20000):
+            with self.subTest(presupuesto=presupuesto):
+                f = formulario(dias=dias, presupuesto=presupuesto)
+                r = armar_plan(recetas, f, catalogo())
+                cubiertas = [c for c in [Comida(d, "cena") for d in dias] if r.plan.comida_de(c)]
+                # Las comidas con receta son siempre las primeras de la semana.
+                self.assertEqual(cubiertas, [Comida(d, "cena") for d in dias[:len(cubiertas)]])
+                self.assertLessEqual(r.plan.total, presupuesto)
+                if r.recortes:
+                    recortadas = [c for x in r.recortes for c in x.comidas]
+                    self.assertEqual(recortadas, [Comida(d, "cena") for d in dias[len(cubiertas):]])
+                    self.assertGreater(r.recortes[0].ahorro, 0)
+                    self.assertEqual(r.recortes[0].ahorro, r.total_sin_recortes - r.plan.total)
+
+
 class SuperDeTodo:
     """Tiene cualquier producto que se busque, en paquetes de 1 kg, 1 l y 12 unidades."""
     nombre = "Carrefour"
