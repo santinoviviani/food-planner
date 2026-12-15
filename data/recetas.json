@@ -12,6 +12,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
@@ -41,6 +42,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
@@ -73,6 +75,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
@@ -103,6 +106,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos medianos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
@@ -132,6 +136,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 50, "unidad": "g", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -162,6 +167,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
@@ -191,6 +197,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
@@ -221,6 +228,7 @@
       "porciones_por_tanda": 4,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 120, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
@@ -251,6 +259,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -280,6 +289,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "alergenos": []},
@@ -311,6 +321,7 @@
       "porciones_por_tanda": 2,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para la tortilla entera", "alergenos": ["huevo"]},
@@ -339,6 +350,7 @@
       "dias_heladera": 3,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
@@ -369,6 +381,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 120, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 50, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
         {"nombre": "batata", "busqueda": "batata", "cantidad": 120, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
@@ -401,6 +414,7 @@
       "porciones_por_tanda": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "1 huevo alcanza para 2 porciones", "alergenos": ["huevo"]},
@@ -430,6 +444,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -458,6 +473,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "batata", "busqueda": "batata", "cantidad": 150, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 120, "unidad": "g", "como_se_mide": "un zapallito grande", "alergenos": []},
@@ -488,6 +504,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 60, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "avena", "busqueda": "avena", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"], "nota_alergenos": "La avena casi siempre tiene trazas de trigo. Se marca por las dudas."},
@@ -519,6 +536,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -545,6 +563,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 50, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
@@ -575,6 +594,7 @@
       "porciones_por_tanda": 2,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para el budín entero", "alergenos": ["huevo"]},
@@ -603,6 +623,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 1,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
@@ -633,6 +654,7 @@
       "porciones_por_tanda": 4,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -665,6 +687,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
@@ -697,6 +720,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
@@ -727,6 +751,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -755,6 +780,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -781,6 +807,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 70, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 60, "unidad": "g", "alergenos": []},
@@ -813,6 +840,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 50, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 50, "unidad": "g", "alergenos": []},
@@ -844,6 +872,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
@@ -872,6 +901,7 @@
       "dias_heladera": 0,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -900,6 +930,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
@@ -928,6 +959,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -957,6 +989,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -989,6 +1022,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -1020,6 +1054,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -1050,6 +1085,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
@@ -1080,6 +1116,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 1,
+      "guarnicion": "verduras",
       "ingredientes": [
         {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
@@ -1108,6 +1145,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -1136,6 +1174,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 200, "unidad": "g", "como_se_mide": "un pedazo de 200 g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -1163,6 +1202,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 180, "unidad": "g", "como_se_mide": "un pedazo de 180 g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -1194,6 +1234,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
@@ -1222,6 +1263,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 150, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -1253,6 +1295,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "crema de leche", "busqueda": "crema de leche", "cantidad": 60, "unidad": "ml", "como_se_mide": "un cuarto de cajita", "alergenos": ["lacteos"]},
@@ -1280,6 +1323,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "carré de cerdo", "busqueda": "carre de cerdo", "cantidad": 200, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
         {"nombre": "batata", "busqueda": "batata", "cantidad": 250, "unidad": "g", "como_se_mide": "una batata mediana", "alergenos": []},
@@ -1305,6 +1349,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
@@ -1332,6 +1377,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 120, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
@@ -1359,6 +1405,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "ñoquis", "busqueda": "ñoquis", "excluir": ["rellenos", "sorrentinos"], "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo"], "nota_alergenos": "Muchos ñoquis tienen huevo además de harina. Se marca por las dudas."},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
@@ -1388,6 +1435,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "ñoquis", "busqueda": "ñoquis", "excluir": ["rellenos", "sorrentinos"], "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo"], "nota_alergenos": "Muchos ñoquis tienen huevo además de harina. Se marca por las dudas."},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
@@ -1416,6 +1464,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "ravioles", "busqueda": "ravioles", "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo", "lacteos"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
@@ -1445,6 +1494,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 3,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 15, "unidad": "g", "como_se_mide": "una cucharada", "alergenos": ["lacteos"]},
@@ -1469,6 +1519,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 1,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de paquete", "alergenos": []},
@@ -1494,6 +1545,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "fideos",
       "ingredientes": [
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
@@ -1523,6 +1575,7 @@
       "porciones_por_tanda": 2,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 40, "unidad": "g", "como_se_mide": "cuatro cucharadas", "alergenos": ["gluten"]},
         {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
@@ -1557,6 +1610,7 @@
       "porciones_por_tanda": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 40, "unidad": "g", "como_se_mide": "cuatro cucharadas", "alergenos": ["gluten"]},
         {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
@@ -1593,6 +1647,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "acelga", "busqueda": "acelga", "cantidad": 150, "unidad": "g", "como_se_mide": "un atado chico", "alergenos": []},
@@ -1625,6 +1680,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones"], "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
@@ -1654,6 +1710,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "choclo cremoso", "busqueda": "choclo cremoso", "cantidad": 85, "unidad": "g", "como_se_mide": "un cuarto de lata", "alergenos": []},
@@ -1685,6 +1742,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "zapallo anco", "busqueda": "zapallo anco", "cantidad": 150, "unidad": "g", "como_se_mide": "una rodaja grande", "alergenos": []},
@@ -1714,6 +1772,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
@@ -1745,6 +1804,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 80, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
@@ -1777,6 +1837,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
@@ -1809,6 +1870,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
@@ -1840,6 +1902,7 @@
       "porciones_por_tanda": 4,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 45, "unidad": "g", "como_se_mide": "tres fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -1865,6 +1928,7 @@
       "porciones_por_tanda": 4,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "choclo cremoso", "busqueda": "choclo cremoso", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": []},
@@ -1894,6 +1958,7 @@
       "porciones_por_tanda": 2,
       "nivel": 1,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 125, "unidad": "g", "como_se_mide": "una taza", "alergenos": ["gluten"]},
         {"nombre": "levadura", "busqueda": "levadura", "excluir": ["nutricional", "cerveza"], "cantidad": 5, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": []},
@@ -1925,6 +1990,7 @@
       "porciones_por_tanda": 2,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 125, "unidad": "g", "como_se_mide": "una taza", "alergenos": ["gluten"]},
         {"nombre": "levadura", "busqueda": "levadura", "excluir": ["nutricional", "cerveza"], "cantidad": 5, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": []},
@@ -1955,6 +2021,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "matambre", "busqueda": "matambre", "excluir": ["pollo", "cerdo", "arrollado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un pedazo de 200 g", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
@@ -1980,6 +2047,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2012,6 +2080,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2040,6 +2109,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2073,6 +2143,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2101,6 +2172,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "hamburguesas de carne", "busqueda": "hamburguesas de carne", "excluir": ["pollo", "soja", "vegetal", "vegana", "lentejas", "pescado", "cerdo"], "cantidad": 2, "unidad": "un", "gramos_por_unidad": 80, "como_se_mide": "dos hamburguesas", "alergenos": ["soja"], "nota_alergenos": "Algunas hamburguesas compradas tienen soja. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -2128,6 +2200,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "hamburguesas de carne", "busqueda": "hamburguesas de carne", "excluir": ["pollo", "soja", "vegetal", "vegana", "lentejas", "pescado", "cerdo"], "cantidad": 2, "unidad": "un", "gramos_por_unidad": 80, "como_se_mide": "dos hamburguesas", "alergenos": ["soja"], "nota_alergenos": "Algunas hamburguesas compradas tienen soja. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -2152,6 +2225,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -2175,6 +2249,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
@@ -2203,6 +2278,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2231,6 +2307,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -2260,6 +2337,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 3,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 120, "unidad": "g", "como_se_mide": "un pedazo de 120 g", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
@@ -2289,6 +2367,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 180, "unidad": "g", "como_se_mide": "un pedazo de 180 g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -2318,6 +2397,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
@@ -2347,6 +2427,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 150, "unidad": "g", "como_se_mide": "un pedazo de 150 g", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
@@ -2375,6 +2456,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche"], "cantidad": 250, "unidad": "g", "como_se_mide": "una berenjena", "alergenos": []},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
@@ -2402,6 +2484,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "zapallito redondo", "busqueda": "zapallito redondo", "cantidad": 300, "unidad": "g", "como_se_mide": "dos zapallitos redondos", "alergenos": []},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
@@ -2430,6 +2513,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "papas",
       "ingredientes": [
         {"nombre": "carré de cerdo", "busqueda": "carre de cerdo", "cantidad": 200, "unidad": "g", "como_se_mide": "dos bifes", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -2456,6 +2540,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "arvejas", "busqueda": "arvejas", "cantidad": 60, "unidad": "g", "como_se_mide": "un quinto de lata", "alergenos": []},
@@ -2485,6 +2570,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
@@ -2514,6 +2600,7 @@
       "dias_heladera": 2,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "brócoli", "busqueda": "brocoli", "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
@@ -2541,6 +2628,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 150, "unidad": "g", "como_se_mide": "medio muslo grande", "alergenos": []},
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 40, "unidad": "g", "como_se_mide": "un puñado", "alergenos": ["gluten"]},
@@ -2568,6 +2656,7 @@
       "dias_heladera": 1,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
@@ -2593,6 +2682,7 @@
       "dias_heladera": 0,
       "nivel": 2,
       "popularidad": 3,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "papas pay", "busqueda": "papas pay", "cantidad": 60, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
@@ -2620,6 +2710,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "acelga", "busqueda": "acelga", "cantidad": 150, "unidad": "g", "como_se_mide": "un atado chico", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
@@ -2647,6 +2738,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche"], "cantidad": 200, "unidad": "g", "como_se_mide": "una berenjena chica", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -2675,6 +2767,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ensalada",
       "ingredientes": [
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
@@ -2702,6 +2795,7 @@
       "dias_heladera": 3,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "porotos", "busqueda": "porotos", "excluir": ["soja"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "chorizo parrillero", "busqueda": "chorizo parrillero", "cantidad": 0.5, "unidad": "un", "gramos_por_unidad": 100, "como_se_mide": "medio chorizo", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos chorizos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -2731,6 +2825,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
@@ -2758,6 +2853,7 @@
       "dias_heladera": 1,
       "nivel": 1,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 50, "unidad": "g", "como_se_mide": "un cubo de 4 cm", "alergenos": ["lacteos"]},
@@ -2781,6 +2877,7 @@
       "dias_heladera": 1,
       "nivel": 2,
       "popularidad": 2,
+      "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
@@ -2806,6 +2903,7 @@
       "dias_heladera": 2,
       "nivel": 2,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "cous cous", "busqueda": "cous cous", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
@@ -2832,6 +2930,7 @@
       "dias_heladera": 2,
       "nivel": 1,
       "popularidad": 1,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "cous cous", "busqueda": "cous cous", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
         {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
@@ -2858,6 +2957,7 @@
       "dias_heladera": 3,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "zapallo anco", "busqueda": "zapallo anco", "cantidad": 250, "unidad": "g", "como_se_mide": "un cuarto de calabaza", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
@@ -2885,6 +2985,7 @@
       "dias_heladera": 3,
       "nivel": 1,
       "popularidad": 2,
+      "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
@@ -2912,6 +3013,7 @@
       "dias_heladera": 3,
       "nivel": 3,
       "popularidad": 2,
+      "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},

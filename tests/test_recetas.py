@@ -32,6 +32,7 @@ class TestFormatoRecetas(unittest.TestCase):
                 self.assertGreaterEqual(r["dias_heladera"], 0)
                 self.assertIn(r["nivel"], (1, 2, 3))   # 1 simple, 2 con proteína, 3 plato completo.
                 self.assertIn(r["popularidad"], (1, 2, 3))   # 3 clásico de casa argentina, 1 poco común.
+                self.assertIn(r["guarnicion"], {"puré", "arroz", "ensalada", "fideos", "verduras", "papas", "ninguna"})
                 self.assertGreaterEqual(r.get("porciones_por_tanda", 1), 1)
                 self.assertTrue(r["pasos"] and all(p.strip() for p in r["pasos"]))
                 self.assertTrue(r["ingredientes"])

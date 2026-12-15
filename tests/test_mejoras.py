@@ -135,18 +135,69 @@ class TestVariedadDeProteinas(unittest.TestCase):
                     self.assertIsNotNone(proteina(r))
 
 
-class TestNivelAntesQueProteinas(unittest.TestCase):
-    def test_no_baja_el_nivel_para_variar_la_proteina(self):
-        # Pollo dos veces (nivel 3) es mejor que pollo y huevo (nivel 2), aunque varíe la proteína.
-        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], nivel=3)
-        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150), ing("arroz", 80)], nivel=3)
-        huevo = receta("huevo", [ing("huevo", 2, "un")], nivel=2)
-        productos = {"suprema de pollo": [producto("Suprema de pollo 1 kg", 9000, 1000)],
-                     "arroz": [producto("Arroz 1 kg", 1000, 1000)],
-                     "huevo": [producto("Huevo x 12 un", 3000, 12, "un")]}
-        f = formulario(dias=["lunes", "martes", "miercoles", "jueves"])
-        r = armar_plan([pollo_a, pollo_b, huevo], f, Catalogo([SuperFalso("Carrefour", productos)]))
-        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"pollo-a", "pollo-b"})
+class TestVariedadProteinaYGuarnicion(unittest.TestCase):
+    """Si se puede, ninguna proteína ni guarnición más de 2 comidas por semana (ver SPEC.md, punto 5)."""
+    PRODUCTOS = {"suprema de pollo": [producto("Suprema de pollo 1 kg", 9000, 1000)],
+                 "carré de cerdo": [producto("Carré de cerdo 1 kg", 9000, 1000)],
+                 "carne picada": [producto("Carne picada 1 kg", 9000, 1000)],
+                 "huevo": [producto("Huevo x 12 un", 3000, 12, "un")]}
+    F = dict(dias=["lunes", "martes", "miercoles", "jueves"])   # 2 cocciones de 2 comidas.
+
+    def ids(self, recetas, **kwargs):
+        f = formulario(**dict(self.F, **kwargs))
+        r = armar_plan(recetas, f, Catalogo([SuperFalso("Carrefour", self.PRODUCTOS)]))
+        return {c.receta["id"] for c in r.plan.cocciones}
+
+    def test_la_misma_proteina_no_mas_de_dos_comidas(self):
+        # Pollo dos veces serían 4 comidas de pollo: va pollo y huevo aunque el huevo tenga menos nivel.
+        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], nivel=3, guarnicion="arroz")
+        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150)], nivel=3, guarnicion="puré")
+        huevo = receta("huevo", [ing("huevo", 2, "un")], nivel=2, guarnicion="ensalada")
+        ids = self.ids([pollo_a, pollo_b, huevo])
+        self.assertIn("huevo", ids)
+        self.assertEqual(len(ids & {"pollo-a", "pollo-b"}), 1)
+
+    def test_la_misma_guarnicion_no_mas_de_dos_comidas(self):
+        con_pure_1 = receta("vaca-pure", [ing("carne picada", 150)], nivel=3, guarnicion="puré")
+        con_pure_2 = receta("pollo-pure", [ing("suprema de pollo", 150)], nivel=3, guarnicion="puré")
+        con_arroz = receta("cerdo-arroz", [ing("carré de cerdo", 150)], nivel=2, guarnicion="arroz")
+        ids = self.ids([con_pure_1, con_pure_2, con_arroz])
+        self.assertIn("cerdo-arroz", ids)
+
+    def test_si_no_se_puede_igual_arma_el_plan(self):
+        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], guarnicion="puré")
+        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150)], guarnicion="puré")
+        self.assertEqual(self.ids([pollo_a, pollo_b]), {"pollo-a", "pollo-b"})
+
+    def test_entre_popularidad_2_y_3_manda_la_variedad(self):
+        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], popularidad=3, guarnicion="arroz")
+        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150)], popularidad=3, guarnicion="puré")
+        cerdo = receta("cerdo", [ing("carré de cerdo", 150)], popularidad=2, guarnicion="ensalada")
+        self.assertIn("cerdo", self.ids([pollo_a, pollo_b, cerdo]))
+
+    def test_la_popularidad_1_sigue_siendo_filtro(self):
+        # Aunque varíe la proteína, la de popularidad 1 no entra si hay otra (se repite el pollo).
+        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], popularidad=3, guarnicion="arroz")
+        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150)], popularidad=3, guarnicion="puré")
+        rara = receta("rara", [ing("carré de cerdo", 150)], popularidad=1, guarnicion="ensalada")
+        self.assertEqual(self.ids([pollo_a, pollo_b, rara]), {"pollo-a", "pollo-b"})
+        # Con fit, la rara fit cuenta como 2 y entra por variedad.
+        rara_fit = dict(rara, fit=True)
+        pollo_a, pollo_b = dict(pollo_a, fit=True), dict(pollo_b, fit=True)
+        self.assertIn("rara", self.ids([pollo_a, pollo_b, rara_fit], fit=True))
+
+    def test_caso_del_spec_con_recetas_reales(self):
+        from food_planner.plan import variedad
+        from food_planner.recetas import cargar_recetas
+        for comidas in (["cena"], ["almuerzo", "cena"]):
+            with self.subTest(comidas=comidas):
+                f = formulario(dias=["lunes", "martes", "miercoles", "jueves", "viernes"], comidas=comidas,
+                               electrodomesticos={"hornalla", "microondas"}, alergias={"mani"},
+                               no_le_gusta=["cebolla"], presupuesto=200000)
+                r = armar_plan(cargar_recetas(), f, Catalogo([SuperDeTodo()]))
+                self.assertEqual(r.plan.sin_comida, [])
+                self.assertEqual(variedad([(c.receta, c.comidas) for c in r.plan.cocciones])[0], 0)
+                self.assertTrue(all(c.receta["popularidad"] >= 2 for c in r.plan.cocciones))
 
 
 class TestFavoritos(unittest.TestCase):

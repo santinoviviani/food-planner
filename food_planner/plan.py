@@ -10,7 +10,7 @@ from .filtros import filtrar_recetas, menciona
 from .formato import pesos
 from .formulario import COMIDAS, DIAS_SEMANA
 from .precios.eleccion import precio_comparable
-from .recetas import adaptar_receta, elegir_para_ingrediente, es_producto_seco, proteina, terminos_de_busqueda
+from .recetas import adaptar_receta, elegir_para_ingrediente, es_producto_seco, guarnicion, proteina, terminos_de_busqueda
 
 NOMBRE_DIA = {"miercoles": "miércoles", "sabado": "sábado"}
 REVISA_LA_ETIQUETA = "Revisá la etiqueta de cada producto: cada marca puede tener alérgenos distintos."
@@ -420,15 +420,32 @@ def popularidad(receta, fit=False):
     return 2 if fit and receta.get("fit") and valor < 2 else valor
 
 
+MAXIMO_POR_PROTEINA_O_GUARNICION = 2   # Comidas por semana, si se puede.
+
+
+def variedad(asignacion):
+    """(cuánto se pasa del límite de 2 comidas por proteína y por guarnición, tipos distintos)."""
+    veces = {}
+    for receta, grupo in asignacion:
+        for tipo in (("proteina", proteina(receta)), ("guarnicion", guarnicion(receta))):
+            if tipo[1] is not None:
+                veces[tipo] = veces.get(tipo, 0) + len(grupo)
+    exceso = sum(max(0, n - MAXIMO_POR_PROTEINA_O_GUARNICION) for n in veces.values())
+    return exceso, len(veces)
+
+
 def puntaje(asignacion, favoritas_por_favorito, fit=False):
-    """Qué tan bueno es un plan, sin contar la plata:
-    (favoritos incluidos, popularidad, recetas distintas, nivel, proteínas distintas).
-    La popularidad y el nivel suman el de cada receta por cada comida que cubre."""
+    """Qué tan bueno es un plan, sin contar la plata (más es mejor, en este orden):
+    favoritos incluidos; menos comidas de popularidad 1 (la popularidad es un filtro); menos exceso de
+    proteína o guarnición repetida; más proteínas y guarniciones distintas; más recetas distintas; nivel;
+    y, si todo lo demás empata, popularidad 3 antes que 2. Nivel y popularidad suman por cada comida."""
     ids = {r["id"] for r, _ in asignacion}
     favoritos = sum(1 for ids_favorito in favoritas_por_favorito.values() if ids_favorito & ids)
+    poco_comunes = sum(len(g) for r, g in asignacion if popularidad(r, fit) < 2)
+    exceso, tipos = variedad(asignacion)
+    nivel = sum(r.get("nivel", 1) * len(g) for r, g in asignacion)
     populares = sum(popularidad(r, fit) * len(g) for r, g in asignacion)
-    proteinas = {proteina(r) for r, _ in asignacion} - {None}
-    return favoritos, populares, len(ids), sum(r.get("nivel", 1) * len(g) for r, g in asignacion), len(proteinas)
+    return favoritos, -poco_comunes, -exceso, tipos, len(ids), nivel, populares
 
 
 def _mejorar(asignacion, candidatas, total_de, presupuesto, puntaje_de):
