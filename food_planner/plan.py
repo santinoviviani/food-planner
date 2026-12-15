@@ -414,19 +414,26 @@ def recetas_favoritas(recetas, favoritos):
             for f in favoritos}
 
 
-def puntaje(asignacion, favoritas_por_favorito):
+def popularidad(receta, fit=False):
+    """Popularidad de 1 a 3. Si el usuario pidió fit, las recetas fit poco comunes cuentan como 2."""
+    valor = receta.get("popularidad", 2)
+    return 2 if fit and receta.get("fit") and valor < 2 else valor
+
+
+def puntaje(asignacion, favoritas_por_favorito, fit=False):
     """Qué tan bueno es un plan, sin contar la plata:
-    (favoritos incluidos, recetas distintas, nivel, proteínas distintas).
-    El nivel suma el de cada receta por cada comida que cubre."""
+    (favoritos incluidos, popularidad, recetas distintas, nivel, proteínas distintas).
+    La popularidad y el nivel suman el de cada receta por cada comida que cubre."""
     ids = {r["id"] for r, _ in asignacion}
     favoritos = sum(1 for ids_favorito in favoritas_por_favorito.values() if ids_favorito & ids)
+    populares = sum(popularidad(r, fit) * len(g) for r, g in asignacion)
     proteinas = {proteina(r) for r, _ in asignacion} - {None}
-    return favoritos, len(ids), sum(r.get("nivel", 1) * len(g) for r, g in asignacion), len(proteinas)
+    return favoritos, populares, len(ids), sum(r.get("nivel", 1) * len(g) for r, g in asignacion), len(proteinas)
 
 
 def _mejorar(asignacion, candidatas, total_de, presupuesto, puntaje_de):
     """El presupuesto es un tope: mientras sobre plata, cambia recetas de a una quedándose con el
-    mejor cambio (más favoritos, más variedad, más nivel y, a igual puntaje, más barato)."""
+    mejor cambio (ver `puntaje`; a igual puntaje, el más barato)."""
     total = total_de(asignacion)
     actual = (puntaje_de(asignacion), -total)
     while True:
@@ -461,49 +468,115 @@ def _aviso_favorito(favorito, ids, en_plan, candidatas, con_faltantes, descartad
     return f"Todavía no tenemos recetas con \"{favorito}\"."
 
 
+class _Armado:
+    """Lo que comparten armar el plan y cambiar una receta: filtros, faltantes, precios y puntaje."""
+
+    def __init__(self, recetas, formulario, catalogo):
+        self.formulario, self.catalogo = formulario, catalogo
+        self.avisos = [REVISA_LA_ETIQUETA] if formulario.alergias or formulario.otras_alergias else []
+        self.comidas = comidas_de_la_semana(formulario)
+        aptas, self.descartadas = filtrar_recetas(recetas, formulario)
+        self.avisos_por_receta = {r["id"]: a for r, a in aptas}
+
+        # Recetas con algún producto obligatorio que no está: no se eligen solas, se pregunta.
+        self.candidatas, self.con_faltantes = [], []
+        for receta, _ in aptas:
+            faltan = []
+            for i in receta["ingredientes"]:
+                if i.get("opcional") or (i.get("basico") and i["nombre"] in formulario.basicos_en_casa):
+                    continue
+                opciones, motivo = catalogo.opciones(i, formulario.alergias)
+                if not opciones:
+                    faltan.append((i["nombre"], motivo))
+            if faltan:
+                self.con_faltantes.append((receta, faltan))
+            else:
+                self.candidatas.append(receta)
+        costos = {r["id"]: costo_por_porcion(r, catalogo, formulario) for r in self.candidatas}
+        self.candidatas.sort(key=lambda r: (costos[r["id"]], r["id"]))
+
+        self.favoritas_por_favorito = recetas_favoritas(recetas, formulario.favoritos)
+        self.favoritas = set().union(*self.favoritas_por_favorito.values()) if formulario.favoritos else set()
+
+    def total_de(self, asignacion):
+        return _lista_de_compras(asignacion, self.catalogo, self.formulario).total
+
+    def puntaje_de(self, asignacion):
+        return puntaje(asignacion, self.favoritas_por_favorito, self.formulario.fit)
+
+    def resultado(self, asignacion, alcanza=True, total_sin_recortes=None, recortes=(), avisos=()):
+        plan = _armar_plan(asignacion, self.catalogo, self.formulario, self.avisos_por_receta, self.comidas)
+        assert plan.total <= self.formulario.presupuesto + 1e-6
+        todos = list(self.avisos) + list(avisos)
+        en_plan = {r["id"] for r, _ in asignacion}
+        for favorito, ids in self.favoritas_por_favorito.items():
+            aviso = _aviso_favorito(favorito, ids, en_plan, self.candidatas, self.con_faltantes, self.descartadas)
+            if aviso:
+                todos.append(aviso)
+        total = plan.total if total_sin_recortes is None else total_sin_recortes
+        return Resultado(self.formulario.presupuesto, plan, alcanza, total, list(recortes), self.con_faltantes,
+                         self.descartadas, todos, self.favoritas)
+
+
+class SinOtraReceta(ValueError):
+    """Al tocar "cambiar" no hay otra receta válida que entre en el presupuesto."""
+
+
+def cambiar_receta(recetas, formulario, catalogo, asignacion, indice, descartar=()):
+    """Botón "cambiar" (ver SPEC.md, "Interfaz web"): reemplaza la receta de la cocción `indice` por la mejor
+    otra receta válida que entre en el presupuesto, sin tocar las demás.
+
+    `asignacion`: [(id de receta, [Comida, ...]), ...] como está el plan ahora.
+    `descartar`: ids que el usuario ya cambió en esa comida (no vuelven a salir).
+    Tira SinOtraReceta si no hay ninguna, o ValueError si la asignación no es válida.
+    """
+    armado = _Armado(recetas, formulario, catalogo)
+    por_id = {r["id"]: r for r in armado.candidatas}
+    try:
+        actual = [(por_id[receta_id], list(grupo)) for receta_id, grupo in asignacion]
+    except KeyError as error:
+        raise ValueError(f"La receta {error} ya no se puede elegir. Volvé a armar el plan.") from None
+    if not 0 <= indice < len(actual):
+        raise ValueError("No encuentro esa comida en el plan. Volvé a armar el plan.")
+    anterior, grupo = actual[indice]
+    afuera = set(descartar) | {anterior["id"]}
+    mejor = None
+    for r in armado.candidatas:
+        if r["id"] in afuera or not puede_cubrir(r, grupo):
+            continue
+        prueba = actual[:indice] + [(r, grupo)] + actual[indice + 1:]
+        if not _valida(prueba):
+            continue
+        t = armado.total_de(prueba)
+        if t > formulario.presupuesto + 1e-6:
+            continue
+        clave = (armado.puntaje_de(prueba), -t)
+        if mejor is None or clave > mejor[0]:
+            mejor = (clave, prueba)
+    if mejor is None:
+        cuando = " y ".join(str(c) for c in grupo)
+        raise SinOtraReceta(f"No hay otra receta para {cuando} que entre en el presupuesto. La dejamos como estaba.")
+    return armado.resultado(mejor[1])
+
+
 def armar_plan(recetas, formulario, catalogo):
     """Arma el plan de la semana. Devuelve un Resultado cuyo plan nunca pasa el presupuesto."""
-    avisos = [REVISA_LA_ETIQUETA] if formulario.alergias or formulario.otras_alergias else []
-    comidas = comidas_de_la_semana(formulario)
-    aptas, descartadas = filtrar_recetas(recetas, formulario)
-    avisos_por_receta = {r["id"]: a for r, a in aptas}
+    armado = _Armado(recetas, formulario, catalogo)
+    avisos, comidas = [], armado.comidas
+    candidatas, con_faltantes, descartadas = armado.candidatas, armado.con_faltantes, armado.descartadas
+    total_de, puntaje_de = armado.total_de, armado.puntaje_de
 
-    # Recetas con algún producto obligatorio que no está: no se eligen solas, se pregunta.
-    candidatas, con_faltantes = [], []
-    for receta, _ in aptas:
-        faltan = []
-        for i in receta["ingredientes"]:
-            if i.get("opcional") or (i.get("basico") and i["nombre"] in formulario.basicos_en_casa):
-                continue
-            opciones, motivo = catalogo.opciones(i, formulario.alergias)
-            if not opciones:
-                faltan.append((i["nombre"], motivo))
-        if faltan:
-            con_faltantes.append((receta, faltan))
-        else:
-            candidatas.append(receta)
-
-    costos = {r["id"]: costo_por_porcion(r, catalogo, formulario) for r in candidatas}
-    candidatas.sort(key=lambda r: (costos[r["id"]], r["id"]))
-
-    def total_de(asignacion):
-        return _lista_de_compras(asignacion, catalogo, formulario).total
-
-    favoritas = set().union(*recetas_favoritas(recetas, formulario.favoritos).values()) if formulario.favoritos else set()
     if not candidatas:
-        avisos.append("No hay recetas que cumplan con todo lo que elegiste y tengan todos sus productos en el súper.")
+        avisos = armado.avisos + [
+            "No hay recetas que cumplan con todo lo que elegiste y tengan todos sus productos en el súper."]
         plan = Plan([], [], 0.0, [], comidas)
-        return Resultado(formulario.presupuesto, plan, True, 0.0, [], con_faltantes, descartadas, avisos, favoritas)
+        return Resultado(formulario.presupuesto, plan, True, 0.0, [], con_faltantes, descartadas, avisos,
+                         armado.favoritas)
 
     def mejor_para(primeras):
         """El plan más barato posible para las primeras comidas de la semana."""
         asignacion = _asignar(agrupar_de_a_dos(primeras), candidatas)
         return _abaratar(asignacion, candidatas, total_de, formulario.presupuesto)
-
-    favoritas_por_favorito = recetas_favoritas(recetas, formulario.favoritos)
-
-    def puntaje_de(asignacion):
-        return puntaje(asignacion, favoritas_por_favorito)
 
     asignacion, total = mejor_para(comidas)
     if sum(len(g) for _, g in asignacion) < len(comidas):
@@ -530,16 +603,8 @@ def armar_plan(recetas, formulario, catalogo):
     # El presupuesto es un tope: con la plata que sobra, el plan mejora.
     asignacion, total = _mejorar(asignacion, candidatas, total_de, formulario.presupuesto, puntaje_de)
 
-    plan = _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas)
-    assert plan.total <= formulario.presupuesto + 1e-6
-    en_plan = {r["id"] for r, _ in asignacion}
-    for favorito, ids in favoritas_por_favorito.items():
-        aviso = _aviso_favorito(favorito, ids, en_plan, candidatas, con_faltantes, descartadas)
-        if aviso:
-            avisos.append(aviso)
     alcanza = not recortes
     if not alcanza:
         avisos.append(f"Con {pesos(formulario.presupuesto)} no alcanza para toda la semana: faltan "
                       f"{pesos(total_sin_recortes - formulario.presupuesto)}. Abajo están los recortes que proponemos.")
-    return Resultado(formulario.presupuesto, plan, alcanza, total_sin_recortes, recortes, con_faltantes,
-                     descartadas, avisos, favoritas)
+    return armado.resultado(asignacion, alcanza, total_sin_recortes, recortes, avisos)

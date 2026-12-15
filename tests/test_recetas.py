@@ -31,6 +31,7 @@ class TestFormatoRecetas(unittest.TestCase):
                 self.assertGreater(r["tiempo_minutos"], 0)
                 self.assertGreaterEqual(r["dias_heladera"], 0)
                 self.assertIn(r["nivel"], (1, 2, 3))   # 1 simple, 2 con proteína, 3 plato completo.
+                self.assertIn(r["popularidad"], (1, 2, 3))   # 3 clásico de casa argentina, 1 poco común.
                 self.assertGreaterEqual(r.get("porciones_por_tanda", 1), 1)
                 self.assertTrue(r["pasos"] and all(p.strip() for p in r["pasos"]))
                 self.assertTrue(r["ingredientes"])
@@ -62,6 +63,33 @@ class TestFormatoRecetas(unittest.TestCase):
         niveles = [r["nivel"] for r in self.recetas]
         for nivel in (1, 2, 3):
             self.assertGreaterEqual(niveles.count(nivel), 3 if nivel == 1 else 10, nivel)
+
+    def test_base_amplia_y_casera(self):
+        """SPEC: unas 100 recetas, con los platos comunes de una casa argentina."""
+        self.assertGreaterEqual(len(self.recetas), 95)
+        nombres = " | ".join(r["nombre"].lower() for r in self.recetas)
+        for plato in ("milanesas de carne con puré", "fideos con tuco", "ñoquis", "pollo al horno con papas", "tarta",
+                      "empanadas de carne al horno", "pastel de papa", "canelones", "zapallitos rellenos", "arroz con pollo",
+                      "revuelto gramajo", "wok", "pizza casera", "guiso"):
+            self.assertIn(plato, nombres)
+        populares = [r for r in self.recetas if r["popularidad"] >= 2]
+        self.assertGreaterEqual(len(populares), 70)
+
+    def test_opciones_para_cada_electrodomestico(self):
+        """Con cada electrodoméstico (y la hornalla, si es un accesorio de la hornalla) hay al menos 2 recetas."""
+        for e in ELECTRODOMESTICOS:
+            tiene = {e, "hornalla"} if e in ("olla a presión", "licuadora", "procesadora") else {e}
+            with self.subTest(electrodomestico=e):
+                usan = [r for r in self.recetas if e in r["electrodomesticos"] and set(r["electrodomesticos"]) <= tiene]
+                self.assertGreaterEqual(len(usan), 2)
+
+    def test_opciones_para_cada_alergia(self):
+        """Para cada alergia común hay al menos 30 recetas sin ese alérgeno (sin contar los opcionales)."""
+        for alergeno in ALERGENOS:
+            with self.subTest(alergeno=alergeno):
+                sin = [r for r in self.recetas
+                       if not any(alergeno in i["alergenos"] for i in r["ingredientes"] if not i.get("opcional"))]
+                self.assertGreaterEqual(len(sin), 30)
 
     def test_mismo_ingrediente_mismos_datos(self):
         """Un ingrediente con el mismo nombre se busca igual y tiene los mismos alérgenos en todas las recetas."""

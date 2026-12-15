@@ -43,9 +43,9 @@ class TestServidor(unittest.TestCase):
         with urllib.request.urlopen(self.base + ruta) as r:
             return r.status, r.headers.get("Content-Type"), r.read().decode("utf-8")
 
-    def post(self, cuerpo):
+    def post(self, cuerpo, ruta="/api/plan"):
         datos = cuerpo if isinstance(cuerpo, bytes) else json.dumps(cuerpo).encode()
-        pedido = urllib.request.Request(self.base + "/api/plan", data=datos, headers={"Content-Type": "application/json"})
+        pedido = urllib.request.Request(self.base + ruta, data=datos, headers={"Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(pedido) as r:
                 return r.status, json.loads(r.read())
@@ -103,6 +103,31 @@ class TestServidor(unittest.TestCase):
         estado, r = self.post({"formulario": FORMULARIO, "decisiones": {"guiso": {"accion": "otro_super"}}})
         self.assertEqual(estado, 200)
         self.assertEqual(r["faltantes"], [])
+
+    def test_cambiar(self):
+        _, r = self.post({"formulario": FORMULARIO})
+        self.assertEqual(r["menu"][0]["coccion"], 0)
+        self.assertEqual(r["asignacion"][0], {"receta_id": "arroz", "comidas": [{"dia": "lunes", "comida": "cena"},
+                                                                                {"dia": "martes", "comida": "cena"}]})
+        pedido = {"formulario": FORMULARIO, "asignacion": r["asignacion"], "indice": 0, "descartar": []}
+        estado, nuevo = self.post(pedido, "/api/cambiar")
+        self.assertEqual(estado, 200)
+        self.assertNotEqual(nuevo["asignacion"][0]["receta_id"], "arroz")
+        self.assertEqual(nuevo["asignacion"][1], r["asignacion"][1])
+        self.assertLessEqual(nuevo["compras"]["total"], FORMULARIO["presupuesto"])
+        # Si ya se descartaron todas las otras, avisa y no cambia nada.
+        estado, error = self.post(dict(pedido, descartar=["revuelto", "guiso"]), "/api/cambiar")
+        self.assertEqual(estado, 409)
+        self.assertIn("La dejamos como estaba", error["error"])
+
+    def test_cambiar_con_datos_invalidos(self):
+        for pedido in ({"formulario": FORMULARIO, "indice": 0},
+                       {"formulario": FORMULARIO, "asignacion": [{"receta_id": "arroz", "comidas": [{"dia": "feriado", "comida": "cena"}]}], "indice": 0},
+                       {"formulario": FORMULARIO, "asignacion": [{"receta_id": "arroz", "comidas": [{"dia": "lunes", "comida": "cena"}]}], "indice": "0"}):
+            with self.subTest(pedido=pedido):
+                estado, r = self.post(pedido, "/api/cambiar")
+                self.assertEqual(estado, 400)
+                self.assertTrue(r["error"])
 
     def test_responder_sacar(self):
         _, r = self.post({"formulario": FORMULARIO, "decisiones": {"guiso": {"accion": "sacar"}}})

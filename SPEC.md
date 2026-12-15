@@ -42,7 +42,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 5. Elección de recetas: el presupuesto es un tope, no un objetivo de gastar lo mínimo.
    - Primero se arma el plan más barato posible (las recetas más baratas por porción, sin repetir mientras haya otras).
    - Si sobra plata, se mejora: se cambian recetas de a una, quedándose siempre con el mejor cambio, mientras el total siga dentro del presupuesto.
-   - Un plan es mejor que otro, en este orden: (a) incluye más favoritos; (b) tiene más recetas distintas; (c) tiene comidas más completas (suma del nivel de cada receta por cada comida que cubre); (d) tiene más proteínas distintas (vaca, pollo, cerdo, pescado, embutidos, legumbres, huevo: así, entre dos planes igual de completos, no se come pescado dos veces si se puede variar); (e) es más barato.
+   - Un plan es mejor que otro, en este orden: (a) incluye más favoritos; (b) tiene recetas más populares (suma de la popularidad de cada receta por cada comida que cubre); (c) tiene más recetas distintas; (d) tiene comidas más completas (suma del nivel de cada receta por cada comida que cubre); (d) tiene más proteínas distintas (vaca, pollo, cerdo, pescado, embutidos, legumbres, huevo: así, entre dos planes igual de completos, no se come pescado dos veces si se puede variar); (f) es más barato.
+   - Las recetas de popularidad 1 (poco comunes, como la hamburguesa de lentejas) solo aparecen si no hay otra opción: si no alcanza la plata para otra, o si no hay otra receta que se pueda hacer en esa comida. Si el usuario pidió comida fit, las recetas fit de popularidad 1 cuentan como popularidad 2.
    - Así, con más plata el plan tiene más favoritos, más variedad y recetas más completas (con carne, pollo o pescado), y con poca plata se parece al más barato.
    - Una misma receta se cocina como máximo 2 veces por semana, también cuando no alcanza la plata. Si no hay suficientes recetas distintas, las comidas que faltan quedan sin receta y se avisa.
 6. Favoritos: el usuario escribe comidas o recetas que le gustan (por ejemplo, "milanesa" o "pollo"). Una receta es favorita si su nombre o alguno de sus ingredientes lo menciona (sin importar plural ni tildes). Los favoritos pasan por los mismos filtros que cualquier receta (alergias, electrodomésticos, lo que no le gusta, fit, presupuesto) y el plan incluye cada favorito al menos una vez si entra. Si alguno no entra, se avisa por qué: no hay recetas con eso, no pasa los filtros, le falta un producto en el súper o no entra en el presupuesto.
@@ -65,6 +66,10 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Una sola pantalla con el formulario: presupuesto, días, comidas, personas, electrodomésticos, fit, alergias (con "otro"), lo que no le gusta, favoritos, básicos que tiene en casa (casillas) y súper. Coto, Jumbo, Disco y Vea aparecen como "próximamente", sin poder elegirse.
 - Al enviar, muestra: los avisos (también si algún favorito no entró) ("revisá la etiqueta", si no alcanza), el menú de la semana (con los favoritos marcados), la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
 - Se tiene que ver bien en el celular.
+- En el menú, cada comida tiene un botón "cambiar". Reemplaza la receta de esa cocción (las dos comidas, si es una que rinde para dos) por otra receta válida que entre en el presupuesto, sin volver a llenar el formulario, y actualiza la lista de compras y el total.
+  - Válida quiere decir que pasa los mismos filtros (alergias, electrodomésticos, lo que no le gusta, fit, productos en el súper), que aguanta en la heladera hasta la segunda comida, que no pasa de 2 veces por semana y que no se repite en el mismo día.
+  - Entre las válidas se elige la mejor según el orden del punto 5. Si se toca "cambiar" otra vez en la misma comida, no vuelve a salir una que ya se descartó.
+  - Las demás comidas no cambian. Si no hay otra receta que entre, se avisa y la comida queda como estaba.
 - Los precios consultados se guardan en memoria una hora, para que volver a armar el plan (por ejemplo, después de responder una pregunta) sea rápido. La fecha que se muestra es la de la consulta real.
 
 ## De dónde salen las recetas
@@ -73,6 +78,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Los ingredientes básicos (aceite, sal, especias) están marcados como tales en la receta.
 - Cada receta tiene un nivel, que dice qué tan completa es la comida: 1 = simple (pasta, arroz, papa o verduras con poco más); 2 = con proteína (huevo, legumbres, atún, salchichas, jamón o carne picada); 3 = plato completo con carne, pollo o pescado y guarnición. Se usa para mejorar el plan cuando sobra plata.
 - La base tiene recetas baratas, de precio medio y de precio alto (con carne, pollo y pescado), para que con más plata el plan pueda mejorar.
+- La base tiene unas 100 recetas y prioriza los platos comunes en una casa argentina: milanesa con puré, fideos con tuco, ñoquis, pollo al horno con papas, tartas, empanadas al horno, pastel de papa, canelones, zapallitos rellenos, arroz con pollo, revuelto gramajo, wok, pizza casera y guisos. Tiene variedad de proteínas (vaca, pollo, cerdo, pescado, huevo, legumbres), opciones para cada electrodoméstico y opciones para cada alergia común (sin gluten, sin lácteos, sin huevo, sin pescado, sin soja, sin maní ni frutos secos).
+- Cada receta tiene una popularidad de 1 a 3: 3 = clásico de casa argentina (milanesa con puré, fideos con tuco, tarta de jamón y queso); 2 = común; 1 = poco común (hamburguesa de lentejas, budín de zapallitos al microondas).
 - Trazas de gluten: las legumbres (lentejas, garbanzos) y la polenta se marcan con "trazas de gluten". No cuentan como alérgeno, pero si el usuario es alérgico al gluten se busca la versión "sin TACC" del producto: que lo diga en el nombre o, en Carrefour, que esté en su colección llamada exactamente "Sin TACC" (otras colecciones que mencionan "sin TACC", como las de promociones, no cuentan). Si el súper no la tiene, se aplica la regla de preguntarle al usuario.
 - Ingredientes opcionales: un ingrediente puede ser opcional (por ejemplo el morrón). Si no está en el súper, la receta sigue sin él y se le avisa al usuario.
 - Ingredientes que pueden venir secos o cocidos (por ejemplo garbanzos): si el producto elegido es seco, la receta usa la cantidad en seco y suma al principio los pasos de remojo y cocción. Se considera cocido si el nombre dice remojado, cocido, lata, tetra o frasco; si no, se toma como seco.
@@ -94,7 +101,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 
 ## Versión 1: lo mínimo que funciona
 - Formulario con todas las preguntas de arriba, en una sola pantalla.
-- Base de unas 45 recetas simples: baratas, de precio medio y de precio alto.
+- Base de unas 100 recetas simples, priorizando platos comunes en una casa argentina: baratas, de precio medio y de precio alto.
+- Botón "cambiar" en cada comida del menú.
 - Favoritos, y un plan que mejora cuando sobra plata.
 - Precios de Carrefour (principal) y Día (segundo, para comparar).
 - Menú, lista de compras con total y recetas paso a paso.
@@ -136,4 +144,6 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - El mismo día, almuerzo y cena nunca son la misma receta; las sobras se comen en la misma comida del siguiente día elegido.
 - El presupuesto es un tope: si sobra plata, el plan mejora (favoritos, variedad, recetas más completas). Cada receta tiene un nivel de 1 a 3.
 - Favoritos en texto libre: el plan los incluye si pasan los filtros y entran en el presupuesto; si no, avisa por qué.
+- Base de unas 100 recetas con platos comunes de casa argentina. Cada receta tiene popularidad (1 a 3), que pesa justo después de los favoritos; las de popularidad 1 solo aparecen si no hay otra opción o si el usuario pidió fit.
+- Botón "cambiar" en cada comida del menú: otra receta válida que entre en el presupuesto, sin volver a llenar el formulario.
 - Versión 2: lista del nutricionista convertida en reglas por la IA, y precios de carnicería y verdulería cargados por el usuario (aviso si tienen más de 7 días).

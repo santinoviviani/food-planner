@@ -127,6 +127,15 @@ input:focus-visible, select:focus-visible, button:focus-visible, .opcion:focus-w
 .menu li:last-child { border-bottom: 0; }
 .menu .cuando { font-weight: 700; min-width: 9.5em; text-transform: capitalize; }
 .menu .que { flex: 1 1 12em; }
+.boton-cambiar {
+  font: inherit; font-size: 0.9rem; min-height: 36px; padding: 4px 12px; margin-left: auto;
+  border: 1px solid var(--borde); border-radius: 999px; background: #fff; color: var(--verde-oscuro); cursor: pointer;
+}
+.boton-cambiar:hover { background: var(--verde-claro); border-color: var(--verde); }
+.boton-cambiar:disabled { opacity: 0.5; cursor: wait; }
+.menu li.recien-cambiada { animation: resaltar 1.6s ease-out; }
+@keyframes resaltar { from { background: var(--verde-claro); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .menu li.recien-cambiada { animation: none; background: var(--verde-claro); } }
 .marca { display: inline-block; font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-oscuro); margin-left: 6px; white-space: nowrap; }
 .marca-sobra { background: #eef0fb; color: #3a4a8c; }
 .estrella { color: #c98a00; }
@@ -179,11 +188,12 @@ details.receta .cuerpo { padding: 0 16px 16px; }
   .encabezado h1 { font-size: 1.5rem; }
   .tarjeta { padding: 14px; }
   .menu .cuando { min-width: 0; width: 100%; }
+  .menu .que { flex: 1 1 0; min-width: 0; }
   .total { font-size: 1.15rem; flex-direction: column; align-items: flex-start; gap: 2px; }
 }
 
 @media print {
-  .encabezado, form, .acciones, .pregunta, .pie { display: none !important; }
+  .encabezado, form, .acciones, .pregunta, .pie, .boton-cambiar { display: none !important; }
   details.receta > .cuerpo { display: block; }
   body { background: #fff; }
 }

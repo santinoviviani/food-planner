@@ -231,3 +231,111 @@ class TestCasoDelSpecConMasPlata(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPopularidad(unittest.TestCase):
+    """Popularidad: pesa justo después de los favoritos; las de popularidad 1 solo si no hay otra opción o si es fit."""
+    LENTEJAS = receta("hamburguesa-lentejas", [ing("arroz", 80)], nivel=3, popularidad=1, fit=True,
+                      nombre="Hamburguesas de lentejas")
+    TUCO = receta("fideos-tuco", [ing("fideos", 100)], nivel=1, popularidad=3, fit=True, nombre="Fideos con tuco")
+    MILANESA = receta("milanesa-pop", [ing("carne", 180)], nivel=3, popularidad=3, nombre="Milanesas con puré")
+
+    def ids(self, recetas, **kwargs):
+        r = armar_plan(recetas, formulario(**kwargs), catalogo())
+        return [c.receta["id"] for c in r.plan.cocciones], r
+
+    def test_la_poco_comun_no_sale_si_hay_otra(self):
+        # La hamburguesa de lentejas es más barata y de más nivel, pero los fideos con tuco son más populares.
+        self.assertEqual(self.ids([self.LENTEJAS, self.TUCO])[0], ["fideos-tuco"])
+
+    def test_la_poco_comun_sale_si_no_hay_otra(self):
+        self.assertEqual(self.ids([self.LENTEJAS])[0], ["hamburguesa-lentejas"])
+
+    def test_la_poco_comun_sale_si_no_alcanza_para_otra(self):
+        # Con $1.000 solo entra el arroz de la hamburguesa de lentejas (la milanesa sale $15.000).
+        ids, r = self.ids([self.LENTEJAS, self.MILANESA], presupuesto=1000)
+        self.assertEqual(ids, ["hamburguesa-lentejas"])
+        self.assertLessEqual(r.plan.total, 1000)
+
+    def test_con_fit_la_poco_comun_fit_cuenta_como_2(self):
+        # Con fit, la hamburguesa de lentejas (fit, popularidad 1 → 2) le gana a una receta de popularidad 2
+        # porque tiene más nivel.
+        pollo = receta("pollo-simple", [ing("pollo", 100)], nivel=1, popularidad=2, fit=True)
+        self.assertEqual(self.ids([self.LENTEJAS, pollo], fit=True)[0], ["hamburguesa-lentejas"])
+        self.assertEqual(self.ids([self.LENTEJAS, pollo])[0], ["pollo-simple"])
+
+    def test_la_popularidad_pasa_antes_que_la_variedad_y_el_nivel(self):
+        # Fideos con tuco (nivel 1, popularidad 3) le gana a la de lentejas (nivel 3, popularidad 1),
+        # aunque se repita: 2 veces es el máximo.
+        f = dict(dias=["lunes", "martes", "miercoles", "jueves"])
+        self.assertEqual(self.ids([self.LENTEJAS, self.TUCO], **f)[0], ["fideos-tuco", "fideos-tuco"])
+
+    def test_el_favorito_pasa_antes_que_la_popularidad(self):
+        ids, _ = self.ids([self.LENTEJAS, self.TUCO], favoritos=["lentejas"])
+        self.assertEqual(ids, ["hamburguesa-lentejas"])
+
+
+class TestCambiar(unittest.TestCase):
+    """Botón "cambiar": otra receta válida que entre en el presupuesto, sin tocar las demás."""
+    RECETAS = [ARROZ, FIDEOS, PAPAS, BIFE, POLLO]
+    F = dict(dias=["lunes", "martes", "miercoles", "jueves"])
+
+    def asignacion(self, r):
+        return [(c.receta["id"], c.comidas) for c in r.plan.cocciones]
+
+    def test_cambia_solo_esa_coccion(self):
+        from food_planner.plan import cambiar_receta
+        f = formulario(presupuesto=100000, **self.F)
+        r = armar_plan(self.RECETAS, f, catalogo())
+        antes = self.asignacion(r)
+        nuevo = cambiar_receta(self.RECETAS, f, catalogo(), antes, 0)
+        despues = self.asignacion(nuevo)
+        self.assertNotEqual(despues[0][0], antes[0][0])
+        self.assertEqual(despues[0][1], antes[0][1])           # Mismas comidas.
+        self.assertEqual(despues[1], antes[1])                 # La otra no cambia.
+        self.assertLessEqual(nuevo.plan.total, f.presupuesto)
+        # La lista de compras se arma con la receta nueva.
+        self.assertTrue(any(despues[0][0].capitalize() in item.recetas for item in nuevo.plan.lista))
+
+    def test_no_repite_las_ya_descartadas(self):
+        from food_planner.plan import cambiar_receta
+        f = formulario(presupuesto=100000, **self.F)
+        r = armar_plan(self.RECETAS, f, catalogo())
+        asignacion, vistas = self.asignacion(r), {self.asignacion(r)[0][0]}
+        while True:
+            try:
+                r = cambiar_receta(self.RECETAS, f, catalogo(), asignacion, 0, descartar=vistas)
+            except ValueError:
+                break
+            asignacion = self.asignacion(r)
+            self.assertNotIn(asignacion[0][0], vistas)
+            vistas.add(asignacion[0][0])
+        # Pasaron todas las que se pueden poner ahí: todas menos la de la otra cocción... salvo que entre 2 veces.
+        self.assertGreaterEqual(len(vistas), 4)
+
+    def test_respeta_el_presupuesto_y_avisa_si_no_hay_otra(self):
+        from food_planner.plan import SinOtraReceta, cambiar_receta
+        f = formulario(presupuesto=2500, **self.F)
+        r = armar_plan(self.RECETAS, f, catalogo())
+        with self.assertRaises(SinOtraReceta) as error:
+            # Con $2.500 no entran bife ni pollo; papas y fideos ya se descartaron.
+            cambiar_receta(self.RECETAS, f, catalogo(), self.asignacion(r), 0, descartar={"papas", "fideos"})
+        self.assertIn("La dejamos como estaba", str(error.exception))
+
+    def test_respeta_alergias_y_el_mismo_dia(self):
+        from food_planner.plan import cambiar_receta
+        f = formulario(presupuesto=100000, alergias={"mani"}, comidas=["almuerzo", "cena"], dias=["lunes", "martes"])
+        recetas = [ARROZ, FIDEOS, PAPAS, MANI]
+        r = armar_plan(recetas, f, catalogo())
+        nuevo = cambiar_receta(recetas, f, catalogo(), self.asignacion(r), 0)
+        ids = [x for x, _ in self.asignacion(nuevo)]
+        self.assertNotIn("mani", ids)
+        self.assertEqual(len(set(ids)), 2)   # Almuerzo y cena siguen siendo distintos.
+
+    def test_asignacion_invalida(self):
+        from food_planner.plan import cambiar_receta
+        f = formulario(**self.F)
+        with self.assertRaises(ValueError):
+            cambiar_receta(self.RECETAS, f, catalogo(), [("no-existe", [Comida("lunes", "cena")])], 0)
+        with self.assertRaises(ValueError):
+            cambiar_receta(self.RECETAS, f, catalogo(), [("arroz", [Comida("lunes", "cena")])], 3)

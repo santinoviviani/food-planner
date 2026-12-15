@@ -11,8 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from ..decisiones import aplicar_decisiones
-from ..formulario import Formulario, SUPERMERCADOS_V1
-from ..plan import Catalogo, armar_plan
+from ..formulario import COMIDAS, DIAS_SEMANA, Formulario, SUPERMERCADOS_V1
+from ..plan import Catalogo, Comida, SinOtraReceta, armar_plan, cambiar_receta
 from ..precios.cache import SuperConCache, precargar
 from ..precios.guardado import guardar_consulta
 from ..precios.vtex import carrefour, dia
@@ -51,15 +51,48 @@ class App:
                 "alergias": [{"id": a, "nombre": n} for a, n in ALERGIAS], "basicos": basicos,
                 "recetas": sorted(r["nombre"] for r in self.recetas)}
 
-    def plan(self, datos):
+    def _preparar(self, datos):
         formulario = Formulario(**_campos_formulario(datos.get("formulario") or {}))
         recetas, formulario = aplicar_decisiones(self.recetas, formulario, datos.get("decisiones") or {})
         supers = [self.supermercados[s] for s in formulario.supermercados]
         if self.precargar_precios:
             terminos = {t for r in recetas for i in r["ingredientes"] for t in terminos_de_busqueda(i, formulario.alergias)}
             precargar(supers, sorted(terminos))
-        resultado = armar_plan(recetas, formulario, Catalogo(supers, al_buscar=self.al_buscar))
+        return formulario, recetas, Catalogo(supers, al_buscar=self.al_buscar)
+
+    def plan(self, datos):
+        formulario, recetas, catalogo = self._preparar(datos)
+        return resultado_a_json(armar_plan(recetas, formulario, catalogo), formulario, recetas)
+
+    def cambiar(self, datos):
+        """Botón "cambiar": {"formulario", "decisiones", "asignacion", "indice", "descartar"} -> el plan nuevo."""
+        formulario, recetas, catalogo = self._preparar(datos)
+        asignacion = _asignacion(datos.get("asignacion"))
+        indice, descartar = datos.get("indice"), datos.get("descartar") or []
+        if not isinstance(indice, int) or isinstance(indice, bool):
+            raise ValueError("Falta qué comida cambiar.")
+        if not isinstance(descartar, list) or not all(isinstance(x, str) for x in descartar):
+            raise ValueError("Pedido inválido.")
+        resultado = cambiar_receta(recetas, formulario, catalogo, asignacion, indice, descartar)
         return resultado_a_json(resultado, formulario, recetas)
+
+
+def _asignacion(datos):
+    """[{"receta_id": ..., "comidas": [{"dia": ..., "comida": ...}]}] -> [(id, [Comida])]."""
+    if not isinstance(datos, list) or not datos:
+        raise ValueError("Falta el plan actual. Volvé a armarlo.")
+    asignacion = []
+    for coccion in datos:
+        try:
+            comidas = [Comida(c["dia"], c["comida"]) for c in coccion["comidas"]]
+            receta_id = coccion["receta_id"]
+        except (KeyError, TypeError):
+            raise ValueError("El plan actual está incompleto. Volvé a armarlo.") from None
+        if not isinstance(receta_id, str) or not 1 <= len(comidas) <= 2 or any(
+                c.dia not in DIAS_SEMANA or c.comida not in COMIDAS for c in comidas):
+            raise ValueError("El plan actual está incompleto. Volvé a armarlo.")
+        asignacion.append((receta_id, comidas))
+    return asignacion
 
 
 def _campos_formulario(d):
@@ -114,7 +147,8 @@ def crear_manejador(app):
             self._responder(200, archivo.read_bytes(), tipo)
 
         def do_POST(self):
-            if self.path != "/api/plan":
+            accion = {"/api/plan": app.plan, "/api/cambiar": app.cambiar}.get(self.path)
+            if accion is None:
                 return self._responder(404, {"error": "No existe esa dirección."})
             largo = int(self.headers.get("Content-Length") or 0)
             if largo > TAMANIO_MAXIMO:
@@ -123,7 +157,9 @@ def crear_manejador(app):
                 datos = json.loads(self.rfile.read(largo) or b"{}")
                 if not isinstance(datos, dict):
                     raise ValueError("Pedido inválido.")
-                return self._responder(200, app.plan(datos))
+                return self._responder(200, accion(datos))
+            except SinOtraReceta as error:
+                return self._responder(409, {"error": str(error)})
             except json.JSONDecodeError:
                 return self._responder(400, {"error": "Pedido inválido."})
             except ValueError as error:

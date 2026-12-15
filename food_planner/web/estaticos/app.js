@@ -16,6 +16,9 @@ const enviar = document.getElementById("enviar");
 // Respuestas a "falta un producto", que se acumulan entre una vuelta y otra.
 let decisiones = {};
 let ultimoFormulario = null;
+// Último plan mostrado y, para el botón "cambiar", las recetas que ya se descartaron en cada cocción.
+let ultimoResultado = null;
+let descartadas = {};
 
 // ---------------------------------------------------------------- utilidades
 
@@ -165,6 +168,8 @@ async function pedirPlan(datos) {
     });
     const cuerpo = await respuesta.json();
     if (!respuesta.ok) throw new Error(cuerpo.error || "Algo salió mal.");
+    ultimoResultado = cuerpo;
+    descartadas = {};
     mostrarResultado(cuerpo);
   } catch (error) {
     mostrarError(error.message === "Failed to fetch"
@@ -178,7 +183,7 @@ async function pedirPlan(datos) {
 
 // ---------------------------------------------------------------- resultado
 
-function mostrarResultado(r) {
+function mostrarResultado(r, { desplazar = true, cambiadas = [] } = {}) {
   resultado.replaceChildren(
     seccionAvisos(r),
     seccionMenu(r),
@@ -191,7 +196,45 @@ function mostrarResultado(r) {
       el("button", { type: "button", class: "boton-secundario", onclick: () => window.print() }, "Imprimir")),
   );
   resultado.hidden = false;
-  resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+  for (const indice of cambiadas) {
+    for (const fila of resultado.querySelectorAll(`.menu li[data-coccion="${indice}"]`)) fila.classList.add("recien-cambiada");
+  }
+  if (desplazar) resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function cambiar(indice, boton) {
+  const coccion = ultimoResultado.asignacion[indice];
+  const clave = JSON.stringify(coccion.comidas);
+  const descartar = descartadas[clave] || [];
+  const aviso = document.getElementById("aviso-cambio");
+  for (const b of resultado.querySelectorAll(".boton-cambiar")) b.disabled = true;
+  boton.textContent = "Buscando…";
+  aviso.hidden = true;
+  try {
+    const respuesta = await fetch("/api/cambiar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ formulario: ultimoFormulario, decisiones, asignacion: ultimoResultado.asignacion,
+        indice, descartar }),
+    });
+    const cuerpo = await respuesta.json();
+    if (!respuesta.ok) throw new Error(cuerpo.error || "Algo salió mal.");
+    descartadas[clave] = [...descartar, coccion.receta_id];
+    // El recorte por presupuesto (si hubo) no cambia: es el mismo plan con otra receta.
+    const nuevo = { ...cuerpo, alcanza: ultimoResultado.alcanza, falta: ultimoResultado.falta,
+      recortes: ultimoResultado.recortes, total_sin_recortes: ultimoResultado.total_sin_recortes };
+    ultimoResultado = nuevo;
+    const arriba = boton.getBoundingClientRect().top;
+    mostrarResultado(nuevo, { desplazar: false, cambiadas: [indice] });
+    const fila = resultado.querySelector(`.menu li[data-coccion="${indice}"]`);
+    if (fila) window.scrollBy(0, fila.getBoundingClientRect().top - arriba);
+  } catch (error) {
+    for (const b of resultado.querySelectorAll(".boton-cambiar")) b.disabled = false;
+    boton.textContent = "cambiar";
+    aviso.textContent = error.message === "Failed to fetch"
+      ? "No pudimos conectarnos con la app. ¿Está andando el servidor?" : error.message;
+    aviso.hidden = false;
+  }
 }
 
 function seccionAvisos(r) {
@@ -215,12 +258,22 @@ function seccionMenu(r) {
     if (!m.receta) marca = el("span", { class: "marca marca-sin" }, "sin receta");
     else if (m.se_cocina) marca = el("span", { class: "marca" }, "se cocina");
     else marca = el("span", { class: "marca marca-sobra" }, `sobra de ${m.sobra_de}`);
-    return el("li", {},
+    const otras = m.coccion === null ? [] : r.asignacion[m.coccion].comidas;
+    const tambien = otras.length > 1 ? " (cambia las dos comidas, porque es la misma cocción)" : "";
+    return el("li", { "data-coccion": m.coccion },
       el("span", { class: "cuando" }, `${m.dia_texto} · ${m.comida}`),
       el("span", { class: "que" }, m.favorita ? el("span", { class: "estrella", title: "Favorito" }, "★ ") : "",
-        m.receta || "—", marca));
+        m.receta || "—", marca),
+      m.receta ? el("button", {
+        type: "button", class: "boton-cambiar", title: `Cambiar por otra receta${tambien}`,
+        "aria-label": `Cambiar ${m.receta} de ${m.texto}${tambien}`,
+        onclick: (e) => cambiar(m.coccion, e.currentTarget),
+      }, "cambiar") : "");
   });
-  return el("section", { class: "tarjeta" }, el("h2", {}, "Menú de la semana"), el("ul", { class: "menu" }, filas));
+  return el("section", { class: "tarjeta" }, el("h2", {}, "Menú de la semana"),
+    el("p", { class: "ayuda" }, "¿No te gusta alguna? Tocá \"cambiar\" y te proponemos otra que entre en la plata."),
+    el("p", { class: "aviso", id: "aviso-cambio", role: "alert", hidden: true }),
+    el("ul", { class: "menu" }, filas));
 }
 
 function seccionCompras(r) {

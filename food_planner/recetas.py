@@ -43,12 +43,12 @@ def terminos_de_busqueda(ingrediente, alergias):
 # Proteína principal de una receta, para medir la variedad del plan. Va en orden: la primera que aparece manda
 # (una tarta de jamón y huevo cuenta como "embutidos"; unas hamburguesas con carne y huevo, como "vaca").
 PROTEINAS = [
-    ("vaca", {"bife de chorizo", "carne para milanesa", "roast beef", "carne picada"}),
+    ("vaca", {"bife de chorizo", "carne para milanesa", "roast beef", "carne picada", "hamburguesas de carne", "matambre"}),
     ("pollo", {"suprema de pollo", "muslo de pollo"}),
     ("cerdo", {"carré de cerdo"}),
     ("pescado", {"filet de merluza", "atún al natural"}),
-    ("embutidos", {"salchichas", "jamón cocido"}),
-    ("legumbres", {"lentejas secas", "garbanzos"}),
+    ("embutidos", {"salchichas", "jamón cocido", "chorizo parrillero"}),
+    ("legumbres", {"lentejas secas", "garbanzos", "porotos"}),
     ("huevo", {"huevo"}),
 ]
 
