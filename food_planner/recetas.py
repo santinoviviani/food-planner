@@ -75,11 +75,15 @@ def adaptar_receta(receta, elegidos):
     """Adapta la receta a los productos elegidos.
 
     `elegidos` es un diccionario {nombre del ingrediente: Producto o None}. None quiere decir
-    que el súper no lo tiene.
+    que el súper no lo tiene. Si un ingrediente no está en el diccionario (por ejemplo, un básico
+    que el usuario ya tiene en casa), se deja como está.
     """
     ingredientes, avisos, faltantes, pasos_previos = [], [], [], []
     for ingrediente in receta["ingredientes"]:
-        producto = elegidos.get(ingrediente["nombre"])
+        if ingrediente["nombre"] not in elegidos:
+            ingredientes.append(dict(ingrediente))
+            continue
+        producto = elegidos[ingrediente["nombre"]]
         if producto is None:
             if ingrediente.get("opcional"):
                 avisos.append(f"No encontramos {ingrediente['nombre']} en el súper. La receta sale igual sin eso.")

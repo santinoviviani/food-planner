@@ -90,9 +90,17 @@ class SuperVtex:
         if oferta is None:
             return None
         nombre = p.get("productName", "")
-        cantidad = leer_cantidad(nombre) or cantidad_por_medida(item.get("measurementUnit"), item.get("unitMultiplier"))
         precio = oferta.get("Price") or None
         lista = oferta.get("ListPrice") or None
+        cantidad = leer_cantidad(nombre)
+        if cantidad is None:
+            # Productos por peso ("Zanahoria x kg."): se venden de a `unitMultiplier` kilos y la
+            # búsqueda da el precio por kilo. Se pasa a precio por lo que se vende.
+            cantidad = cantidad_por_medida(item.get("measurementUnit"), item.get("unitMultiplier"))
+            if cantidad is not None:
+                multiplicador = item.get("unitMultiplier") or 1
+                precio = precio * multiplicador if precio else precio
+                lista = lista * multiplicador if lista else lista
         # Algunos sitios VTEX devuelven un precio de lista absurdo; si es menor al actual o
         # más de 10 veces mayor, no se usa.
         if lista is not None and precio is not None and (lista < precio or lista > precio * 10):
@@ -143,8 +151,12 @@ class SuperVtex:
                 p.zona = f"{self.nombre_zona} (CP {self.codigo_postal})"
                 continue
             # La simulación da los precios en centavos.
+            # sellingPrice es por lo que se vende (en productos por peso, `unitMultiplier` kilos);
+            # listPrice es por unidad de medida (por kilo), así que se lleva a lo mismo.
             venta = item.get("sellingPrice") or item.get("price")
             lista = item.get("listPrice")
+            if lista:
+                lista = lista * (item.get("unitMultiplier") or 1)
             if venta:
                 p.precio = venta / 100
             if lista and venta and lista >= venta:

@@ -208,6 +208,45 @@ class TestSuperVtex(unittest.TestCase):
         self.assertFalse(any(p.disponible for p in productos))
 
 
+ZANAHORIA = {"products": [{"productName": "Zanahoria x kg.", "items": [{
+    "itemId": "77", "measurementUnit": "kg", "unitMultiplier": 0.5,
+    "sellers": [{"sellerId": "1", "commertialOffer": {"Price": 1599, "ListPrice": 1599, "AvailableQuantity": 50}}]}]}]}
+
+
+class TestProductosPorPeso(unittest.TestCase):
+    """Carrefour vende la zanahoria de a 500 g: la búsqueda y el listPrice vienen por kilo."""
+
+    def buscar(self, simulacion):
+        def pedir(url, cuerpo=None):
+            if "/regions" in url:
+                return [{"id": "R"}]
+            if "intelligent-search" in url:
+                return ZANAHORIA
+            if simulacion is None:
+                raise OSError("sin conexión")
+            return simulacion
+        return SuperVtex("Prueba", "super.test", pedir_json=pedir).buscar("zanahoria")[0]
+
+    def test_simulacion_sin_oferta_falsa(self):
+        p = self.buscar({"items": [{"id": "77", "price": 139900, "listPrice": 139900, "sellingPrice": 69950,
+                                    "unitMultiplier": 0.5, "measurementUnit": "kg", "availability": "available"}]})
+        self.assertEqual((p.cantidad, p.unidad), (500, "g"))
+        self.assertEqual((p.precio, p.precio_lista), (699.5, 699.5))
+        self.assertFalse(p.en_oferta)
+        self.assertEqual(p.precio_por_unidad, 1399)
+
+    def test_simulacion_con_oferta_real(self):
+        p = self.buscar({"items": [{"id": "77", "price": 120000, "listPrice": 139900, "sellingPrice": 60000,
+                                    "unitMultiplier": 0.5, "availability": "available"}]})
+        self.assertEqual((p.precio, p.precio_lista), (600, 699.5))
+        self.assertTrue(p.en_oferta)
+
+    def test_sin_simulacion_el_precio_de_busqueda_se_pasa_a_lo_que_se_vende(self):
+        p = self.buscar(None)
+        self.assertEqual((p.precio, p.cantidad), (799.5, 500))
+        self.assertEqual(p.precio_por_unidad, 1599)
+
+
 def polenta(nombre, sku, colecciones):
     return {"productName": nombre, "productClusters": [{"id": str(i), "name": c} for i, c in enumerate(colecciones)],
             "items": [{"itemId": sku, "sellers": [{"sellerId": "1", "commertialOffer": {

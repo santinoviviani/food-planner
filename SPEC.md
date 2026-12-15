@@ -28,6 +28,24 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Cada receta con porciones para la cantidad de personas, ingredientes en gramos o unidades y el paso a paso.
 - Si una comida rinde para dos días, lo aprovecha (cocinar una vez, comer dos).
 
+## Cómo se arma el plan (sin IA)
+1. Comidas de la semana: cada día elegido por cada comida elegida (almuerzo, cena), en orden.
+2. Filtros, en código y con tests:
+   - Electrodomésticos: la receta solo usa los que tiene.
+   - Alergias: si un ingrediente obligatorio tiene el alérgeno, la receta no entra. Si es opcional, se saca el ingrediente y se avisa. Las alergias escritas en "otro" se tratan como ingredientes prohibidos (se buscan en el nombre del ingrediente).
+   - Lo que no le gusta: igual que "otro": si es un ingrediente obligatorio, la receta no entra; si es opcional, se saca y se avisa.
+   - Fit: si quiere comida fit, solo entran recetas fit.
+   - Si a la receta le falta en el súper un producto obligatorio, no se elige sola: queda en una lista de "recetas con faltantes" para preguntarle al usuario.
+3. Cocinar una vez, comer dos: cada vez que se cocina, la comida alcanza para esa comida y la siguiente, si la receta aguanta en la heladera los días que hay entre las dos (`dias_heladera`). Máximo dos comidas por vez.
+4. Elección de recetas: primero las más baratas por porción, sin repetir mientras haya recetas distintas para elegir.
+5. Porciones: personas × comidas que cubre. Si la receta se hace por tanda (por ejemplo una tarta de 4), se redondea para arriba a tandas enteras.
+6. Lista de compras:
+   - Se suman las cantidades de cada ingrediente en todo el menú.
+   - Los básicos que el usuario tildó como que tiene no se compran.
+   - Se compran paquetes enteros. Entre los productos que coinciden con el ingrediente en los súper elegidos, se compra el que cuesta menos en total para la cantidad que hace falta (así no se compra un maple de 30 huevos si hacen falta 4). En la lista figura el súper de cada producto.
+7. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar las comidas que más ahorran hasta entrar en el presupuesto. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
+8. Si el usuario tiene alguna alergia, el plan muestra "revisá la etiqueta".
+
 ## De dónde salen las recetas
 - Una base fija de recetas propia (archivo JSON), cada una con: ingredientes y cantidades por porción, electrodomésticos que necesita, alérgenos, si es fit, tiempo y paso a paso.
 - Los alérgenos de cada ingrediente se marcan a lo seguro: si un producto suele tenerlo (por ejemplo soja o leche en el jamón cocido), se marca.

@@ -14,7 +14,7 @@
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
         {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -789,7 +789,7 @@
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
-        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}

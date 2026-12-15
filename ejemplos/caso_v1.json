@@ -1,0 +1,13 @@
+{
+  "presupuesto": 40000,
+  "dias": ["lunes", "martes", "miercoles", "jueves", "viernes"],
+  "comidas": ["cena"],
+  "personas": 1,
+  "electrodomesticos": ["hornalla", "microondas"],
+  "fit": false,
+  "alergias": ["mani"],
+  "otras_alergias": [],
+  "no_le_gusta": ["cebolla"],
+  "basicos_en_casa": ["sal", "aceite de girasol"],
+  "supermercados": ["Carrefour", "Día"]
+}

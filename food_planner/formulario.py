@@ -1,0 +1,46 @@
+"""Los datos que carga el usuario en el formulario (ver SPEC.md, "Qué le pregunta la app al usuario")."""
+import json
+import unicodedata
+from dataclasses import dataclass, field
+from pathlib import Path
+
+DIAS_SEMANA = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
+COMIDAS = ["almuerzo", "cena"]
+SUPERMERCADOS_V1 = ["Carrefour", "Día"]
+
+
+def normalizar(texto):
+    return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii").lower().strip()
+
+
+@dataclass
+class Formulario:
+    presupuesto: float
+    dias: list
+    comidas: list
+    personas: int = 1
+    electrodomesticos: set = field(default_factory=set)
+    fit: bool = False
+    alergias: set = field(default_factory=set)            # "gluten", "lacteos", "huevo", "mani", ...
+    otras_alergias: list = field(default_factory=list)    # Texto libre de "otro".
+    no_le_gusta: list = field(default_factory=list)
+    basicos_en_casa: set = field(default_factory=set)     # Nombres de ingredientes básicos que ya tiene.
+    supermercados: list = field(default_factory=lambda: ["Carrefour"])
+
+    def __post_init__(self):
+        self.dias = sorted({normalizar(d) for d in self.dias}, key=DIAS_SEMANA.index)
+        self.comidas = [c for c in COMIDAS if c in {normalizar(x) for x in self.comidas}]
+        self.electrodomesticos = set(self.electrodomesticos)
+        self.alergias = {normalizar(a).replace(" ", "_") for a in self.alergias}
+        self.basicos_en_casa = set(self.basicos_en_casa)
+        if self.presupuesto <= 0:
+            raise ValueError("El presupuesto tiene que ser mayor a cero.")
+        if self.personas < 1:
+            raise ValueError("Tiene que ser para al menos una persona.")
+        otros = [s for s in self.supermercados if s not in SUPERMERCADOS_V1]
+        if otros:
+            raise ValueError(f"En la versión 1 solo se puede elegir Carrefour o Día (próximamente: {', '.join(otros)}).")
+
+    @classmethod
+    def desde_json(cls, ruta):
+        return cls(**json.loads(Path(ruta).read_text(encoding="utf-8")))
