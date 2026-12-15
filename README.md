@@ -4,7 +4,7 @@ App web que arma la semana de comidas a partir de un presupuesto: qué comprar y
 
 Pensada para gente que recién empieza a vivir sola o que no sabe por dónde arrancar con las compras y la cocina.
 
-Estado: versión 1 terminada. Versión 2 en curso: la parte 1 (IA con la API de Claude) está programada y falta probarla con una clave real. El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
+Estado: versión 1 terminada. Versión 2 en curso: la parte 1 (IA con Gemini, gratis) está programada y falta probarla con una clave real. El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
 
 ## Qué hace
 
@@ -38,23 +38,17 @@ Las alergias se filtran en el código, receta por receta, y la app siempre te re
 
 ## Cómo abrirla
 
-Hace falta Python 3 (está probada con Python 3.15).
+Hace falta Python 3 (está probada con Python 3.15). No hay que instalar nada más: usa solo la biblioteca estándar, también para la IA.
 
 1. Abrí una terminal en la carpeta del proyecto.
-2. Instalá lo que usa la IA (el paquete oficial `anthropic`). Es lo único que hay que instalar; sin la IA la app anda igual:
-
-   ```powershell
-   python -m pip install -r requirements.txt
-   ```
-
-3. Arrancá la app:
+2. Arrancá la app:
 
    ```powershell
    python -m food_planner.web
    ```
 
-4. Entrá a http://localhost:8000 en el navegador.
-5. Para cerrarla, apretá Ctrl+C en la terminal.
+3. Entrá a http://localhost:8000 en el navegador.
+4. Para cerrarla, apretá Ctrl+C en la terminal.
 
 Para abrirla desde el celular en la misma red wifi, arrancala así y entrá desde el celular a `http://<la IP de tu computadora>:8000`:
 
@@ -70,12 +64,22 @@ Necesita internet para consultar los precios. La primera vez que armás un plan 
 
 Con la IA, la app puede sumar hasta 2 recetas caseras nuevas cuando al menú le falta variedad o alguno de tus favoritos, y reescribe los pasos cuando reemplazás un ingrediente. Las recetas de la IA solo pueden usar ingredientes de la base y pasan por los mismos filtros que las demás (alergias, lo que no te gusta, con qué cocinás y la plata).
 
-1. Copiá `config_local.example.json` como `config_local.json`.
-2. Poné tu clave de la API de Claude en `anthropic_api_key`. La sacás de la consola de Claude (platform.claude.com), en "API keys".
-3. Si querés, cambiá el modelo en `modelo` (por defecto `claude-opus-5-5`).
-4. Volvé a arrancar la app. En la terminal tiene que decir "IA: activa".
+Usa Gemini con el nivel gratuito de Google AI Studio: no hace falta tarjeta.
+
+1. Sacá una clave gratis:
+   1. Entrá a https://aistudio.google.com/apikey con tu cuenta de Google.
+   2. La primera vez, aceptá los términos: AI Studio crea solo un proyecto de Google Cloud para la clave.
+   3. Tocá "Create API key" y copiá la clave.
+2. Copiá `config_local.example.json` como `config_local.json` y pegá la clave en `gemini_api_key`.
+3. Volvé a arrancar la app. En la terminal tiene que decir "IA: activa, Gemini (gemini-4-hydrogen)".
 
 `config_local.json` nunca se sube al repo (está en `.gitignore`). Sin clave, la casilla de la IA aparece apagada y el plan se arma solo con las recetas de la base.
+
+El nivel gratuito tiene un límite de pedidos por minuto y por día; el diario se renueva a la madrugada (medianoche de California). Si se llega al límite, la app sigue andando sin IA y te avisa. En el nivel gratuito Google puede usar lo que se le manda para mejorar sus productos. La app no le manda tus datos personales: solo ingredientes, precios, electrodomésticos y nombres de recetas.
+
+Para cambiar de proveedor o de modelo, editá `config_local.json`:
+- `"modelo"`: vacío usa el de por defecto (`gemini-4-hydrogen`).
+- `"proveedor": "claude"` usa la API de Claude (paga) con `anthropic_api_key`. Para eso hay que instalar el paquete `anthropic` (`python -m pip install anthropic`).
 
 ## Otras formas de usarla
 

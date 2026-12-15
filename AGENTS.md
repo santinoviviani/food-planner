@@ -9,7 +9,8 @@
 - Backend en Python.
 - Frontend web simple (HTML, CSS y JavaScript), servido por el mismo backend.
 - Recetas en `data/recetas.json`.
-- La clave de la API de IA va en `config_local.json`, que nunca se sube (está en `.gitignore`). En el repo va `config_local.example.json` sin claves.
+- IA: Gemini con el nivel gratuito de Google AI Studio por defecto (el usuario no paga una API), llamado con la biblioteca estándar. El proveedor se elige en `config_local.json` (`gemini` o `claude`). Si se llega al límite gratuito o la IA falla, la app sigue andando sin IA y avisa.
+- Las claves de la IA (`gemini_api_key`, `anthropic_api_key`) van en `config_local.json`, que nunca se sube (está en `.gitignore`). En el repo va `config_local.example.json` sin claves.
 
 ## Reglas
 - Las alergias se filtran en código, con tests. La IA nunca es la única barrera.

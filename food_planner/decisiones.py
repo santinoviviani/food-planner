@@ -59,13 +59,13 @@ def _reemplazar(receta, original, nuevo, conocidos, reescribir=None):
     reemplazo.pop("como_se_mide", None)
     reemplazo["reemplaza_a"] = original
     receta["ingredientes"][receta["ingredientes"].index(viejo)] = reemplazo
-    pasos = None
+    pasos, problema = None, None
     if reescribir is not None:
         from .ia import ErrorIA, pasos_reescritos_validos
         try:
             pasos = reescribir(anterior, original, nuevo)
-        except ErrorIA:
-            pasos = None
+        except ErrorIA as error:
+            pasos, problema = None, str(error)
         if not pasos_reescritos_validos(pasos, nuevo):
             pasos = None
     if pasos:
@@ -75,6 +75,8 @@ def _reemplazar(receta, original, nuevo, conocidos, reescribir=None):
     else:
         receta["pasos"] = [f"En esta receta reemplazamos {original} por {nuevo}: donde diga {original}, usá {nuevo}."] \
             + receta["pasos"]
+        if problema:
+            receta["aviso_reemplazo"] = f"No pudimos usar la IA para ajustar los pasos: {problema}"
     return receta
 
 

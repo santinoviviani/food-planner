@@ -1,28 +1,34 @@
-"""IA con la API de Claude (ver SPEC.md, "Versión 2", parte 1).
+"""IA para proponer recetas y reescribir reemplazos (ver SPEC.md, "Versión 2", parte 1).
 
-La IA propone recetas fuera de la base y reescribe los pasos cuando se reemplaza un ingrediente.
-Nunca decide sola lo que importa:
+El proveedor se elige en config_local.json (que nunca se sube; ver config_local.example.json):
+- "gemini" (por defecto): Gemini, con el nivel gratuito de Google AI Studio. Se llama con la biblioteca
+  estándar, sin dependencias.
+- "claude": la API de Claude. Necesita el paquete `anthropic` (pip install anthropic).
+
+La IA nunca decide sola lo que importa:
 - Las recetas que propone se validan acá, en código: solo pueden usar ingredientes de la base (que ya tienen
   sus alérgenos marcados a lo seguro y su término de búsqueda), y después pasan por los mismos filtros y el
   mismo puntaje que las de la base (alergias, electrodomésticos, lo que no le gusta, fit y presupuesto).
 - Los precios salen del súper, nunca de la IA.
-
-La clave va en config_local.json, que nunca se sube (ver config_local.example.json).
+- Si no hay clave, se llega al límite gratuito o la IA falla, la app sigue andando sin IA y avisa.
 """
 import copy
 import json
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from .formulario import COMIDAS, normalizar
 from .recetas import GUARNICIONES
 
 ARCHIVO_CONFIG = Path(__file__).resolve().parents[1] / "config_local.json"
-MODELO_POR_DEFECTO = "claude-opus-5-5"
+PROVEEDOR_POR_DEFECTO = "gemini"
+MODELOS_POR_DEFECTO = {"gemini": "gemini-4-hydrogen", "claude": "claude-opus-5-5"}
+CLAVES = {"gemini": "gemini_api_key", "claude": "anthropic_api_key"}
+NOMBRES = {"gemini": "Gemini", "claude": "Claude"}
 MAXIMO_RECETAS_IA = 2
-# Modelos que aceptan la receta de respaldo del servidor si el modelo se niega a contestar.
-MODELOS_CON_RESPALDO = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2",
-                        "claude-fable-5-1"}
 ELECTRODOMESTICOS = ["hornalla", "horno", "microondas", "freidora de aire", "pava eléctrica", "licuadora",
                      "procesadora", "olla a presión"]
 
@@ -31,8 +37,12 @@ class ErrorIA(Exception):
     """La IA no se pudo usar. El mensaje es para el usuario y nunca incluye la clave."""
 
 
+class LimiteIA(ErrorIA):
+    """Se llegó al límite de pedidos (por ejemplo, el del nivel gratuito de Gemini)."""
+
+
 def cargar_config(archivo=ARCHIVO_CONFIG):
-    """{"clave": ..., "modelo": ...} o None si no hay clave."""
+    """{"proveedor", "clave", "modelo"} o None si no hay clave para el proveedor elegido."""
     archivo = Path(archivo)
     if not archivo.exists():
         return None
@@ -40,13 +50,20 @@ def cargar_config(archivo=ARCHIVO_CONFIG):
         datos = json.loads(archivo.read_text(encoding="utf-8"))
     except ValueError:
         raise ErrorIA("config_local.json no es un JSON válido: compará con config_local.example.json.") from None
-    clave = str(datos.get("anthropic_api_key") or "").strip()
+    if not isinstance(datos, dict):
+        raise ErrorIA("config_local.json no tiene el formato de config_local.example.json.")
+    proveedor = str(datos.get("proveedor") or PROVEEDOR_POR_DEFECTO).strip().lower()
+    if proveedor not in CLAVES:
+        raise ErrorIA(f"el proveedor \"{proveedor}\" no existe en config_local.json: usá "
+                      f"{' o '.join(sorted(CLAVES))}.")
+    clave = str(datos.get(CLAVES[proveedor]) or "").strip()
     if not clave:
         return None
-    return {"clave": clave, "modelo": str(datos.get("modelo") or MODELO_POR_DEFECTO).strip()}
+    modelo = str(datos.get("modelo") or MODELOS_POR_DEFECTO[proveedor]).strip()
+    return {"proveedor": proveedor, "clave": clave, "modelo": modelo}
 
 
-# ---------------------------------------------------------------- cliente
+# ---------------------------------------------------------------- pedidos
 
 SISTEMA_RECETAS = """Sos un cocinero argentino que escribe recetas caseras para alguien que vive solo y nunca cocinó.
 Proponés comidas comunes en una casa argentina (nada raro ni gourmet), baratas y fáciles.
@@ -62,12 +79,127 @@ Te pasan una receta y un ingrediente que se reemplaza por otro. Reescribí los p
 cambiá lo que haga falta (cortes, tiempos de cocción, en qué momento se agrega), en español rioplatense, concreto y claro.
 No agregues ingredientes que no estén en la lista. Nombrá el ingrediente nuevo con su nombre exacto."""
 
+ESQUEMA_PASOS = {"type": "object", "additionalProperties": False, "required": ["pasos"],
+                 "properties": {"pasos": {"type": "array", "items": {"type": "string"}}}}
 
-class AsistenteClaude:
-    """Habla con la API de Claude con el paquete oficial `anthropic`. Los tests usan uno de mentira."""
 
-    def __init__(self, clave, modelo=MODELO_POR_DEFECTO, cliente=None):
-        import anthropic   # Solo hace falta si la IA está activa.
+class Asistente:
+    """Lo común a todos los proveedores. Cada uno implementa `_json(sistema, pedido, esquema) -> dict`."""
+    proveedor = None
+    modelo = None
+
+    @property
+    def nombre(self):
+        return f"{NOMBRES[self.proveedor]} ({self.modelo})"
+
+    def _json(self, sistema, pedido, esquema):
+        raise NotImplementedError
+
+    def proponer_recetas(self, pedido):
+        """`pedido` lo arma `con_ia.armar_pedido`. Devuelve una lista de recetas crudas (sin validar)."""
+        esquema = esquema_de_recetas(pedido["ingredientes"], pedido["electrodomesticos"], pedido["comidas"])
+        datos = self._json(SISTEMA_RECETAS, json.dumps(pedido, ensure_ascii=False, indent=1), esquema)
+        recetas = datos.get("recetas") if isinstance(datos, dict) else None
+        return recetas if isinstance(recetas, list) else []
+
+    def reescribir_pasos(self, receta, original, nuevo):
+        """Los pasos de `receta` usando `nuevo` en vez de `original`. Devuelve una lista de textos (sin validar)."""
+        pedido = {"receta": receta["nombre"], "ingredientes": [i["nombre"] for i in receta["ingredientes"]],
+                  "pasos": receta["pasos"], "se_reemplaza": original, "por": nuevo}
+        datos = self._json(SISTEMA_REEMPLAZO, json.dumps(pedido, ensure_ascii=False, indent=1), ESQUEMA_PASOS)
+        return datos.get("pasos") if isinstance(datos, dict) else None
+
+
+def _leer_json(texto, nombre):
+    try:
+        return json.loads(texto)
+    except (TypeError, ValueError):
+        raise ErrorIA(f"{nombre} respondió algo que no entendemos.") from None
+
+
+class AsistenteGemini(Asistente):
+    """Gemini con el endpoint generateContent y salida JSON con esquema fijo. Solo biblioteca estándar."""
+    proveedor = "gemini"
+    URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+
+    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["gemini"], abrir=urllib.request.urlopen, segundos=120):
+        self._clave, self.modelo, self._abrir, self._segundos = clave, modelo, abrir, segundos
+
+    def _json(self, sistema, pedido, esquema):
+        cuerpo = {
+            "systemInstruction": {"parts": [{"text": sistema}]},
+            "contents": [{"role": "user", "parts": [{"text": pedido}]}],
+            "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": esquema,
+                                 "maxOutputTokens": 16000},
+        }
+        pedido_http = urllib.request.Request(
+            self.URL.format(modelo=urllib.parse.quote(self.modelo, safe="")),
+            data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+            headers={"Content-Type": "application/json", "x-goog-api-key": self._clave})
+        try:
+            with self._abrir(pedido_http, timeout=self._segundos) as respuesta:
+                datos = _leer_json(respuesta.read().decode("utf-8"), "Gemini")
+        except urllib.error.HTTPError as error:
+            raise _error_gemini(error, self.modelo) from None
+        except (urllib.error.URLError, TimeoutError, OSError):
+            raise ErrorIA("no pudimos conectarnos con Gemini. ¿Hay internet?") from None
+        return _texto_gemini(datos)
+
+
+def _error_gemini(error, modelo):
+    """Traduce un error HTTP de Gemini a un mensaje para el usuario (sin la clave)."""
+    try:
+        detalle = json.loads(error.read().decode("utf-8")).get("error", {})
+    except (ValueError, AttributeError, OSError):
+        detalle = {}
+    finally:
+        error.close()
+    estado = str(detalle.get("status") or "")
+    texto = json.dumps(detalle)
+    if error.code == 429 or estado == "RESOURCE_EXHAUSTED":
+        return LimiteIA("se llegó al límite gratuito de Gemini. El límite por día se renueva a la medianoche de "
+                        "California (a la madrugada en Argentina); el límite por minuto, en un rato.")
+    if "API_KEY_INVALID" in texto or error.code in (401, 403) or estado in ("UNAUTHENTICATED", "PERMISSION_DENIED"):
+        return ErrorIA("la clave de Gemini no es válida o no tiene permiso (revisá gemini_api_key en "
+                       "config_local.json).")
+    if error.code == 404 or estado == "NOT_FOUND":
+        return ErrorIA(f"Gemini no tiene el modelo \"{modelo}\" o no está en el nivel gratuito (revisá \"modelo\" "
+                       f"en config_local.json).")
+    if error.code >= 500:
+        return ErrorIA(f"Gemini tuvo un error ({error.code}). Probá de nuevo en un rato.")
+    return ErrorIA(f"Gemini respondió con un error ({error.code}).")
+
+
+def _texto_gemini(datos):
+    if not isinstance(datos, dict):
+        raise ErrorIA("Gemini respondió algo que no entendemos.")
+    if (datos.get("promptFeedback") or {}).get("blockReason"):
+        raise ErrorIA("Gemini no quiso responder este pedido.")
+    candidatos = datos.get("candidates") or []
+    if not candidatos:
+        raise ErrorIA("Gemini no devolvió ninguna respuesta.")
+    candidato = candidatos[0]
+    motivo = candidato.get("finishReason")
+    if motivo == "MAX_TOKENS":
+        raise ErrorIA("la respuesta de Gemini quedó cortada.")
+    if motivo not in (None, "STOP"):
+        raise ErrorIA("Gemini no quiso responder este pedido.")
+    partes = (candidato.get("content") or {}).get("parts") or []
+    texto = "".join(p.get("text", "") for p in partes if isinstance(p, dict) and not p.get("thought"))
+    return _leer_json(texto, "Gemini")
+
+
+class AsistenteClaude(Asistente):
+    """La API de Claude con el paquete oficial `anthropic` (solo si se elige "claude" en config_local.json)."""
+    proveedor = "claude"
+    # Modelos que aceptan la receta de respaldo del servidor si el modelo se niega a contestar.
+    CON_RESPALDO = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"}
+
+    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["claude"], cliente=None):
+        try:
+            import anthropic
+        except ImportError:
+            raise ErrorIA("para usar Claude falta instalar el paquete anthropic (pip install anthropic).") from None
         self._anthropic = anthropic
         self.modelo = modelo
         self.cliente = cliente or anthropic.Anthropic(api_key=clave, timeout=180.0)
@@ -79,59 +211,43 @@ class AsistenteClaude:
                           output_config={"effort": "medium",
                                          "format": {"type": "json_schema", "schema": esquema}})
         try:
-            if self.modelo in MODELOS_CON_RESPALDO:
+            if self.modelo in self.CON_RESPALDO:
                 respuesta = self.cliente.beta.messages.create(
                     betas=["server-side-fallback-2026-07-01"], fallbacks="default", **argumentos)
             else:
                 respuesta = self.cliente.messages.create(**argumentos)
         except a.AuthenticationError:
-            raise ErrorIA("la clave de la IA no es válida (revisá config_local.json).") from None
+            raise ErrorIA("la clave de Claude no es válida (revisá anthropic_api_key en config_local.json).") from None
         except a.PermissionDeniedError:
-            raise ErrorIA("la clave de la IA no tiene permiso para usar ese modelo.") from None
+            raise ErrorIA("la clave de Claude no tiene permiso para usar ese modelo.") from None
         except a.NotFoundError:
             raise ErrorIA(f"no existe el modelo \"{self.modelo}\" (revisá config_local.json).") from None
         except a.RateLimitError:
-            raise ErrorIA("la IA está ocupada. Probá de nuevo en un rato.") from None
+            raise LimiteIA("se llegó al límite de pedidos de Claude. Probá de nuevo en un rato.") from None
         except a.APIStatusError as error:
-            raise ErrorIA(f"la IA respondió con un error ({error.status_code}). Puede ser que no quede "
+            raise ErrorIA(f"Claude respondió con un error ({error.status_code}). Puede ser que no quede "
                           "crédito en la cuenta.") from None
         except a.APIConnectionError:
-            raise ErrorIA("no pudimos conectarnos con la IA. ¿Hay internet?") from None
+            raise ErrorIA("no pudimos conectarnos con Claude. ¿Hay internet?") from None
         if respuesta.stop_reason == "refusal":
-            raise ErrorIA("la IA no quiso responder este pedido.")
+            raise ErrorIA("Claude no quiso responder este pedido.")
         if respuesta.stop_reason == "max_tokens":
-            raise ErrorIA("la respuesta de la IA quedó cortada.")
+            raise ErrorIA("la respuesta de Claude quedó cortada.")
         texto = next((b.text for b in respuesta.content if b.type == "text"), None)
-        try:
-            return json.loads(texto)
-        except (TypeError, ValueError):
-            raise ErrorIA("la IA respondió algo que no entendemos.") from None
-
-    def proponer_recetas(self, pedido):
-        """`pedido` lo arma `armar_pedido`. Devuelve una lista de recetas crudas (sin validar)."""
-        esquema = esquema_de_recetas(pedido["ingredientes"], pedido["electrodomesticos"], pedido["comidas"])
-        datos = self._json(SISTEMA_RECETAS, json.dumps(pedido, ensure_ascii=False, indent=1), esquema)
-        recetas = datos.get("recetas") if isinstance(datos, dict) else None
-        return recetas if isinstance(recetas, list) else []
-
-    def reescribir_pasos(self, receta, original, nuevo):
-        """Los pasos de `receta` usando `nuevo` en vez de `original`. Devuelve una lista de textos (sin validar)."""
-        pedido = {"receta": receta["nombre"], "ingredientes": [i["nombre"] for i in receta["ingredientes"]],
-                  "pasos": receta["pasos"], "se_reemplaza": original, "por": nuevo}
-        esquema = {"type": "object", "additionalProperties": False, "required": ["pasos"],
-                   "properties": {"pasos": {"type": "array", "items": {"type": "string"}}}}
-        datos = self._json(SISTEMA_REEMPLAZO, json.dumps(pedido, ensure_ascii=False, indent=1), esquema)
-        return datos.get("pasos") if isinstance(datos, dict) else None
+        return _leer_json(texto, "Claude")
 
 
 def crear_asistente(archivo=ARCHIVO_CONFIG):
-    """El asistente si hay clave en config_local.json; si no, None."""
+    """El asistente del proveedor elegido en config_local.json, o None si no hay clave."""
     config = cargar_config(archivo)
-    return AsistenteClaude(config["clave"], config["modelo"]) if config else None
+    if not config:
+        return None
+    clase = AsistenteGemini if config["proveedor"] == "gemini" else AsistenteClaude
+    return clase(config["clave"], config["modelo"])
 
 
 def esquema_de_recetas(ingredientes, electrodomesticos, comidas):
-    """Formato fijo de la respuesta (salida estructurada de la API). El código igual lo vuelve a validar."""
+    """Formato fijo de la respuesta (salida estructurada). El código igual lo vuelve a validar."""
     ingrediente = {"type": "object", "additionalProperties": False, "required": ["nombre", "cantidad", "opcional"],
                    "properties": {"nombre": {"type": "string", "enum": sorted(i["nombre"] for i in ingredientes)},
                                   "cantidad": {"type": "number"}, "opcional": {"type": "boolean"}}}
@@ -183,6 +299,8 @@ def receta_de_la_ia(cruda, conocidos, recetas_base):
     for campo, minimo, maximo in (("tiempo_minutos", 5, 240), ("dias_heladera", 0, 4), ("nivel", 1, 3),
                                   ("popularidad", 2, 3)):
         valor = cruda.get(campo)
+        if isinstance(valor, float) and valor.is_integer():
+            valor = int(valor)   # Algunos proveedores devuelven 3.0 en vez de 3.
         if not isinstance(valor, int) or isinstance(valor, bool) or not minimo <= valor <= maximo:
             return None, f"tiene un dato inválido ({campo})"
         numeros[campo] = valor

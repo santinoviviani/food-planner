@@ -12,7 +12,7 @@ def main():
     args = parser.parse_args()
     app = App(asistente="config")
     servidor = crear_servidor(app, args.host, args.puerto)
-    print("IA: activa (" + app.asistente.modelo + ")" if app.asistente else "IA: apagada (" + (app.error_ia or "sin clave en config_local.json") + ")")
+    print("IA: activa, " + app.asistente.nombre if app.asistente else "IA: apagada (" + (app.error_ia or "sin clave en config_local.json") + ")")
     print(f"Food Planner andando en http://localhost:{args.puerto}  (Ctrl+C para cerrar)")
     try:
         servidor.serve_forever()

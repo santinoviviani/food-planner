@@ -114,7 +114,7 @@ Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 
 - Menú, lista de compras con total y recetas paso a paso.
 
 ## Qué NO hace todavía
-- IA: la versión 1 arma el plan sin IA. Lo que la sección de recetas dice de la IA (proponer recetas fuera de la base y ajustar reemplazos) es la parte 1 de la versión 2.
+- IA: la versión 1 arma el plan sin IA. Lo que la sección de recetas dice de la IA (proponer recetas fuera de la base y ajustar reemplazos) es la parte 1 de la versión 2 (Gemini por defecto).
 - Cuentas de usuario ni guardar semanas anteriores.
 - Comprar o armar el carrito en la página del súper.
 - Información nutricional detallada (calorías, macros).
@@ -123,9 +123,9 @@ Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 
 - Lista del nutricionista (versión 2, parte 2) y precios de carnicería y verdulería (versión 2, parte 3).
 
 ## Versión 2
-Estado: diseño cerrado. Parte 1 programada, con tests; falta probarla con una clave real. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
+Estado: diseño cerrado. Parte 1 programada, con tests (el 15/12/2026 se cambió el proveedor a Gemini); falta probarla con una clave real. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
 
-### Parte 1: IA con la API de Claude
+### Parte 1: IA (Gemini por defecto, con su nivel gratuito)
 - Para qué se usa:
   - Proponer recetas que no están en la base cuando aportan algo al plan (más variedad, un favorito que la base no tiene o recetas para lo que el usuario puede cocinar).
   - Ajustar los reemplazos cuando falta un producto o hay algo que no le gusta: en vez de "usá Y donde dice X", la IA reescribe los pasos y las cantidades de la receta con el reemplazo.
@@ -136,15 +136,16 @@ Estado: diseño cerrado. Parte 1 programada, con tests; falta probarla con una c
   - Pasan por los mismos filtros, en código, que las de la base: alergias, electrodomésticos, lo que no le gusta, fit y presupuesto. Los precios salen del súper como siempre, nunca de la IA.
   - Los alérgenos no los decide la IA: cada ingrediente de una receta de la IA tiene que ser uno de los que ya están en la base (con sus alérgenos marcados a lo seguro y su término de búsqueda). Si la IA usa un ingrediente que no existe en la base, la receta se descarta.
   - En el menú y en la receta se marcan como "receta propuesta por la IA".
-- Si no hay clave, se acabó el crédito o la API no responde, el plan se arma igual sin IA y se avisa.
+- Si no hay clave, se llega al límite gratuito o la IA no responde, la app sigue andando sin IA: el plan se arma solo con las recetas de la base y se avisa por qué. Si falla al reescribir un reemplazo, queda el "donde diga X, usá Y" y la receta lo avisa. Cuando se llega al límite no se guarda nada, así que cuando se renueva se vuelve a probar.
 - La clave va en `config_local.json`, que nunca se sube (está en `.gitignore`). En el repo está `config_local.example.json` con los campos vacíos.
-- **Decidido (1a):** cómo se llama a la API.
-  - Se decidió: con el paquete oficial `anthropic` de Python, que sería la única dependencia de la app.
-  - La otra opción es seguir solo con la biblioteca estándar y armar los pedidos HTTP a mano: es más código propio para mantener y a la larga más frágil.
-- **Decidido (1b):** qué modelo.
-  - Se decidió: Claude Opus 5.5 (`claude-opus-5-5`), el más capaz de uso general. Cuesta US$4 por millón de tokens de entrada y US$20 por millón de salida.
-  - Más barato: Claude Sonnet 5.5 (US$2 / US$10) o Claude Haiku 5.5 (US$0,10 / US$0,50).
-  - El modelo va en `config_local.json`, así se puede cambiar sin tocar código.
+- **Proveedor (decidido el 15/12/2026, reemplaza lo anterior):** el usuario no va a pagar una API.
+  - Por defecto se usa Gemini con el nivel gratuito de Google AI Studio (sin tarjeta), con la clave en `gemini_api_key`.
+  - El proveedor se elige en `config_local.json` (`"proveedor": "gemini"` o `"claude"`), sin tocar código. Claude sigue disponible con `anthropic_api_key`, y para usarlo hay que instalar el paquete `anthropic`.
+  - Gemini se llama con la biblioteca estándar (endpoint `generateContent` con salida JSON y un esquema fijo), así que la app no tiene dependencias.
+  - Modelo por defecto: `gemini-4-hydrogen`, que Google recomienda para proyectos nuevos y está en el nivel gratuito. Se puede cambiar en `"modelo"`.
+  - El nivel gratuito tiene límites de pedidos por minuto y por día (el diario se renueva a la medianoche de California). Además, Google puede usar lo que se le manda para mejorar sus productos: la app solo le manda los ingredientes posibles con sus precios, los electrodomésticos, las comidas, la cantidad de personas, el presupuesto por porción, los nombres de las recetas y los favoritos que faltan. No le manda nombres ni datos personales, ni las alergias escritas (los ingredientes prohibidos directamente no se le ofrecen).
+- **Decidido (1a), reemplazado:** se iba a usar el paquete oficial `anthropic` como única dependencia. Con Gemini por defecto ya no hace falta.
+- **Decidido (1b), reemplazado:** el modelo iba a ser Claude Opus 5.5. Ahora es `gemini-4-hydrogen` por defecto, y se cambia en `config_local.json`.
 - **Decidido (1c):** cuándo pide recetas a la IA.
   - Se decidió: con una casilla en el formulario, "sumar recetas nuevas propuestas por la IA", que viene destildada, y solo si el plan no llega al límite de variedad o falta un favorito.
   - La otra opción es pedirlas siempre que haya clave.
@@ -159,7 +160,8 @@ Estado: diseño cerrado. Parte 1 programada, con tests; falta probarla con una c
   - Con clave y la casilla tildada, el caso de la versión 1 con $40.000 (almuerzo y cena) muestra al menos una receta marcada como de la IA, sin maní ni cebolla, hecha con hornalla o microondas, dentro del presupuesto y con su paso a paso.
   - Con un test que simula la API (sin llamarla de verdad): una receta de la IA con maní, con horno (si no lo tiene), con un ingrediente que no está en la base o con el formato roto no entra nunca al menú.
   - Si falta un producto y se elige "reemplazarlo", la receta muestra los pasos reescritos con el reemplazo, y el reemplazo pasa los filtros de alergias.
-  - La clave no aparece en el repo ni en ningún mensaje de la app.
+  - La clave no aparece en el repo ni en ningún mensaje de la app (en Gemini va en un encabezado, nunca en la dirección).
+  - Si se llega al límite gratuito, el plan se arma igual sin IA y avisa que se llegó al límite y cuándo se renueva.
 
 ### Parte 2: lista del nutricionista
 - El usuario pega en un campo de texto libre lo que le indicó su nutricionista (por ejemplo: "carne magra 3 veces por semana, sin frituras, verdura en todas las comidas").
@@ -255,4 +257,4 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Variedad por proteína y guarnición: si se puede, ninguna proteína ni guarnición más de 2 comidas por semana. A las guarniciones de la lista (puré, arroz, ensalada, fideos, verduras) se sumó "papas" (al horno o fritas) y "ninguna" para los platos solos.
 - Si la plata no alcanza para la variedad, se avisa cuánto más haría falta ("Con $X más, el plan no repite ninguna proteína ni guarnición"). La búsqueda prueba también cambios de varias recetas a la vez, con tope de unos 2 segundos.
 - Botón "cambiar" en cada comida del menú: otra receta válida que entre en el presupuesto, sin volver a llenar el formulario.
-- Versión 2, en este orden: (1) IA con la API de Claude para recetas fuera de la base y reemplazos, con la clave en `config_local.json`; (2) lista del nutricionista convertida en reglas que el usuario confirma; (3) carnicería y verdulería con precios cargados por el usuario, aviso si tienen más de 2 semanas y lista dividida por lugar; (4) Jumbo, Disco y Vea con VTEX, y Coto al final.
+- Versión 2, en este orden: (1) IA para recetas fuera de la base y reemplazos: Gemini con su nivel gratuito por defecto, con el proveedor y la clave en `config_local.json`; (2) lista del nutricionista convertida en reglas que el usuario confirma; (3) carnicería y verdulería con precios cargados por el usuario, aviso si tienen más de 2 semanas y lista dividida por lugar; (4) Jumbo, Disco y Vea con VTEX, y Coto al final.

@@ -1,13 +1,16 @@
-"""IA con la API de Claude, sin llamarla de verdad (ver SPEC.md, "Versión 2", parte 1)."""
+"""IA (Gemini por defecto, o Claude), sin llamarla de verdad (ver SPEC.md, "Versión 2", parte 1)."""
+import io
 import json
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from types import SimpleNamespace
 
 from food_planner.decisiones import aplicar_decisiones, ingredientes_conocidos
 from food_planner.formulario import Formulario
-from food_planner.ia import AsistenteClaude, ErrorIA, cargar_config, receta_de_la_ia
+from food_planner.ia import (AsistenteClaude, AsistenteGemini, ErrorIA, LimiteIA, cargar_config, crear_asistente,
+                              receta_de_la_ia)
 from food_planner.web.servidor import App
 from tests.test_plan import SuperFalso, ing, producto, receta
 
@@ -87,20 +90,31 @@ class TestConfig(unittest.TestCase):
 
     def test_sin_archivo_o_sin_clave_no_hay_ia(self):
         self.assertIsNone(cargar_config(self.config(None)))
-        self.assertIsNone(cargar_config(self.config('{"anthropic_api_key": "  ", "modelo": "claude-opus-5-5"}')))
+        self.assertIsNone(cargar_config(self.config('{"gemini_api_key": "  "}')))
+        # La clave de Claude no sirve si el proveedor es Gemini (el de por defecto).
+        self.assertIsNone(cargar_config(self.config('{"anthropic_api_key": "clave-de-prueba"}')))
 
-    def test_con_clave(self):
-        config = cargar_config(self.config('{"anthropic_api_key": "clave-de-prueba"}'))
-        self.assertEqual(config, {"clave": "clave-de-prueba", "modelo": "claude-opus-5-5"})
+    def test_gemini_por_defecto(self):
+        config = cargar_config(self.config('{"gemini_api_key": "clave-de-prueba", "modelo": ""}'))
+        self.assertEqual(config, {"proveedor": "gemini", "clave": "clave-de-prueba", "modelo": "gemini-4-hydrogen"})
+        self.assertIsInstance(crear_asistente(self.config('{"gemini_api_key": "clave-de-prueba"}')), AsistenteGemini)
 
-    def test_json_roto(self):
-        with self.assertRaises(ErrorIA) as error:
-            cargar_config(self.config("{clave"))
-        self.assertNotIn("clave", str(error.exception).replace("config_local", ""))
+    def test_se_puede_elegir_claude_y_el_modelo(self):
+        config = cargar_config(self.config(
+            '{"proveedor": "Claude", "anthropic_api_key": "clave-de-prueba", "modelo": "claude-sonnet-5-5"}'))
+        self.assertEqual(config, {"proveedor": "claude", "clave": "clave-de-prueba", "modelo": "claude-sonnet-5-5"})
+
+    def test_proveedor_desconocido_o_json_roto(self):
+        for contenido in ('{"proveedor": "otro", "gemini_api_key": "x"}', "{clave", "[]"):
+            with self.subTest(contenido=contenido), self.assertRaises(ErrorIA):
+                cargar_config(self.config(contenido))
 
     def test_el_ejemplo_del_repo_no_tiene_clave(self):
         ejemplo = Path(__file__).resolve().parents[1] / "config_local.example.json"
-        self.assertEqual(json.loads(ejemplo.read_text(encoding="utf-8"))["anthropic_api_key"], "")
+        datos = json.loads(ejemplo.read_text(encoding="utf-8"))
+        self.assertEqual(datos["proveedor"], "gemini")
+        self.assertEqual(datos["gemini_api_key"], "")
+        self.assertEqual(datos["anthropic_api_key"], "")
         self.assertIsNone(cargar_config(ejemplo))
 
 
@@ -200,6 +214,20 @@ class TestRecetasDeLaIAEnElPlan(unittest.TestCase):
         self.assertTrue(any("La IA no está activa" in a for a in sin["avisos"]))
         self.assertFalse(app(None).opciones()["ia_activa"])
 
+    def test_si_se_llega_al_limite_gratuito_sigue_sin_ia_y_avisa(self):
+        class AlLimite(AsistenteFalso):
+            def proponer_recetas(self, pedido):
+                self.pedidos.append(pedido)
+                raise LimiteIA("se llegó al límite gratuito de Gemini.")
+        asistente = AlLimite()
+        a = app(asistente)
+        r = a.plan({"formulario": FORMULARIO})
+        self.assertEqual(menu(r), {"Pollo con arroz", "Pollo con puré"})
+        self.assertTrue(any("límite gratuito" in x and "solo con las recetas de la base" in x for x in r["avisos"]))
+        # No queda guardado como "ya respondió": cuando se renueva el límite, se vuelve a probar.
+        a.plan({"formulario": FORMULARIO})
+        self.assertEqual(len(asistente.pedidos), 2)
+
     def test_si_la_ia_falla_se_arma_igual(self):
         r = app(AsistenteFalso(error="no pudimos conectarnos con la IA.")).plan({"formulario": FORMULARIO})
         self.assertEqual(menu(r), {"Pollo con arroz", "Pollo con puré"})
@@ -233,6 +261,11 @@ class TestReemplazoConIA(unittest.TestCase):
         self.assertIn("batata", {i["nombre"] for i in r["ingredientes"]})
         self.assertNotIn("papa", {i["nombre"] for i in r["ingredientes"]})
 
+    def test_si_se_llega_al_limite_avisa_en_la_receta(self):
+        r = self.aplicar(AsistenteFalso(error="se llegó al límite gratuito de Gemini."))
+        self.assertTrue(r["pasos"][0].startswith("En esta receta reemplazamos papa por batata"))
+        self.assertIn("límite gratuito", r["aviso_reemplazo"])
+
     def test_si_la_ia_falla_o_no_nombra_el_reemplazo_queda_como_antes(self):
         for asistente in (AsistenteFalso(error="la IA está ocupada."), AsistenteFalso(pasos=["Cociná la papa."]),
                           AsistenteFalso(pasos=None)):
@@ -256,6 +289,99 @@ class ClienteFalso:
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=crear))
 
 
+class RespuestaFalsa(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+class AbrirFalso:
+    """Imita urllib.request.urlopen: guarda el pedido y devuelve una respuesta o un error HTTP."""
+
+    def __init__(self, cuerpo=None, codigo=200, error=None):
+        self.cuerpo, self.codigo, self.error, self.pedidos = cuerpo, codigo, error, []
+
+    def __call__(self, pedido, timeout=None):
+        self.pedidos.append(pedido)
+        if self.error:
+            raise self.error
+        datos = json.dumps(self.cuerpo).encode()
+        if self.codigo != 200:
+            raise urllib.error.HTTPError(pedido.full_url, self.codigo, "error", {}, io.BytesIO(datos))
+        return RespuestaFalsa(datos)
+
+
+def respuesta_gemini(texto, motivo="STOP", **extra):
+    return dict({"candidates": [{"content": {"parts": [{"text": texto}], "role": "model"}, "finishReason": motivo}]},
+                **extra)
+
+
+class TestAsistenteGemini(unittest.TestCase):
+    PEDIDO = {"ingredientes": [{"nombre": "papa"}], "electrodomesticos": ["hornalla"], "comidas": ["cena"]}
+
+    def gemini(self, abrir):
+        return AsistenteGemini("clave-de-prueba", "gemini-4-hydrogen", abrir=abrir)
+
+    def test_pide_json_con_esquema_y_lee_la_respuesta(self):
+        abrir = AbrirFalso(respuesta_gemini('{"recetas": [{"nombre": "Tortilla"}]}'))
+        self.assertEqual(self.gemini(abrir).proponer_recetas(self.PEDIDO), [{"nombre": "Tortilla"}])
+        pedido = abrir.pedidos[0]
+        self.assertEqual(pedido.full_url, "https://generativelanguage.googleapis.com/v1beta/models/"
+                                          "gemini-4-hydrogen:generateContent")
+        self.assertEqual(pedido.get_header("X-goog-api-key"), "clave-de-prueba")
+        self.assertNotIn("clave-de-prueba", pedido.full_url)   # La clave va en el encabezado, nunca en la dirección.
+        cuerpo = json.loads(pedido.data)
+        config = cuerpo["generationConfig"]
+        self.assertEqual(config["responseMimeType"], "application/json")
+        receta = config["responseJsonSchema"]["properties"]["recetas"]["items"]
+        self.assertEqual(receta["properties"]["ingredientes"]["items"]["properties"]["nombre"]["enum"], ["papa"])
+        self.assertIn("cocinero argentino", cuerpo["systemInstruction"]["parts"][0]["text"])
+
+    def test_ignora_las_partes_de_pensamiento(self):
+        cuerpo = {"candidates": [{"content": {"parts": [{"text": "pensando...", "thought": True},
+                                                        {"text": '{"pasos": ["Cociná la batata."]}'}]},
+                                  "finishReason": "STOP"}]}
+        pasos = self.gemini(AbrirFalso(cuerpo)).reescribir_pasos(
+            {"nombre": "Puré", "ingredientes": [{"nombre": "papa"}], "pasos": ["Cociná la papa."]}, "papa", "batata")
+        self.assertEqual(pasos, ["Cociná la batata."])
+
+    def test_limite_gratuito(self):
+        cuerpo = {"error": {"code": 429, "message": "Quota exceeded", "status": "RESOURCE_EXHAUSTED"}}
+        with self.assertRaises(LimiteIA) as error:
+            self.gemini(AbrirFalso(cuerpo, 429)).proponer_recetas(self.PEDIDO)
+        self.assertIn("límite gratuito", str(error.exception))
+
+    def test_errores_con_mensaje_claro_y_sin_la_clave(self):
+        casos = {
+            "clave inválida": (AbrirFalso({"error": {"code": 400, "status": "INVALID_ARGUMENT", "details": [
+                {"reason": "API_KEY_INVALID"}]}}, 400), "no es válida"),
+            "sin permiso": (AbrirFalso({"error": {"code": 403, "status": "PERMISSION_DENIED"}}, 403), "no es válida"),
+            "modelo": (AbrirFalso({"error": {"code": 404, "status": "NOT_FOUND"}}, 404), "no tiene el modelo"),
+            "caído": (AbrirFalso({"error": {"code": 503}}, 503), "Probá de nuevo"),
+            "sin internet": (AbrirFalso(error=urllib.error.URLError("sin red")), "conectarnos"),
+            "bloqueado": (AbrirFalso({"promptFeedback": {"blockReason": "SAFETY"}}), "no quiso"),
+            "cortado": (AbrirFalso(respuesta_gemini('{"rec', "MAX_TOKENS")), "cortada"),
+            "seguridad": (AbrirFalso(respuesta_gemini("", "SAFETY")), "no quiso"),
+            "no es json": (AbrirFalso(respuesta_gemini("hola")), "no entendemos"),
+        }
+        for caso, (abrir, texto) in casos.items():
+            with self.subTest(caso=caso), self.assertRaises(ErrorIA) as error:
+                self.gemini(abrir).proponer_recetas(self.PEDIDO)
+            self.assertIn(texto, str(error.exception))
+            self.assertNotIn("clave-de-prueba", str(error.exception))
+            self.assertNotIsInstance(error.exception, LimiteIA)
+
+
+try:
+    import anthropic  # noqa: F401
+    HAY_ANTHROPIC = True
+except ImportError:
+    HAY_ANTHROPIC = False
+
+
+@unittest.skipUnless(HAY_ANTHROPIC, "el paquete anthropic no está instalado (solo hace falta para usar Claude)")
 class TestAsistenteClaude(unittest.TestCase):
     PEDIDO = {"ingredientes": [{"nombre": "papa"}], "electrodomesticos": ["hornalla"], "comidas": ["cena"]}
 

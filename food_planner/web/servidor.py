@@ -5,8 +5,8 @@ GET  /api/opciones  lo que necesita el formulario (básicos, súper, electrodom�
 POST /api/plan      {"formulario": {...}, "decisiones": {...}} -> el plan en JSON
 POST /api/cambiar   botón "cambiar" de una comida del menú
 
-Con clave en config_local.json se usa la IA (versión 2, parte 1): recetas nuevas si el usuario tilda la
-casilla, y pasos reescritos cuando se reemplaza un ingrediente.
+Con clave en config_local.json se usa la IA (versión 2, parte 1; Gemini por defecto): recetas nuevas si el
+usuario tilda la casilla, y pasos reescritos cuando se reemplaza un ingrediente.
 """
 import dataclasses
 import threading
@@ -56,11 +56,9 @@ class App:
         if asistente == "config":
             try:
                 asistente = crear_asistente()
-            except (ErrorIA, ImportError) as error:
+            except ErrorIA as error:
                 asistente = None
-                self.error_ia = (f"No pudimos activar la IA: {error}" if isinstance(error, ErrorIA)
-                                 else "No pudimos activar la IA: falta instalar el paquete anthropic "
-                                      "(pip install -r requirements.txt).")
+                self.error_ia = f"No pudimos activar la IA: {error}"
         self.asistente = asistente
         # Lo que ya respondió la IA, para no volver a pedirlo al responder una pregunta o tocar "cambiar".
         self._recetas_ia, self._pasos_ia, self._lock = {}, {}, threading.Lock()
@@ -73,7 +71,7 @@ class App:
                 "recetas": sorted(r["nombre"] for r in self.recetas),
                 "ia_activa": self.asistente is not None,
                 "ia_aviso": self.error_ia or (None if self.asistente else
-                                              "Para usarla, poné tu clave en config_local.json "
+                                              "Para usarla, poné tu clave gratuita de Gemini en config_local.json "
                                               "(copiá config_local.example.json).")}
 
     def _clave_ia(self, formulario):
@@ -114,7 +112,8 @@ class App:
         """Si el usuario tildó la casilla: pide recetas a la IA (una sola vez por formulario) y rearma el plan."""
         if self.asistente is None:
             resultado.avisos.append("La IA no está activa, así que el plan se armó solo con las recetas de la base. "
-                                    + (self.error_ia or "Para usarla, poné tu clave en config_local.json."))
+                                    + (self.error_ia or "Para usarla, poné tu clave gratuita de Gemini en "
+                                                        "config_local.json."))
             return resultado, recetas
         clave = self._clave_ia(formulario)
         with self._lock:
