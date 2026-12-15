@@ -79,13 +79,14 @@ def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir
 
     `unidad` ("g", "ml" o "un") descarta productos que no se pueden comparar con lo que pide la receta.
     `excluir` descarta productos con alguna de esas palabras (por ejemplo "fritas" para papa).
-    `solo_sin_tacc` deja solo los productos que dicen "sin TACC" en el nombre.
+    `solo_sin_tacc` deja solo los productos sin TACC (por el nombre o por la colección del súper).
+    `alternativas=None` devuelve todos los demás candidatos como alternativas.
     """
     candidatos = []
     for p in productos:
         if not p.disponible or not coincide(p.nombre, ingrediente) or tiene_palabra_excluida(p.nombre, excluir):
             continue
-        if solo_sin_tacc and not es_sin_tacc(p.nombre):
+        if solo_sin_tacc and not (p.sin_tacc or es_sin_tacc(p.nombre)):
             continue
         precio = precio_comparable(p, unidad, gramos_por_unidad)
         if precio is not None:
@@ -93,4 +94,5 @@ def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir
     candidatos.sort(key=lambda c: (c[0], c[1]))
     if not candidatos:
         return Eleccion(ingrediente, None, [])
-    return Eleccion(ingrediente, candidatos[0][2], [c[2] for c in candidatos[1 : 1 + alternativas]])
+    resto = candidatos[1:] if alternativas is None else candidatos[1 : 1 + alternativas]
+    return Eleccion(ingrediente, candidatos[0][2], [c[2] for c in resto])

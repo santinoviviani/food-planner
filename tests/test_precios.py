@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime
 from pathlib import Path
 
-from food_planner.precios import Producto, SuperVtex, coincide, elegir_producto
+from food_planner.precios import Producto, SuperVtex, carrefour, coincide, dia, elegir_producto
 from food_planner.precios.cantidades import cantidad_por_medida, leer_cantidad
 from food_planner.precios.guardado import guardar_consulta
 
@@ -206,6 +206,43 @@ class TestSuperVtex(unittest.TestCase):
     def test_producto_que_no_vuelve_en_la_simulacion_queda_sin_stock(self):
         productos = super_falso(FalsoVtex(simulacion={"items": []})).buscar("arroz")
         self.assertFalse(any(p.disponible for p in productos))
+
+
+def polenta(nombre, sku, colecciones):
+    return {"productName": nombre, "productClusters": [{"id": str(i), "name": c} for i, c in enumerate(colecciones)],
+            "items": [{"itemId": sku, "sellers": [{"sellerId": "1", "commertialOffer": {
+                "Price": 900, "ListPrice": 900, "AvailableQuantity": 10}}]}]}
+
+
+BUSQUEDA_POLENTA = {"products": [
+    polenta("Polenta instantánea Presto Pronta 490 g", "1", ["Sin TACC", "Almacén"]),
+    polenta("Polenta orgánica Dicomere 450 g", "2", ["Hasta 25% OFF en seleccionados de Productos SIN TACC"]),
+    polenta("Polenta Sin TACC Marca 500 g", "3", []),
+    polenta("Polenta común 500 g", "4", ["sin tacc"]),   # No es el nombre exacto de la colección.
+]}
+
+
+class TestColeccionSinTacc(unittest.TestCase):
+    def buscar(self, crear):
+        pedir = lambda url, cuerpo=None: ([{"id": "R"}] if "/regions" in url else
+                                          BUSQUEDA_POLENTA if "intelligent-search" in url else
+                                          {"items": [{"id": s, "sellingPrice": 90000, "listPrice": 90000,
+                                                      "availability": "available"} for s in "1234"]})
+        return {p.sku: p.sin_tacc for p in crear(pedir_json=pedir).buscar("polenta")}
+
+    def test_carrefour_usa_solo_la_coleccion_exacta(self):
+        self.assertEqual(self.buscar(carrefour), {"1": True, "2": False, "3": True, "4": False})
+
+    def test_dia_no_tiene_coleccion_solo_cuenta_el_nombre(self):
+        self.assertEqual(self.buscar(dia), {"1": False, "2": False, "3": True, "4": False})
+
+    def test_eleccion_para_celiacos_acepta_la_coleccion(self):
+        con_coleccion = producto("Polenta Presto Pronta 490 g", 1000, 490, "g")
+        con_coleccion.sin_tacc = True
+        sin_marca = producto("Polenta común 500 g", 500, 500, "g")
+        e = elegir_producto([con_coleccion, sin_marca], "polenta", "g", solo_sin_tacc=True)
+        self.assertEqual(e.elegido.nombre, "Polenta Presto Pronta 490 g")
+        self.assertEqual(e.alternativas, [])
 
 
 class TestGuardado(unittest.TestCase):

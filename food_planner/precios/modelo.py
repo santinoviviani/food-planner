@@ -14,6 +14,7 @@ class Producto:
     fecha_consulta: str           # ISO 8601, hora de Argentina.
     zona: str                     # Por ejemplo "Palermo (CP 1425)" o "por defecto del sitio".
     url: str = ""
+    sin_tacc: bool = False        # Lo dice el nombre o está en la colección "Sin TACC" del súper.
 
     @property
     def en_oferta(self):

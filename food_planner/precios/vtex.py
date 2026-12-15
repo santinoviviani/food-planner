@@ -12,6 +12,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 from .cantidades import cantidad_por_medida, leer_cantidad
+from .eleccion import es_sin_tacc
 from .modelo import Producto
 
 HORA_ARGENTINA = timezone(timedelta(hours=-3))
@@ -35,7 +36,7 @@ def _pedir_json(url, cuerpo=None, timeout=20):
 
 class SuperVtex:
     def __init__(self, nombre, dominio, codigo_postal=CODIGO_POSTAL_PALERMO, nombre_zona="Palermo",
-                 pedir_json=_pedir_json, ahora=None):
+                 pedir_json=_pedir_json, ahora=None, coleccion_sin_tacc=None):
         self.nombre = nombre
         self.dominio = dominio
         self.codigo_postal = codigo_postal
@@ -43,6 +44,8 @@ class SuperVtex:
         self._pedir_json = pedir_json
         self._ahora = ahora or (lambda: datetime.now(HORA_ARGENTINA))
         self._region = None
+        # Nombre exacto de la colección del súper que agrupa productos sin TACC (None si no tiene).
+        self.coleccion_sin_tacc = coleccion_sin_tacc
 
     @property
     def _base(self):
@@ -106,7 +109,14 @@ class SuperVtex:
             fecha_consulta=fecha,
             zona=f"{self.nombre_zona} (CP {self.codigo_postal}), sin confirmar",
             url=f"{self._base}/{p.get('linkText', '')}/p" if p.get("linkText") else "",
+            sin_tacc=es_sin_tacc(nombre) or self._en_coleccion_sin_tacc(p),
         )
+
+    def _en_coleccion_sin_tacc(self, p):
+        """Solo cuenta la colección con ese nombre exacto (no las de promociones que mencionan "sin TACC")."""
+        if not self.coleccion_sin_tacc:
+            return False
+        return any((c.get("name") or "").strip() == self.coleccion_sin_tacc for c in p.get("productClusters") or [])
 
     def _confirmar_precios(self, productos):
         if not productos:
@@ -146,6 +156,7 @@ class SuperVtex:
 
 
 def carrefour(**kwargs):
+    kwargs.setdefault("coleccion_sin_tacc", "Sin TACC")
     return SuperVtex("Carrefour", "www.carrefour.com.ar", **kwargs)
 
 
