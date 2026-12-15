@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "food-planner",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "food_planner.web", "--puerto", "8000"],
+      "port": 8000
+    }
+  ]
+}
