@@ -14,7 +14,7 @@
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
         {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -41,16 +41,16 @@
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "alergenos": []},
+        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
       "pasos": [
         "Cortá el pollo en cubos de unos 2 cm. Lavate bien las manos y la tabla después de tocar pollo crudo.",
-        "Pelá la cebolla, sacale las semillas al morrón y cortá los dos en cubitos.",
+        "Pelá la cebolla y cortala en cubitos. Si tenés morrón, sacale las semillas y cortalo en cubitos también.",
         "Poné el aceite en una olla a fuego medio. Agregá el pollo y cocinalo 5 minutos, dándolo vuelta, hasta que no quede rosado por fuera.",
-        "Agregá la cebolla y el morrón y cocinalos 5 minutos más, revolviendo cada tanto.",
+        "Agregá la cebolla (y el morrón, si tenés) y cocinalos 5 minutos más, revolviendo cada tanto.",
         "Agregá el arroz y revolvé 1 minuto para que se mezcle con todo.",
         "Agregá el puré de tomate, la sal y el doble de agua que de arroz (por ejemplo, si usaste una taza de arroz, dos tazas de agua).",
         "Cuando empiece a hervir, bajá el fuego al mínimo, tapá la olla y dejalo 18 minutos sin destapar.",
@@ -68,7 +68,7 @@
       "tiempo_minutos": 50,
       "dias_heladera": 3,
       "ingredientes": [
-        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
@@ -139,6 +139,694 @@
         "Metela en el horno 30 minutos, hasta que la parte de arriba esté dorada y firme al tocarla con un cuchillo.",
         "Sacala con un repasador o guante, porque la tartera quema. Dejala enfriar 5 minutos antes de cortar.",
         "Lo que sobre, guardalo en la heladera tapado. Se calienta en el microondas 1 minuto."
+      ]
+    },
+    {
+      "id": "polenta-con-tuco",
+      "nombre": "Polenta con tuco",
+      "descripcion": "Barata, calentita y lista en 20 minutos.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 20,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true},
+        {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla y cortala en cubitos.",
+        "En una olla chica, calentá el aceite a fuego medio y cociná la cebolla 5 minutos, revolviendo cada tanto.",
+        "Agregá el puré de tomate, una pizca de sal y el orégano. Bajá el fuego al mínimo y dejalo 10 minutos. Esto es el tuco.",
+        "En otra olla, poné a hervir agua: más o menos 3 veces la cantidad de polenta (para 70 g, unos 250 ml, una taza). Agregá el resto de la sal.",
+        "Cuando hierva, bajá el fuego y echá la polenta de a poco, como lluvia, revolviendo sin parar con una cuchara de madera para que no se hagan grumos.",
+        "Seguí revolviendo el tiempo que diga el paquete (la instantánea tarda 1 a 3 minutos), hasta que esté espesa. Cuidado, que salpica y quema.",
+        "Serví la polenta y poné el tuco arriba."
+      ]
+    },
+    {
+      "id": "fideos-con-atun",
+      "nombre": "Fideos con atún",
+      "descripcion": "Fideos con salsa de tomate y atún. Rápido y llenador.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla y cortala en cubitos.",
+        "En una sartén o una olla chica, calentá el aceite a fuego medio y cociná la cebolla 5 minutos.",
+        "Agregá el puré de tomate y la sal y dejalo a fuego mínimo 10 minutos.",
+        "Abrí la lata de atún, tirá el agua y desarmalo con un tenedor. Agregalo a la salsa y revolvé.",
+        "Mientras tanto, hervé agua con sal en una olla grande y cociná los fideos el tiempo que diga el paquete.",
+        "Escurrí los fideos en un colador y mezclalos con la salsa.",
+        "Si sobra atún en la lata, pasalo a un táper con tapa y guardalo en la heladera (dura 2 días)."
+      ]
+    },
+    {
+      "id": "hamburguesas-caseras",
+      "nombre": "Hamburguesas caseras con ensalada de tomate",
+      "descripcion": "Más baratas y ricas que las de caja.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 30,
+      "dias_heladera": 2,
+      "porciones_por_tanda": 4,
+      "ingredientes": [
+        {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 120, "unidad": "g", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 8, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla y cortala en cubitos muy chicos.",
+        "En un bol, mezclá con las manos la carne picada, el huevo, el pan rallado, la cebolla y la mitad de la sal.",
+        "Armá bolitas del tamaño de una mandarina y aplastalas hasta que tengan 1,5 cm de alto. Lavate bien las manos después de tocar la carne cruda.",
+        "Calentá unas gotas de aceite en una sartén a fuego medio-fuerte.",
+        "Cociná las hamburguesas 5 minutos de cada lado, sin aplastarlas. Cortá una por la mitad: no tiene que quedar rosada adentro.",
+        "Cortá el tomate en rodajas y condimentalo con el resto de la sal y un chorrito de aceite.",
+        "Las hamburguesas crudas que sobren se pueden congelar separadas con papel film."
+      ]
+    },
+    {
+      "id": "arroz-salteado-huevo-verduras",
+      "nombre": "Arroz salteado con huevo y verduras",
+      "descripcion": "Arroz con verduras y huevo, todo en una sartén.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 35,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 80, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Hervé agua con un poco de sal en una olla. Cuando hierva, agregá el arroz y cocinalo el tiempo que diga el paquete (unos 15 minutos). Escurrilo en un colador.",
+        "Mientras tanto, pelá la cebolla y la zanahoria. Cortá la cebolla y el zapallito en cubitos y rallá la zanahoria con el lado grueso del rallador.",
+        "En una sartén grande, calentá el aceite a fuego medio y cociná la cebolla, la zanahoria y el zapallito 8 minutos, revolviendo cada tanto.",
+        "Corré las verduras a un costado de la sartén, rompé el huevo en el lugar libre y revolvelo hasta que se cocine (1 o 2 minutos).",
+        "Agregá el arroz y el resto de la sal y mezclá todo 2 minutos más.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "fideos-bolognesa",
+      "nombre": "Fideos con salsa bolognesa",
+      "descripcion": "Fideos con salsa de carne. La salsa rinde para varios días.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de zanahoria", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla y la zanahoria y cortalas en cubitos bien chicos (o rallá la zanahoria).",
+        "En una olla, calentá el aceite a fuego medio y cociná la cebolla y la zanahoria 5 minutos.",
+        "Agregá la carne picada y desarmala con una cuchara de madera. Cocinala 5 minutos, revolviendo, hasta que no quede rosada.",
+        "Agregá el puré de tomate y la sal, bajá el fuego al mínimo y dejalo 20 minutos con la olla medio tapada, revolviendo cada tanto.",
+        "Mientras tanto, hervé agua con sal en una olla grande y cociná los fideos el tiempo que diga el paquete. Escurrilos.",
+        "Serví los fideos con la salsa arriba.",
+        "La salsa que sobre se guarda en la heladera hasta 3 días o se congela."
+      ]
+    },
+    {
+      "id": "tortilla-de-papa",
+      "nombre": "Tortilla de papa",
+      "descripcion": "Un clásico. Se come caliente o fría.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 2,
+      "porciones_por_tanda": 2,
+      "ingredientes": [
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para la tortilla entera", "alergenos": ["huevo"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá las papas y la cebolla. Cortá las papas en cubos chicos (1 cm) y la cebolla en cubitos.",
+        "Poné las papas en una olla, cubrilas con agua, agregá un poco de sal y hervilas 10 minutos, hasta que se pinchen fácil con un tenedor. Escurrilas.",
+        "En una sartén chica (de unos 20 cm), calentá la mitad del aceite a fuego medio y cociná la cebolla 5 minutos.",
+        "En un bol, batí los huevos con la sal y mezclalos con las papas y la cebolla.",
+        "Agregá el resto del aceite a la sartén, volcá la mezcla y cociná a fuego bajo 8 minutos, hasta que los bordes estén firmes.",
+        "Para darla vuelta: tapá la sartén con un plato más grande, sostené el plato con una mano y la sartén con la otra (con un repasador) y dalo vuelta rápido. Después deslizá la tortilla de nuevo a la sartén.",
+        "Cociná 5 minutos más del otro lado y serví."
+      ]
+    },
+    {
+      "id": "sopa-de-verduras",
+      "nombre": "Sopa de verduras",
+      "descripcion": "Liviana, barata y rinde para varios días.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 40,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 80, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "cantidad": 80, "unidad": "g", "como_se_mide": "media batata chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la papa, la zanahoria, la batata y la cebolla. Lavá el zapallito.",
+        "Cortá todo en cubos de 1 cm.",
+        "En una olla, calentá el aceite a fuego medio y cociná la cebolla 3 minutos.",
+        "Agregá el resto de las verduras, la sal y agua hasta cubrir todo con dos dedos de agua por encima (unos 400 ml por porción).",
+        "Cuando hierva, bajá el fuego, tapá la olla dejando una rendija y cociná 25 minutos, hasta que las verduras estén blandas.",
+        "Probá y agregá sal si le falta.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "guiso-garbanzos-batata",
+      "nombre": "Guiso de garbanzos y batata",
+      "descripcion": "Garbanzos de lata, así no hay que dejarlos en remojo.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 35,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 120, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 50, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
+        {"nombre": "batata", "busqueda": "batata", "cantidad": 120, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
+        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la batata y la cebolla. Si tenés morrón, sacale las semillas.",
+        "Cortá la batata en cubos de 1,5 cm y la cebolla (y el morrón) en cubitos.",
+        "Escurrí los garbanzos en un colador y enjuagalos (si son de lata, abrila y tirá el líquido).",
+        "En una olla, calentá el aceite a fuego medio y cociná la cebolla (y el morrón, si tenés) 5 minutos.",
+        "Agregá la batata, los garbanzos, el puré de tomate, el pimentón, la sal y medio vaso de agua por porción.",
+        "Tapá la olla dejando una rendija y cociná 20 minutos a fuego bajo, revolviendo cada tanto, hasta que la batata esté blanda.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "milanesas-pollo-freidora",
+      "nombre": "Milanesas de pollo en freidora de aire con tomate",
+      "descripcion": "Milanesas crocantes sin freír en aceite.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["freidora de aire"],
+      "fit": false,
+      "tiempo_minutos": 35,
+      "dias_heladera": 2,
+      "porciones_por_tanda": 2,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "1 huevo alcanza para 2 porciones", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 40, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Si la suprema es gruesa, cortala en dos filetes finos con un cuchillo, apoyándola en la tabla. Lavate bien las manos y la tabla después de tocar pollo crudo.",
+        "En un plato hondo, batí el huevo con una pizca de sal. En otro plato, poné el pan rallado.",
+        "Pasá cada filete por el huevo y después por el pan rallado, apretando para que se pegue bien de los dos lados.",
+        "Pintá las milanesas con un poco de aceite (con una servilleta o un pincel).",
+        "Ponelas en la canasta de la freidora sin que se encimen. Cocinalas a 200 °C durante 12 minutos, dándolas vuelta a la mitad.",
+        "Cortá una por el medio: el pollo tiene que estar blanco, sin partes rosadas.",
+        "Cortá el tomate en rodajas y condimentalo con sal y un chorrito de aceite."
+      ]
+    },
+    {
+      "id": "muslos-con-papas-freidora",
+      "nombre": "Muslos de pollo con papas en freidora de aire",
+      "descripcion": "Pollo y papas doradas sin prender el horno.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["freidora de aire"],
+      "fit": false,
+      "tiempo_minutos": 45,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Si el pollo está congelado, pasalo a la heladera la noche anterior para que se descongele.",
+        "Pelá las papas y cortalas en bastones de 1 cm de ancho.",
+        "En un bol, mezclá las papas con la mitad del aceite y una pizca de sal.",
+        "Frotá el pollo con el resto del aceite, el pimentón y el resto de la sal. Lavate las manos después.",
+        "Poné el pollo en la canasta de la freidora y cocinalo a 190 °C durante 15 minutos.",
+        "Dalo vuelta, agregá las papas alrededor y cociná 15 minutos más, sacudiendo la canasta a la mitad.",
+        "Pinchá el pollo en la parte más gruesa: el jugo que sale tiene que ser transparente, no rosado. Si no, dale 5 minutos más."
+      ]
+    },
+    {
+      "id": "verduras-garbanzos-freidora",
+      "nombre": "Verduras y garbanzos asados en freidora de aire",
+      "descripcion": "Batata, zapallito y garbanzos crocantes.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["freidora de aire"],
+      "fit": true,
+      "tiempo_minutos": 30,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "batata", "busqueda": "batata", "cantidad": 150, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 120, "unidad": "g", "como_se_mide": "un zapallito grande", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 100, "unidad": "g", "como_se_mide": "un cuarto de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 40, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
+        {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la batata y la cebolla. Lavá el zapallito.",
+        "Cortá la batata y el zapallito en cubos de 2 cm y la cebolla en gajos.",
+        "Escurrí los garbanzos (si son de lata, tirá el líquido), enjuagalos y secalos con una servilleta.",
+        "En un bol, mezclá todo con el aceite, la sal y el orégano.",
+        "Ponelo en la canasta de la freidora y cocinalo a 200 °C durante 20 minutos, sacudiendo la canasta cada 5 minutos.",
+        "Está listo cuando la batata se pincha fácil y los garbanzos están crocantes."
+      ]
+    },
+    {
+      "id": "hamburguesas-lentejas-freidora",
+      "nombre": "Hamburguesas de lentejas en freidora de aire",
+      "descripcion": "Hamburguesas sin carne, baratas y llenadoras.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla", "freidora de aire"],
+      "fit": true,
+      "tiempo_minutos": 50,
+      "dias_heladera": 3,
+      "porciones_por_tanda": 4,
+      "ingredientes": [
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 60, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "avena", "busqueda": "avena", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"], "nota_alergenos": "La avena casi siempre tiene trazas de trigo. Se marca por las dudas."},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de zanahoria", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Enjuagá las lentejas en un colador. Ponelas en una olla, cubrilas con el doble de agua y hervilas 25 minutos, hasta que estén bien blandas. Escurrilas.",
+        "Pelá la cebolla y la zanahoria. Cortá la cebolla en cubitos muy chicos y rallá la zanahoria.",
+        "En un bol, aplastá las lentejas con un tenedor hasta que quede un puré con algunos pedacitos.",
+        "Agregá la avena, el huevo, la cebolla, la zanahoria, el pimentón y la sal. Mezclá bien.",
+        "Armá hamburguesas de 1,5 cm de alto con las manos mojadas para que no se pegue.",
+        "Pintalas con aceite y cocinalas en la freidora a 190 °C durante 14 minutos, dándolas vuelta a la mitad.",
+        "Las que sobren se guardan en la heladera 3 días o se congelan."
+      ]
+    },
+    {
+      "id": "papa-rellena-microondas",
+      "nombre": "Papa rellena al microondas",
+      "descripcion": "Una papa grande rellena de jamón y queso, en 15 minutos.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["microondas"],
+      "fit": false,
+      "tiempo_minutos": 15,
+      "dias_heladera": 1,
+      "ingredientes": [
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
+        {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 40, "unidad": "g", "como_se_mide": "una feta gruesa", "alergenos": ["lacteos"]},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Lavá bien la papa con agua (no hace falta pelarla) y pinchala varias veces con un tenedor para que no explote.",
+        "Ponela en un plato apto para microondas y cocinala 5 minutos a potencia máxima.",
+        "Dala vuelta con un repasador (quema) y cocinala 4 minutos más. Está lista cuando un cuchillo entra fácil.",
+        "Cortala a lo largo por la mitad sin separarla del todo y aplastá un poco el centro con un tenedor. Agregá la sal.",
+        "Cortá el jamón y el queso en pedacitos y ponelos adentro de la papa.",
+        "Cocinala 1 minuto más, hasta que el queso se derrita."
+      ]
+    },
+    {
+      "id": "arroz-atun-choclo-microondas",
+      "nombre": "Arroz con atún y choclo al microondas",
+      "descripcion": "Arroz hecho en el microondas, sin ollas.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["microondas"],
+      "fit": true,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 50, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
+        {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio tomate", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Enjuagá el arroz en un colador.",
+        "Ponelo en un bol grande apto para microondas con el doble de agua (si usás medio vaso de arroz, un vaso de agua) y la sal.",
+        "Cocinalo a potencia máxima 12 minutos, sin tapar. A los 6 minutos sacalo y revolvé (cuidado, quema).",
+        "Fijate si el arroz está blando. Si todavía está duro, agregá dos cucharadas de agua y dale 2 minutos más.",
+        "Dejalo reposar 3 minutos.",
+        "Mientras tanto, cortá el tomate en cubitos y escurrí el atún y el choclo.",
+        "Mezclá el arroz con el atún, el choclo, el tomate y el aceite. Se come tibio o frío."
+      ]
+    },
+    {
+      "id": "budin-zapallitos-microondas",
+      "nombre": "Budín de zapallitos al microondas",
+      "descripcion": "Como una tarta sin masa, en 15 minutos.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["microondas"],
+      "fit": true,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "porciones_por_tanda": 2,
+      "ingredientes": [
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para el budín entero", "alergenos": ["huevo"]},
+        {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Lavá los zapallitos y rallalos con el lado grueso del rallador. Apretalos con las manos para sacarles el agua.",
+        "Pelá la cebolla y cortala en cubitos muy chicos.",
+        "Poné el zapallito y la cebolla en un bol apto para microondas y cocinalos 4 minutos.",
+        "En otro bol, batí los huevos con el queso rallado y la sal.",
+        "Mezclá los huevos con las verduras y pasá todo a una fuente o taper apto para microondas.",
+        "Cocinalo a potencia media 8 minutos. Está listo cuando el centro está firme al tocarlo; si no, dale de a 1 minuto más.",
+        "Dejalo reposar 2 minutos antes de cortar."
+      ]
+    },
+    {
+      "id": "pollo-verduras-microondas",
+      "nombre": "Pollo con verduras al microondas",
+      "descripcion": "Pollo al vapor con zanahoria y zapallito, sin ensuciar ollas.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["microondas"],
+      "fit": true,
+      "tiempo_minutos": 20,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 100, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la zanahoria y la cebolla. Cortá la zanahoria en rodajas finas y la cebolla y el zapallito en cubos.",
+        "Cortá el pollo en cubos de 2 cm. Lavate bien las manos y la tabla después.",
+        "Poné las verduras en una fuente apto para microondas con dos cucharadas de agua, tapala con un plato y cocinalas 4 minutos.",
+        "Agregá el pollo, el aceite, la sal y el orégano y mezclá.",
+        "Tapá de nuevo con el plato y cociná 6 minutos, revolviendo a la mitad (con cuidado, sale vapor caliente).",
+        "Cortá el cubo más grande de pollo: tiene que estar blanco por dentro. Si está rosado, dale 1 minuto más."
+      ]
+    },
+    {
+      "id": "pastel-de-papa",
+      "nombre": "Pastel de papa",
+      "descripcion": "Carne abajo, puré arriba y gratinado. Rinde para varios días.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla", "horno"],
+      "fit": false,
+      "tiempo_minutos": 70,
+      "dias_heladera": 3,
+      "porciones_por_tanda": 4,
+      "ingredientes": [
+        {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 40, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá las papas, cortalas en cubos y ponelas en una olla con agua fría y sal. Hervilas 20 minutos, hasta que se deshagan al pincharlas.",
+        "Mientras, pelá la cebolla y cortala en cubitos. En una sartén con el aceite, cocinala 5 minutos a fuego medio.",
+        "Agregá la carne picada, desarmala con una cuchara y cocinala 8 minutos hasta que no quede rosada. Agregá el pimentón y la mitad de la sal.",
+        "Escurrí las papas y aplastalas con un tenedor o pisapapas junto con la leche, la manteca y el resto de la sal. Esto es el puré.",
+        "Prendé el horno a 200 °C.",
+        "En una fuente para horno, poné la carne abajo y el puré arriba, emparejándolo con una cuchara.",
+        "Horneá 20 minutos, hasta que la parte de arriba esté dorada. Sacalo con un repasador.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "pollo-al-horno-verduras",
+      "nombre": "Pollo al horno con papas y batatas",
+      "descripcion": "Todo en una sola fuente.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["horno"],
+      "fit": false,
+      "tiempo_minutos": 60,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "cantidad": 100, "unidad": "g", "como_se_mide": "media batata", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Si el pollo está congelado, pasalo a la heladera la noche anterior para que se descongele.",
+        "Prendé el horno a 200 °C.",
+        "Pelá las papas, la batata y la cebolla. Cortá las papas y la batata en cubos de 3 cm y la cebolla en gajos.",
+        "En una fuente para horno, mezclá las verduras con la mitad del aceite y la mitad de la sal.",
+        "Frotá el pollo con el resto del aceite, el pimentón y el resto de la sal, y ponelo arriba de las verduras. Lavate las manos después.",
+        "Horneá 45 minutos, dando vuelta las verduras a la mitad.",
+        "Pinchá el pollo en la parte más gruesa: el jugo tiene que salir transparente. Si sale rosado, dale 10 minutos más.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "tarta-de-zapallitos",
+      "nombre": "Tarta de zapallitos",
+      "descripcion": "Tarta de verdura, rinde para varias comidas.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla", "horno"],
+      "fit": false,
+      "tiempo_minutos": 60,
+      "dias_heladera": 3,
+      "porciones_por_tanda": 4,
+      "ingredientes": [
+        {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.75, "unidad": "un", "como_se_mide": "3 huevos por tarta", "alergenos": ["huevo"]},
+        {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Lavá los zapallitos y cortalos en cubitos. Pelá la cebolla y cortala en cubitos.",
+        "En una sartén con el aceite, cociná la cebolla y los zapallitos 10 minutos a fuego medio, hasta que estén blandos. Dejalos enfriar un poco.",
+        "Prendé el horno a 180 °C.",
+        "Pasá un poco de aceite con una servilleta por la tartera y poné la tapa de tarta, apretándola contra el fondo y los bordes.",
+        "En un bol, batí los huevos con el queso rallado y la sal, y mezclalos con las verduras.",
+        "Echá la mezcla sobre la tapa y horneá 30 minutos, hasta que la parte de arriba esté dorada y firme.",
+        "Sacala con un repasador y dejala enfriar 5 minutos antes de cortar."
+      ]
+    },
+    {
+      "id": "ensalada-de-arroz",
+      "nombre": "Ensalada de arroz completa",
+      "descripcion": "Fresca, para los días de calor. Se lleva bien en táper.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 100, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 40, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Hervé agua con un poco de sal en una olla y cociná el arroz el tiempo que diga el paquete. Escurrilo y pasalo por agua fría.",
+        "En otra olla chica, poné el huevo con agua que lo cubra. Cuando hierva, contá 10 minutos. Pasalo a agua fría y pelalo.",
+        "Pelá la zanahoria y rallala. Cortá el tomate y el huevo en cubitos.",
+        "Mezclá el arroz con el tomate, la zanahoria, el choclo escurrido y el huevo.",
+        "Condimentá con el aceite y la sal. Se guarda en la heladera hasta 2 días."
+      ]
+    },
+    {
+      "id": "salchichas-con-pure",
+      "nombre": "Salchichas con puré",
+      "descripcion": "Rápido, barato y a casi todos les gusta.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 30,
+      "dias_heladera": 1,
+      "ingredientes": [
+        {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá las papas, cortalas en cubos y ponelas en una olla con agua fría y sal.",
+        "Hervilas 20 minutos, hasta que se deshagan al pincharlas con un tenedor.",
+        "Escurrilas y aplastalas con un tenedor o pisapapas junto con la leche y la manteca, hasta que no queden grumos. Probá y agregá sal si falta.",
+        "En una olla chica, calentá agua y cuando hierva, poné las salchichas 4 minutos.",
+        "Serví el puré con las salchichas."
+      ]
+    },
+    {
+      "id": "guiso-de-fideos",
+      "nombre": "Guiso de fideos",
+      "descripcion": "Guiso con carne, papa y fideos. Ideal para el invierno.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 45,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 70, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 60, "unidad": "g", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 80, "unidad": "g", "como_se_mide": "media papa", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 40, "unidad": "g", "como_se_mide": "un tercio de zanahoria", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla, la papa y la zanahoria. Cortá todo en cubitos.",
+        "En una olla, calentá el aceite a fuego medio y cociná la cebolla 5 minutos.",
+        "Agregá la carne picada, desarmala con una cuchara y cocinala 5 minutos hasta que no quede rosada.",
+        "Agregá la papa, la zanahoria, el puré de tomate, el pimentón, la sal y un vaso y medio de agua por porción.",
+        "Cuando hierva, agregá los fideos y cociná a fuego bajo el tiempo que diga el paquete más 5 minutos, revolviendo seguido para que no se peguen.",
+        "Si se queda sin líquido, agregá medio vaso de agua caliente.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "lentejas-con-arroz",
+      "nombre": "Lentejas con arroz",
+      "descripcion": "Muy barato, muy nutritivo y rinde un montón.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 45,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 50, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 50, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 40, "unidad": "g", "como_se_mide": "un tercio de zanahoria", "alergenos": []},
+        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Enjuagá las lentejas en un colador y fijate que no haya piedritas.",
+        "Ponelas en una olla con tres veces su volumen de agua y hervilas 15 minutos.",
+        "Mientras, pelá la cebolla y la zanahoria y cortalas en cubitos. Si tenés morrón, sacale las semillas y cortalo igual.",
+        "En una sartén con el aceite, cociná las verduras 5 minutos a fuego medio.",
+        "Agregá las verduras, el arroz, el pimentón y la sal a la olla de las lentejas. Si hace falta, agregá agua hasta que cubra todo con un dedo por encima.",
+        "Cociná a fuego bajo 18 minutos con la olla tapada, hasta que el arroz esté blando y casi no quede agua.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "fideos-zapallitos-queso",
+      "nombre": "Fideos con zapallitos y queso",
+      "descripcion": "Fideos con verdura salteada y queso rallado.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Hervé agua con sal en una olla grande y cociná los fideos el tiempo que diga el paquete.",
+        "Mientras, lavá los zapallitos y cortalos en cubitos. Pelá el ajo y cortalo bien chiquito.",
+        "En una sartén, calentá el aceite a fuego medio y cociná el ajo 1 minuto, sin que se queme.",
+        "Agregá los zapallitos y la sal y cocinalos 8 minutos, revolviendo cada tanto.",
+        "Escurrí los fideos y mezclalos con los zapallitos en la sartén.",
+        "Serví con el queso rallado arriba."
+      ]
+    },
+    {
+      "id": "omelette-jamon-queso",
+      "nombre": "Omelette de jamón y queso con tomate",
+      "descripcion": "Listo en 10 minutos.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 10,
+      "dias_heladera": 0,
+      "ingredientes": [
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
+        {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 30, "unidad": "g", "como_se_mide": "una feta", "alergenos": ["lacteos"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Batí los huevos en un bol con una pizca de sal.",
+        "Cortá el jamón y el queso en tiritas.",
+        "Calentá unas gotas de aceite en una sartén chica a fuego medio y echá los huevos.",
+        "Cuando los bordes empiecen a estar firmes (2 minutos), poné el jamón y el queso sobre una mitad.",
+        "Doblá la otra mitad por encima con una espátula y cociná 1 minuto más, hasta que el queso se derrita.",
+        "Cortá el tomate en rodajas, condimentalo con sal y un chorrito de aceite, y servilo al lado."
       ]
     }
   ]

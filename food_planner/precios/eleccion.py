@@ -44,6 +44,11 @@ class Eleccion:
         return self.elegido is not None
 
 
+def es_sin_tacc(nombre_producto):
+    """El nombre dice "sin TACC" (también "Sin T.A.C.C.")."""
+    return "sintacc" in _normalizar(nombre_producto).replace(" ", "")
+
+
 def tiene_palabra_excluida(nombre_producto, excluir):
     palabras = _normalizar(nombre_producto).split()
     return any(_misma_palabra(p, _normalizar(e)) for e in excluir for p in palabras)
@@ -67,16 +72,20 @@ def precio_comparable(producto, unidad=None, gramos_por_unidad=None):
     return None
 
 
-def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir=(), gramos_por_unidad=None):
+def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir=(), gramos_por_unidad=None,
+                    solo_sin_tacc=False):
     """Devuelve una Eleccion. Si `elegido` es None, el súper no tiene el ingrediente
     (y la app tiene que preguntarle al usuario qué hacer, según el spec).
 
     `unidad` ("g", "ml" o "un") descarta productos que no se pueden comparar con lo que pide la receta.
     `excluir` descarta productos con alguna de esas palabras (por ejemplo "fritas" para papa).
+    `solo_sin_tacc` deja solo los productos que dicen "sin TACC" en el nombre.
     """
     candidatos = []
     for p in productos:
         if not p.disponible or not coincide(p.nombre, ingrediente) or tiene_palabra_excluida(p.nombre, excluir):
+            continue
+        if solo_sin_tacc and not es_sin_tacc(p.nombre):
             continue
         precio = precio_comparable(p, unidad, gramos_por_unidad)
         if precio is not None:

@@ -49,6 +49,24 @@ class TestFormatoRecetas(unittest.TestCase):
                     self.assertTrue(all(isinstance(e, str) and e.strip() for e in i.get("excluir", [])))
                     if "gramos_por_unidad" in i:
                         self.assertGreater(i["gramos_por_unidad"], 0)
+                    self.assertTrue(set(i.get("trazas", [])) <= ALERGENOS, i.get("trazas"))
+                    self.assertIsInstance(i.get("opcional", False), bool)
+                    # Cantidad en seco y pasos de remojo van juntos.
+                    self.assertEqual("cantidad_si_es_seco" in i, "pasos_si_es_seco" in i)
+                    if "pasos_si_es_seco" in i:
+                        self.assertGreater(i["cantidad_si_es_seco"], 0)
+                        self.assertTrue(i["pasos_si_es_seco"] and all(p.strip() for p in i["pasos_si_es_seco"]))
+
+    def test_mismo_ingrediente_mismos_datos(self):
+        """Un ingrediente con el mismo nombre se busca igual y tiene los mismos alérgenos en todas las recetas."""
+        campos = ("busqueda", "unidad", "excluir", "gramos_por_unidad", "alergenos", "trazas", "nota_alergenos",
+                  "basico", "opcional", "pasos_si_es_seco")
+        vistos = {}
+        for r in self.recetas:
+            for i in r["ingredientes"]:
+                datos = {c: i.get(c) for c in campos}
+                with self.subTest(receta=r["id"], ingrediente=i["nombre"]):
+                    self.assertEqual(vistos.setdefault(i["nombre"], datos), datos)
 
 
 if __name__ == "__main__":

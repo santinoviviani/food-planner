@@ -32,6 +32,9 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Una base fija de recetas propia (archivo JSON), cada una con: ingredientes y cantidades por porción, electrodomésticos que necesita, alérgenos, si es fit, tiempo y paso a paso.
 - Los alérgenos de cada ingrediente se marcan a lo seguro: si un producto suele tenerlo (por ejemplo soja o leche en el jamón cocido), se marca.
 - Los ingredientes básicos (aceite, sal, especias) están marcados como tales en la receta.
+- Trazas de gluten: las legumbres (lentejas, garbanzos) y la polenta se marcan con "trazas de gluten". No cuentan como alérgeno, pero si el usuario es alérgico al gluten se busca la versión "sin TACC" del producto (que lo diga en el nombre). Si el súper no la tiene, se aplica la regla de preguntarle al usuario.
+- Ingredientes opcionales: un ingrediente puede ser opcional (por ejemplo el morrón). Si no está en el súper, la receta sigue sin él y se le avisa al usuario.
+- Ingredientes que pueden venir secos o cocidos (por ejemplo garbanzos): si el producto elegido es seco, la receta usa la cantidad en seco y suma al principio los pasos de remojo y cocción. Se considera cocido si el nombre dice remojado, cocido, lata, tetra o frasco; si no, se toma como seco.
 - Cada ingrediente tiene su propio término de búsqueda para el súper (por ejemplo "arroz largo fino" en vez de "arroz"). Con ese término se busca el producto y se aplica la regla para elegirlo.
 - La IA elige y combina recetas de la base, ajusta porciones y propone reemplazos (por ejemplo, horno por freidora de aire, o un ingrediente que no le gusta).
 - La IA también puede proponer recetas que no están en la base, siempre que sean razonables (comidas comunes, con ingredientes que se consiguen en el súper y que se pueden hacer con los electrodomésticos que tiene) y que entren en el presupuesto. Pasan por los mismos filtros que las recetas de la base.
@@ -77,3 +80,6 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Básicos: el formulario pregunta una vez, con casillas, cuáles tiene en casa; los que no tilda van a la lista de compras.
 - Alérgenos marcados a lo seguro, y la app siempre muestra "revisá la etiqueta" junto a las alergias.
 - Un ingrediente puede excluir palabras en la búsqueda (por ejemplo, el ajo excluye "deshidratado"). Si con eso el súper no lo tiene, se aplica la regla de preguntarle al usuario.
+- Legumbres y polenta llevan "trazas de gluten": para alérgicos al gluten se busca la versión "sin TACC" y, si no hay, se pregunta.
+- Ingredientes opcionales (como el morrón): si no están en el súper, la receta sigue sin ellos y se avisa.
+- Si los garbanzos elegidos son secos, la receta usa la cantidad en seco y suma los pasos de remojo.
