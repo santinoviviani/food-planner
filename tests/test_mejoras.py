@@ -1,0 +1,233 @@
+"""Almuerzo y cena distintos el mismo día, presupuesto como tope y favoritos (ver SPEC.md, "Cómo se arma el plan")."""
+import unittest
+
+from food_planner.formulario import Formulario
+from food_planner.plan import Catalogo, Comida, agrupar_de_a_dos, armar_plan, comidas_de_la_semana, puntaje
+from tests.test_plan import SuperDeTodo, SuperFalso, ing, producto, receta
+
+PRODUCTOS = {
+    "arroz": [producto("Arroz 1 kg", 1000, 1000)],
+    "fideos": [producto("Fideos 500 g", 800, 500)],
+    "papa": [producto("Papa 1 kg", 1200, 1000)],
+    "carne": [producto("Carne 1 kg", 15000, 1000)],
+    "pollo": [producto("Pollo 1 kg", 8000, 1000)],
+    "maní": [producto("Maní 200 g", 1500, 200)],
+}
+
+
+def catalogo():
+    return Catalogo([SuperFalso("Carrefour", PRODUCTOS)])
+
+
+def formulario(**kwargs):
+    base = dict(presupuesto=100000, dias=["lunes", "martes"], comidas=["cena"], electrodomesticos={"hornalla"})
+    base.update(kwargs)
+    return Formulario(**base)
+
+
+ARROZ = receta("arroz", [ing("arroz", 100)], nivel=1)
+FIDEOS = receta("fideos", [ing("fideos", 100)], nivel=1)
+PAPAS = receta("papas", [ing("papa", 200)], nivel=1)
+BIFE = receta("bife", [ing("carne", 200)], nivel=3, nombre="Bife con papas")
+POLLO = receta("pollo", [ing("pollo", 200)], nivel=3, nombre="Pollo al horno")
+MILANESA = receta("milanesa", [ing("carne", 180)], nivel=2, nombre="Milanesas de carne")
+MANI = receta("mani", [ing("maní", 30, alergenos=["mani"])], nivel=1, nombre="Arroz con maní")
+
+
+def recetas_por_dia(plan):
+    dias = {}
+    for c in plan.cocciones:
+        for comida in c.comidas:
+            dias.setdefault(comida.dia, []).append(c.receta["id"])
+    return dias
+
+
+class TestMismoDia(unittest.TestCase):
+    def test_las_sobras_van_a_la_misma_comida_del_dia_siguiente(self):
+        comidas = comidas_de_la_semana(formulario(comidas=["almuerzo", "cena"]))
+        self.assertEqual(agrupar_de_a_dos(comidas), [
+            [Comida("lunes", "almuerzo"), Comida("martes", "almuerzo")],
+            [Comida("lunes", "cena"), Comida("martes", "cena")],
+        ])
+
+    def test_almuerzo_y_cena_nunca_son_la_misma_receta(self):
+        f = formulario(comidas=["almuerzo", "cena"], dias=["lunes", "martes", "miercoles", "jueves", "viernes"])
+        r = armar_plan([ARROZ, FIDEOS, PAPAS], f, catalogo())
+        self.assertEqual(r.plan.sin_comida, [])
+        for dia, ids in recetas_por_dia(r.plan).items():
+            self.assertEqual(len(ids), len(set(ids)), dia)
+
+    def test_con_una_sola_receta_una_comida_queda_sin_receta(self):
+        f = formulario(comidas=["almuerzo", "cena"], dias=["lunes"])
+        r = armar_plan([ARROZ], f, catalogo())
+        self.assertEqual(len(r.plan.cocciones), 1)
+        self.assertEqual(len(r.plan.sin_comida), 1)
+
+    def test_con_poca_plata_tampoco_repite_en_el_dia(self):
+        # El recorte y el abaratar respetan la regla aunque la receta más barata sea una sola.
+        f = formulario(comidas=["almuerzo", "cena"], dias=["lunes", "martes"], presupuesto=3000)
+        r = armar_plan([ARROZ, BIFE, POLLO], f, catalogo())
+        self.assertLessEqual(r.plan.total, 3000)
+        for dia, ids in recetas_por_dia(r.plan).items():
+            self.assertEqual(len(ids), len(set(ids)), dia)
+
+
+class TestPresupuestoEsUnTope(unittest.TestCase):
+    RECETAS = [ARROZ, FIDEOS, PAPAS, BIFE, POLLO]
+
+    def plan(self, presupuesto):
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves"], presupuesto=presupuesto)
+        return armar_plan(self.RECETAS, f, catalogo())
+
+    def test_con_poca_plata_va_lo_mas_barato(self):
+        r = self.plan(2500)
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"arroz", "fideos"})
+
+    def test_con_mas_plata_el_plan_mejora(self):
+        anterior = None
+        for presupuesto in (2500, 10000, 40000):
+            r = self.plan(presupuesto)
+            self.assertLessEqual(r.plan.total, presupuesto)
+            asignacion = [(c.receta, c.comidas) for c in r.plan.cocciones]
+            actual = puntaje(asignacion, {})
+            if anterior is not None:
+                self.assertGreater(actual, anterior, presupuesto)
+            anterior = actual
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"bife", "pollo"})
+
+    def test_mejora_sin_pasarse(self):
+        # Con $8.000 no entra el pollo (un paquete de $8.000 más lo de la otra cocción): queda lo barato.
+        r = self.plan(8000)
+        self.assertLessEqual(r.plan.total, 8000)
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"arroz", "fideos"})
+        r = self.plan(10000)   # Con $10.000 sí: pollo ($8.000) y fideos ($800, más baratos que el arroz).
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"fideos", "pollo"})
+
+    def test_a_igual_puntaje_elige_lo_mas_barato(self):
+        # Arroz y fideos tienen el mismo nivel: con mucha plata no se cambia uno por otro más caro del mismo nivel.
+        f = formulario(presupuesto=100000)
+        r = armar_plan([ARROZ, PAPAS], f, catalogo())
+        self.assertEqual([c.receta["id"] for c in r.plan.cocciones], ["arroz"])
+
+
+class TestVariedadDeProteinas(unittest.TestCase):
+    def test_prefiere_proteinas_distintas(self):
+        # Dos pescados y un pollo, todos de nivel 3: con plata para todo, va un pescado y el pollo.
+        merluza = receta("merluza", [ing("filet de merluza", 200)], nivel=3)
+        atun = receta("atun", [ing("atún al natural", 200)], nivel=3)
+        pollo = receta("pollo2", [ing("suprema de pollo", 200)], nivel=3)
+        productos = {"filet de merluza": [producto("Filet de merluza 1 kg", 4000, 1000)],
+                     "atún al natural": [producto("Atún al natural 1 kg", 4000, 1000)],
+                     "suprema de pollo": [producto("Suprema de pollo 1 kg", 9000, 1000)]}
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves"])
+        r = armar_plan([merluza, atun, pollo], f, Catalogo([SuperFalso("Carrefour", productos)]))
+        ids = {c.receta["id"] for c in r.plan.cocciones}
+        self.assertIn("pollo2", ids)
+        self.assertEqual(len(ids), 2)
+
+    def test_todas_las_recetas_completas_tienen_proteina(self):
+        from food_planner.recetas import cargar_recetas, proteina
+        for r in cargar_recetas():
+            with self.subTest(receta=r["id"]):
+                if r["nivel"] == 3:
+                    self.assertIn(proteina(r), {"vaca", "pollo", "cerdo", "pescado"})
+                elif r["nivel"] == 2:
+                    self.assertIsNotNone(proteina(r))
+
+
+class TestNivelAntesQueProteinas(unittest.TestCase):
+    def test_no_baja_el_nivel_para_variar_la_proteina(self):
+        # Pollo dos veces (nivel 3) es mejor que pollo y huevo (nivel 2), aunque varíe la proteína.
+        pollo_a = receta("pollo-a", [ing("suprema de pollo", 200)], nivel=3)
+        pollo_b = receta("pollo-b", [ing("suprema de pollo", 150), ing("arroz", 80)], nivel=3)
+        huevo = receta("huevo", [ing("huevo", 2, "un")], nivel=2)
+        productos = {"suprema de pollo": [producto("Suprema de pollo 1 kg", 9000, 1000)],
+                     "arroz": [producto("Arroz 1 kg", 1000, 1000)],
+                     "huevo": [producto("Huevo x 12 un", 3000, 12, "un")]}
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves"])
+        r = armar_plan([pollo_a, pollo_b, huevo], f, Catalogo([SuperFalso("Carrefour", productos)]))
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"pollo-a", "pollo-b"})
+
+
+class TestFavoritos(unittest.TestCase):
+    def test_incluye_el_favorito_si_entra(self):
+        f = formulario(favoritos=["milanesa"])
+        r = armar_plan([ARROZ, BIFE, MILANESA], f, catalogo())
+        self.assertIn("milanesa", [c.receta["id"] for c in r.plan.cocciones])
+        self.assertEqual(r.favoritas, {"milanesa"})
+
+    def test_favorito_por_ingrediente(self):
+        f = formulario(favoritos=["pollo"], dias=["lunes", "martes", "miercoles", "jueves"], presupuesto=9000)
+        r = armar_plan([ARROZ, FIDEOS, POLLO, BIFE], f, catalogo())
+        self.assertIn("pollo", [c.receta["id"] for c in r.plan.cocciones])
+        self.assertNotIn("bife", [c.receta["id"] for c in r.plan.cocciones])
+
+    def test_favorito_que_no_entra_en_el_presupuesto(self):
+        f = formulario(favoritos=["milanesa"], presupuesto=2000)
+        r = armar_plan([ARROZ, MILANESA], f, catalogo())
+        self.assertEqual([c.receta["id"] for c in r.plan.cocciones], ["arroz"])
+        self.assertIn('Tu favorito "milanesa" no entró en el presupuesto.', r.avisos)
+
+    def test_favorito_con_alergia_no_entra(self):
+        f = formulario(favoritos=["maní"], alergias={"mani"})
+        r = armar_plan([ARROZ, MANI], f, catalogo())
+        self.assertNotIn("mani", [c.receta["id"] for c in r.plan.cocciones])
+        self.assertTrue(any(a.startswith('Tu favorito "maní" no entra: maní tiene mani') for a in r.avisos), r.avisos)
+
+    def test_favorito_con_electrodomestico_que_no_tiene(self):
+        horno = receta("tarta", [ing("papa", 100)], electrodomesticos=["horno"], nombre="Tarta de papa")
+        r = armar_plan([ARROZ, horno], formulario(favoritos=["tarta"]), catalogo())
+        self.assertIn('Tu favorito "tarta" no entra: necesita horno.', r.avisos)
+
+    def test_favorito_que_no_esta_en_la_base(self):
+        r = armar_plan([ARROZ], formulario(favoritos=["sushi"]), catalogo())
+        self.assertIn('Todavía no tenemos recetas con "sushi".', r.avisos)
+
+    def test_favorito_al_que_le_falta_un_producto(self):
+        sin = receta("pescado", [ing("merluza", 200)], nombre="Merluza al horno")
+        r = armar_plan([ARROZ, sin], formulario(favoritos=["merluza"]), catalogo())
+        self.assertIn('A tu favorito "merluza" le falta un producto en el súper: mirá las preguntas de abajo.', r.avisos)
+
+    def test_favorito_pasa_antes_que_el_nivel(self):
+        # Milanesa (nivel 2, favorita) le gana al bife (nivel 3) aunque el bife sea "más completo".
+        f = formulario(favoritos=["milanesa"], dias=["lunes"])
+        r = armar_plan([ARROZ, BIFE, MILANESA], f, catalogo())
+        self.assertEqual([c.receta["id"] for c in r.plan.cocciones], ["milanesa"])
+
+
+class TestCasoDelSpecConMasPlata(unittest.TestCase):
+    """El caso del spec con recetas reales: almuerzo y cena, y el plan mejora con más plata."""
+
+    def test_almuerzo_y_cena_con_recetas_reales(self):
+        from food_planner.recetas import cargar_recetas
+        f = formulario(dias=["lunes", "martes", "miercoles", "jueves", "viernes"], comidas=["almuerzo", "cena"],
+                       electrodomesticos={"hornalla", "microondas"}, alergias={"mani"}, no_le_gusta=["cebolla"],
+                       presupuesto=200000)
+        r = armar_plan(cargar_recetas(), f, Catalogo([SuperDeTodo()]))
+        self.assertEqual(r.plan.sin_comida, [])
+        for dia, ids in recetas_por_dia(r.plan).items():
+            self.assertEqual(len(ids), len(set(ids)), dia)
+        for c in r.plan.cocciones:
+            self.assertLessEqual(len({x.dia for x in c.comidas}), 2)
+            if len(c.comidas) == 2:
+                self.assertEqual(c.comidas[0].comida, c.comidas[1].comida)
+
+    def test_mas_plata_mejor_plan(self):
+        from food_planner.recetas import cargar_recetas
+        recetas = cargar_recetas()
+        anterior = None
+        for presupuesto in (20000, 40000, 80000):
+            f = formulario(dias=["lunes", "martes", "miercoles", "jueves", "viernes"],
+                           electrodomesticos={"hornalla", "microondas"}, alergias={"mani"}, no_le_gusta=["cebolla"],
+                           presupuesto=presupuesto, favoritos=["milanesa"])
+            r = armar_plan(recetas, f, Catalogo([SuperDeTodo()]))
+            self.assertLessEqual(r.plan.total, presupuesto)
+            actual = puntaje([(c.receta, c.comidas) for c in r.plan.cocciones], {"milanesa": r.favoritas})
+            if anterior is not None:
+                self.assertGreaterEqual(actual, anterior, presupuesto)
+            anterior = actual
+        self.assertTrue(any("milanesa" in c.receta["id"] for c in r.plan.cocciones))
+
+
+if __name__ == "__main__":
+    unittest.main()

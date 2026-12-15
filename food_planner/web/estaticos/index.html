@@ -78,6 +78,15 @@
       </fieldset>
 
       <fieldset class="tarjeta">
+        <legend>Tus favoritos</legend>
+        <label class="campo">
+          <span>Comidas o recetas que te gustan, separadas con comas. Si entran en la plata, van al menú.</span>
+          <input type="text" name="favoritos" list="sugerencias-favoritos" placeholder="Ej: milanesa, pollo, tarta" autocomplete="off">
+        </label>
+        <datalist id="sugerencias-favoritos"></datalist>
+      </fieldset>
+
+      <fieldset class="tarjeta">
         <legend>Qué tenés en casa</legend>
         <p class="ayuda">Tildá lo que ya tenés. Lo que no tildes va a la lista de compras.</p>
         <div class="opciones" id="basicos"></div>

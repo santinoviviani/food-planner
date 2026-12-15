@@ -71,6 +71,8 @@ async function prepararFormulario() {
   document.getElementById("alergias").append(...opciones.alergias.map((a) => opcion("alergias", a.id, a.nombre)));
   document.getElementById("basicos").append(
     ...opciones.basicos.map((b) => opcion("basicos_en_casa", b, b[0].toUpperCase() + b.slice(1))));
+  document.getElementById("sugerencias-favoritos").append(
+    ...opciones.recetas.map((nombre) => el("option", { value: nombre })));
   document.getElementById("supermercados").append(
     ...opciones.supermercados.map((s) => opcion("supermercados", s, s, { marcada: s === "Carrefour" })),
     ...opciones.proximamente.map((s) => opcion("proximamente", s, s,
@@ -96,6 +98,7 @@ function leerFormulario() {
     alergias: tildados("alergias"),
     otras_alergias: lista(formulario.otras_alergias.value),
     no_le_gusta: lista(formulario.no_le_gusta.value),
+    favoritos: lista(formulario.favoritos.value),
     basicos_en_casa: tildados("basicos_en_casa"),
     supermercados: tildados("supermercados"),
   };
@@ -124,6 +127,7 @@ function recuperar() {
   formulario.fit.checked = !!datos.fit;
   formulario.otras_alergias.value = (datos.otras_alergias || []).join(", ");
   formulario.no_le_gusta.value = (datos.no_le_gusta || []).join(", ");
+  formulario.favoritos.value = (datos.favoritos || []).join(", ");
   for (const nombre of ["dias", "comidas", "electrodomesticos", "alergias", "basicos_en_casa", "supermercados"]) {
     const elegidos = datos[nombre] || [];
     for (const caja of formulario.querySelectorAll(`input[name="${nombre}"]`)) caja.checked = elegidos.includes(caja.value);
@@ -213,7 +217,8 @@ function seccionMenu(r) {
     else marca = el("span", { class: "marca marca-sobra" }, `sobra de ${m.sobra_de}`);
     return el("li", {},
       el("span", { class: "cuando" }, `${m.dia_texto} · ${m.comida}`),
-      el("span", { class: "que" }, m.receta || "—", marca));
+      el("span", { class: "que" }, m.favorita ? el("span", { class: "estrella", title: "Favorito" }, "★ ") : "",
+        m.receta || "—", marca));
   });
   return el("section", { class: "tarjeta" }, el("h2", {}, "Menú de la semana"), el("ul", { class: "menu" }, filas));
 }
@@ -324,7 +329,7 @@ function seccionRecetas(r) {
   if (!r.recetas.length) return "";
   const tarjetas = r.recetas.map((c, n) => el("details", { class: "tarjeta receta", open: n === 0 },
     el("summary", {},
-      el("span", { class: "titulo" }, c.nombre),
+      el("span", { class: "titulo" }, el("span", {}, c.favorita ? "★ " : "", c.nombre)),
       el("span", { class: "chico" },
         `${c.porciones} ${c.porciones === 1 ? "porción" : "porciones"} · ${c.tiempo_minutos} minutos · ${c.electrodomesticos.join(", ")}`),
       el("span", { class: "chico" }, `Para: ${c.comidas.map((x) => x.texto).join(", ")}`)),

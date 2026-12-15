@@ -23,6 +23,7 @@ def resultado_a_json(resultado, formulario, recetas):
         menu.append(dict(_comida(comida),
                          receta=coccion.receta["nombre"] if coccion else None,
                          receta_id=coccion.receta["id"] if coccion else None,
+                         favorita=bool(coccion) and coccion.receta["id"] in resultado.favoritas,
                          se_cocina=bool(coccion) and coccion.comidas[0] == comida,
                          sobra_de=str(coccion.comidas[0]) if coccion and coccion.comidas[0] != comida else None))
 
@@ -47,6 +48,7 @@ def resultado_a_json(resultado, formulario, recetas):
     for c in plan.cocciones:
         cocciones.append({
             "id": c.receta["id"], "nombre": c.receta["nombre"], "descripcion": c.receta.get("descripcion", ""),
+            "favorita": c.receta["id"] in resultado.favoritas, "nivel": c.receta.get("nivel", 1),
             "porciones": c.porciones, "tiempo_minutos": c.receta["tiempo_minutos"],
             "electrodomesticos": c.receta["electrodomesticos"], "comidas": [_comida(x) for x in c.comidas],
             "ingredientes": [{"nombre": i["nombre"], "cantidad": cantidad(i["cantidad"], i["unidad"]),

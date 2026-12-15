@@ -30,6 +30,7 @@ class TestFormatoRecetas(unittest.TestCase):
                 self.assertIsInstance(r["fit"], bool)
                 self.assertGreater(r["tiempo_minutos"], 0)
                 self.assertGreaterEqual(r["dias_heladera"], 0)
+                self.assertIn(r["nivel"], (1, 2, 3))   # 1 simple, 2 con proteína, 3 plato completo.
                 self.assertGreaterEqual(r.get("porciones_por_tanda", 1), 1)
                 self.assertTrue(r["pasos"] and all(p.strip() for p in r["pasos"]))
                 self.assertTrue(r["ingredientes"])
@@ -56,6 +57,11 @@ class TestFormatoRecetas(unittest.TestCase):
                     if "pasos_si_es_seco" in i:
                         self.assertGreater(i["cantidad_si_es_seco"], 0)
                         self.assertTrue(i["pasos_si_es_seco"] and all(p.strip() for p in i["pasos_si_es_seco"]))
+
+    def test_hay_recetas_de_todos_los_niveles(self):
+        niveles = [r["nivel"] for r in self.recetas]
+        for nivel in (1, 2, 3):
+            self.assertGreaterEqual(niveles.count(nivel), 3 if nivel == 1 else 10, nivel)
 
     def test_mismo_ingrediente_mismos_datos(self):
         """Un ingrediente con el mismo nombre se busca igual y tiene los mismos alérgenos en todas las recetas."""

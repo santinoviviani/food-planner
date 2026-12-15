@@ -40,6 +40,25 @@ def terminos_de_busqueda(ingrediente, alergias):
     return terminos
 
 
+# Proteína principal de una receta, para medir la variedad del plan. Va en orden: la primera que aparece manda
+# (una tarta de jamón y huevo cuenta como "embutidos"; unas hamburguesas con carne y huevo, como "vaca").
+PROTEINAS = [
+    ("vaca", {"bife de chorizo", "carne para milanesa", "roast beef", "carne picada"}),
+    ("pollo", {"suprema de pollo", "muslo de pollo"}),
+    ("cerdo", {"carré de cerdo"}),
+    ("pescado", {"filet de merluza", "atún al natural"}),
+    ("embutidos", {"salchichas", "jamón cocido"}),
+    ("legumbres", {"lentejas secas", "garbanzos"}),
+    ("huevo", {"huevo"}),
+]
+
+
+def proteina(receta):
+    """La proteína principal de la receta (ver PROTEINAS), o None si no tiene."""
+    nombres = {i["nombre"] for i in receta["ingredientes"]}
+    return next((tipo for tipo, ingredientes in PROTEINAS if ingredientes & nombres), None)
+
+
 def elegir_para_ingrediente(productos, ingrediente, alergias=(), alternativas=2):
     """Aplica la regla de elección con todos los datos del ingrediente y las alergias del usuario."""
     return elegir_producto(

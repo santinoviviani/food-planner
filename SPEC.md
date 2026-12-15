@@ -19,6 +19,7 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Si es alérgico a algo (gluten, lácteos, huevo, maní, frutos secos, mariscos, pescado, soja, otro). Junto a las alergias, la app siempre muestra "revisá la etiqueta", porque cada marca puede tener alérgenos distintos.
 - Qué básicos tiene en casa (aceite, sal, especias): una sola vez, con casillas. Los que no tilda van a la lista de compras.
 - Si hay algo que no le gusta.
+- Sus comidas o recetas favoritas, en texto libre (por ejemplo, "milanesa").
 - En qué súper quiere comprar: Coto, Carrefour, Día, Jumbo, Disco o Vea (puede elegir varios). En la versión 1 solo se pueden elegir Carrefour y Día; Coto, Jumbo, Disco y Vea aparecen como "próximamente" y no se pueden elegir.
 
 ## Qué devuelve
@@ -36,17 +37,24 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
    - Lo que no le gusta: igual que "otro": si es un ingrediente obligatorio, la receta no entra; si es opcional, se saca y se avisa.
    - Fit: si quiere comida fit, solo entran recetas fit.
    - Si a la receta le falta en el súper un producto obligatorio, no se elige sola: queda en una lista de "recetas con faltantes" para preguntarle al usuario.
-3. Cocinar una vez, comer dos: cada vez que se cocina, la comida alcanza para esa comida y la siguiente, si la receta aguanta en la heladera los días que hay entre las dos (`dias_heladera`). Máximo dos comidas por vez.
-4. Elección de recetas: primero las más baratas por porción, sin repetir mientras haya recetas distintas para elegir. Una misma receta se cocina como máximo 2 veces por semana, también cuando no alcanza la plata. Si no hay suficientes recetas distintas, las comidas que faltan quedan sin receta y se avisa.
-5. Porciones: personas × comidas que cubre. Si la receta se hace por tanda (por ejemplo una tarta de 4), se redondea para arriba a tandas enteras.
-6. Lista de compras:
+3. Cocinar una vez, comer dos: cada vez que se cocina, lo que sobra se come en la misma comida (almuerzo o cena) del siguiente día elegido, si la receta aguanta en la heladera los días que hay entre las dos (`dias_heladera`). Las sobras nunca se comen el mismo día. Máximo dos comidas por vez.
+4. El mismo día, almuerzo y cena nunca son la misma receta, ni cocinada ni de lo que sobró.
+5. Elección de recetas: el presupuesto es un tope, no un objetivo de gastar lo mínimo.
+   - Primero se arma el plan más barato posible (las recetas más baratas por porción, sin repetir mientras haya otras).
+   - Si sobra plata, se mejora: se cambian recetas de a una, quedándose siempre con el mejor cambio, mientras el total siga dentro del presupuesto.
+   - Un plan es mejor que otro, en este orden: (a) incluye más favoritos; (b) tiene más recetas distintas; (c) tiene comidas más completas (suma del nivel de cada receta por cada comida que cubre); (d) tiene más proteínas distintas (vaca, pollo, cerdo, pescado, embutidos, legumbres, huevo: así, entre dos planes igual de completos, no se come pescado dos veces si se puede variar); (e) es más barato.
+   - Así, con más plata el plan tiene más favoritos, más variedad y recetas más completas (con carne, pollo o pescado), y con poca plata se parece al más barato.
+   - Una misma receta se cocina como máximo 2 veces por semana, también cuando no alcanza la plata. Si no hay suficientes recetas distintas, las comidas que faltan quedan sin receta y se avisa.
+6. Favoritos: el usuario escribe comidas o recetas que le gustan (por ejemplo, "milanesa" o "pollo"). Una receta es favorita si su nombre o alguno de sus ingredientes lo menciona (sin importar plural ni tildes). Los favoritos pasan por los mismos filtros que cualquier receta (alergias, electrodomésticos, lo que no le gusta, fit, presupuesto) y el plan incluye cada favorito al menos una vez si entra. Si alguno no entra, se avisa por qué: no hay recetas con eso, no pasa los filtros, le falta un producto en el súper o no entra en el presupuesto.
+7. Porciones: personas × comidas que cubre. Si la receta se hace por tanda (por ejemplo una tarta de 4), se redondea para arriba a tandas enteras.
+8. Lista de compras:
    - Se suman las cantidades de cada ingrediente en todo el menú.
    - Los básicos que el usuario tildó como que tiene no se compran.
    - Se compran paquetes enteros. Entre los productos que coinciden con el ingrediente, se compra el que cuesta menos en total para la cantidad que hace falta (así no se compra un maple de 30 huevos si hacen falta 4). En la lista figura el súper de cada producto.
    - Por defecto, todo se compra en un solo súper: el que sale más barato en total. La compra se divide entre súper solo si así se ahorran más de $3.000. Si no se divide y dividir igual ahorraría algo, se muestra "si también vas a <súper> ahorrás $X". Si ningún súper tiene todo, se divide.
-7. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar comidas desde el final de la semana, de a una, y armar el plan más barato posible para las que quedan, hasta entrar en el presupuesto. Nunca quedan huecos en el medio de la semana. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
-8. Si el usuario tiene alguna alergia, el plan muestra "revisá la etiqueta".
-9. Respuestas cuando falta un producto: la app muestra cada receta que no entró por un faltante y pregunta qué hacer. Con las respuestas se vuelve a armar el plan:
+9. Presupuesto: si el total pasa el presupuesto, primero se prueba cambiar recetas por otras más baratas. Si igual no alcanza, se dice cuánto falta y se proponen recortes: sacar comidas desde el final de la semana, de a una, y armar el plan más barato posible para las que quedan, hasta entrar en el presupuesto. Nunca quedan huecos en el medio de la semana. El plan que se muestra siempre entra en el presupuesto; el usuario decide si acepta los recortes.
+10. Si el usuario tiene alguna alergia, el plan muestra "revisá la etiqueta".
+11. Respuestas cuando falta un producto: la app muestra cada receta que no entró por un faltante y pregunta qué hacer. Con las respuestas se vuelve a armar el plan:
    - Buscarlo en el otro súper: se suma el otro súper de la versión 1 a la búsqueda (solo aparece si el usuario no los eligió a los dos).
    - Reemplazarlo: el usuario elige el reemplazo de una lista de ingredientes de la base que se miden igual (gramos, mililitros o unidades), que en la base se usan en cantidades parecidas (entre un tercio y el triple; así no se ofrece cambiar papa por ajo) y que pasan sus filtros de alergias y lo que no le gusta. Se usa la misma cantidad y la receta suma al principio "donde diga X, usá Y".
    - Sacar la receta: la receta no se vuelve a proponer.
@@ -54,8 +62,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 
 ## Interfaz web (versión 1)
 - Un servidor en Python, solo con la biblioteca estándar, sirve una página y una API en la misma computadora.
-- Una sola pantalla con el formulario: presupuesto, días, comidas, personas, electrodomésticos, fit, alergias (con "otro"), lo que no le gusta, básicos que tiene en casa (casillas) y súper. Coto, Jumbo, Disco y Vea aparecen como "próximamente", sin poder elegirse.
-- Al enviar, muestra: los avisos ("revisá la etiqueta", si no alcanza), el menú de la semana, la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
+- Una sola pantalla con el formulario: presupuesto, días, comidas, personas, electrodomésticos, fit, alergias (con "otro"), lo que no le gusta, favoritos, básicos que tiene en casa (casillas) y súper. Coto, Jumbo, Disco y Vea aparecen como "próximamente", sin poder elegirse.
+- Al enviar, muestra: los avisos (también si algún favorito no entró) ("revisá la etiqueta", si no alcanza), el menú de la semana (con los favoritos marcados), la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
 - Se tiene que ver bien en el celular.
 - Los precios consultados se guardan en memoria una hora, para que volver a armar el plan (por ejemplo, después de responder una pregunta) sea rápido. La fecha que se muestra es la de la consulta real.
 
@@ -63,6 +71,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Una base fija de recetas propia (archivo JSON), cada una con: ingredientes y cantidades por porción, electrodomésticos que necesita, alérgenos, si es fit, tiempo y paso a paso.
 - Los alérgenos de cada ingrediente se marcan a lo seguro: si un producto suele tenerlo (por ejemplo soja o leche en el jamón cocido), se marca.
 - Los ingredientes básicos (aceite, sal, especias) están marcados como tales en la receta.
+- Cada receta tiene un nivel, que dice qué tan completa es la comida: 1 = simple (pasta, arroz, papa o verduras con poco más); 2 = con proteína (huevo, legumbres, atún, salchichas, jamón o carne picada); 3 = plato completo con carne, pollo o pescado y guarnición. Se usa para mejorar el plan cuando sobra plata.
+- La base tiene recetas baratas, de precio medio y de precio alto (con carne, pollo y pescado), para que con más plata el plan pueda mejorar.
 - Trazas de gluten: las legumbres (lentejas, garbanzos) y la polenta se marcan con "trazas de gluten". No cuentan como alérgeno, pero si el usuario es alérgico al gluten se busca la versión "sin TACC" del producto: que lo diga en el nombre o, en Carrefour, que esté en su colección llamada exactamente "Sin TACC" (otras colecciones que mencionan "sin TACC", como las de promociones, no cuentan). Si el súper no la tiene, se aplica la regla de preguntarle al usuario.
 - Ingredientes opcionales: un ingrediente puede ser opcional (por ejemplo el morrón). Si no está en el súper, la receta sigue sin él y se le avisa al usuario.
 - Ingredientes que pueden venir secos o cocidos (por ejemplo garbanzos): si el producto elegido es seco, la receta usa la cantidad en seco y suma al principio los pasos de remojo y cocción. Se considera cocido si el nombre dice remojado, cocido, lata, tetra o frasco; si no, se toma como seco.
@@ -84,7 +94,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 
 ## Versión 1: lo mínimo que funciona
 - Formulario con todas las preguntas de arriba, en una sola pantalla.
-- Base de unas 30 recetas simples y baratas.
+- Base de unas 45 recetas simples: baratas, de precio medio y de precio alto.
+- Favoritos, y un plan que mejora cuando sobra plata.
 - Precios de Carrefour (principal) y Día (segundo, para comparar).
 - Menú, lista de compras con total y recetas paso a paso.
 
@@ -94,6 +105,12 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Información nutricional detallada (calorías, macros).
 - App de celular (por ahora es web, que se abre igual desde el celu).
 - Precios de Coto, Jumbo, Disco y Vea (Coto queda para la versión 2).
+- Lista del nutricionista y precios de carnicería y verdulería (versión 2).
+
+## Versión 2 (anotado, todavía no se programa)
+- Lista del nutricionista: el usuario pega en texto libre lo que le indicó su nutricionista (por ejemplo "carne magra 3 veces por semana, sin frituras, verdura en todas las comidas"). La IA la convierte en reglas para el plan (qué incluir, cuántas veces, qué evitar). El usuario ve las reglas y las confirma antes de usarlas, y se aplican en código como los demás filtros. Las alergias se siguen filtrando en código, nunca solo con la IA.
+- Carnicería y verdulería: el usuario carga los precios de su carnicería y su verdulería (producto, precio por kilo o por unidad y fecha). Se comparan con los del súper para elegir dónde conviene cada cosa. Si un precio tiene más de 7 días, se avisa que puede estar desactualizado y se le pide que lo actualice. La lista de compras se divide por lugar (súper, carnicería, verdulería).
+- Precios de Coto.
 
 ## Cómo sé que la versión 1 está terminada
 Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy alérgico al maní y que no me gusta la cebolla, y me devuelve un menú sin maní ni cebolla, una lista de compras de un súper real con total menor al presupuesto, y cada receta con su paso a paso.
@@ -115,3 +132,8 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Un producto es "sin TACC" si lo dice el nombre o, en Carrefour, si está en la colección que se llama exactamente "Sin TACC".
 - Ingredientes opcionales (como el morrón): si no están en el súper, la receta sigue sin ellos y se avisa.
 - Si los garbanzos elegidos son secos, la receta usa la cantidad en seco y suma los pasos de remojo.
+- La compra va a un solo súper salvo que dividir ahorre más de $3.000; una receta se cocina como máximo 2 veces por semana; los recortes sacan los últimos días.
+- El mismo día, almuerzo y cena nunca son la misma receta; las sobras se comen en la misma comida del siguiente día elegido.
+- El presupuesto es un tope: si sobra plata, el plan mejora (favoritos, variedad, recetas más completas). Cada receta tiene un nivel de 1 a 3.
+- Favoritos en texto libre: el plan los incluye si pasan los filtros y entran en el presupuesto; si no, avisa por qué.
+- Versión 2: lista del nutricionista convertida en reglas por la IA, y precios de carnicería y verdulería cargados por el usuario (aviso si tienen más de 7 días).

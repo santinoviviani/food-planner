@@ -26,6 +26,7 @@ class Formulario:
     no_le_gusta: list = field(default_factory=list)
     basicos_en_casa: set = field(default_factory=set)     # Nombres de ingredientes básicos que ya tiene.
     supermercados: list = field(default_factory=lambda: ["Carrefour"])
+    favoritos: list = field(default_factory=list)          # Comidas o recetas favoritas, texto libre.
 
     def __post_init__(self):
         self.dias = sorted({normalizar(d) for d in self.dias}, key=DIAS_SEMANA.index)
@@ -33,6 +34,7 @@ class Formulario:
         self.electrodomesticos = set(self.electrodomesticos)
         self.alergias = {normalizar(a).replace(" ", "_") for a in self.alergias}
         self.basicos_en_casa = set(self.basicos_en_casa)
+        self.favoritos = list(dict.fromkeys(x.strip() for x in self.favoritos if x.strip()))
         if not self.dias:
             raise ValueError("Elegí al menos un día.")
         if not self.comidas:

@@ -48,7 +48,8 @@ class App:
         basicos = sorted({i["nombre"] for r in self.recetas for i in r["ingredientes"] if i.get("basico")})
         return {"supermercados": SUPERMERCADOS_V1, "proximamente": PROXIMAMENTE,
                 "electrodomesticos": ELECTRODOMESTICOS,
-                "alergias": [{"id": a, "nombre": n} for a, n in ALERGIAS], "basicos": basicos}
+                "alergias": [{"id": a, "nombre": n} for a, n in ALERGIAS], "basicos": basicos,
+                "recetas": sorted(r["nombre"] for r in self.recetas)}
 
     def plan(self, datos):
         formulario = Formulario(**_campos_formulario(datos.get("formulario") or {}))
@@ -78,7 +79,7 @@ def _campos_formulario(d):
                 electrodomesticos=set(lista("electrodomesticos")), fit=bool(d.get("fit")),
                 alergias=set(lista("alergias")), otras_alergias=lista("otras_alergias"),
                 no_le_gusta=lista("no_le_gusta"), basicos_en_casa=set(lista("basicos_en_casa")),
-                supermercados=supers)
+                supermercados=supers, favoritos=lista("favoritos"))
 
 
 def crear_manejador(app):

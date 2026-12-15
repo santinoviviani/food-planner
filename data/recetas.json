@@ -10,6 +10,7 @@
       "fit": false,
       "tiempo_minutos": 25,
       "dias_heladera": 2,
+      "nivel": 1,
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
@@ -37,6 +38,7 @@
       "fit": false,
       "tiempo_minutos": 40,
       "dias_heladera": 3,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
@@ -67,6 +69,7 @@
       "fit": true,
       "tiempo_minutos": 50,
       "dias_heladera": 3,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
@@ -95,6 +98,7 @@
       "fit": true,
       "tiempo_minutos": 20,
       "dias_heladera": 1,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos medianos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
@@ -122,6 +126,7 @@
       "tiempo_minutos": 50,
       "dias_heladera": 3,
       "porciones_por_tanda": 4,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 50, "unidad": "g", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -150,6 +155,7 @@
       "fit": false,
       "tiempo_minutos": 20,
       "dias_heladera": 2,
+      "nivel": 1,
       "ingredientes": [
         {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
@@ -177,6 +183,7 @@
       "fit": false,
       "tiempo_minutos": 25,
       "dias_heladera": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
@@ -205,6 +212,7 @@
       "tiempo_minutos": 30,
       "dias_heladera": 2,
       "porciones_por_tanda": 4,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 120, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
@@ -233,6 +241,7 @@
       "fit": true,
       "tiempo_minutos": 35,
       "dias_heladera": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -260,6 +269,7 @@
       "fit": false,
       "tiempo_minutos": 40,
       "dias_heladera": 3,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "alergenos": []},
@@ -289,6 +299,7 @@
       "tiempo_minutos": 40,
       "dias_heladera": 2,
       "porciones_por_tanda": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para la tortilla entera", "alergenos": ["huevo"]},
@@ -315,6 +326,7 @@
       "fit": true,
       "tiempo_minutos": 40,
       "dias_heladera": 3,
+      "nivel": 1,
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
@@ -343,6 +355,7 @@
       "fit": true,
       "tiempo_minutos": 35,
       "dias_heladera": 3,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 120, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 50, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
         {"nombre": "batata", "busqueda": "batata", "cantidad": 120, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
@@ -373,6 +386,7 @@
       "tiempo_minutos": 35,
       "dias_heladera": 2,
       "porciones_por_tanda": 2,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "1 huevo alcanza para 2 porciones", "alergenos": ["huevo"]},
@@ -400,6 +414,7 @@
       "fit": false,
       "tiempo_minutos": 45,
       "dias_heladera": 2,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -426,6 +441,7 @@
       "fit": true,
       "tiempo_minutos": 30,
       "dias_heladera": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "batata", "busqueda": "batata", "cantidad": 150, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 120, "unidad": "g", "como_se_mide": "un zapallito grande", "alergenos": []},
@@ -454,6 +470,7 @@
       "tiempo_minutos": 50,
       "dias_heladera": 3,
       "porciones_por_tanda": 4,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 60, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "avena", "busqueda": "avena", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"], "nota_alergenos": "La avena casi siempre tiene trazas de trigo. Se marca por las dudas."},
@@ -483,6 +500,7 @@
       "fit": false,
       "tiempo_minutos": 15,
       "dias_heladera": 1,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -507,6 +525,7 @@
       "fit": true,
       "tiempo_minutos": 25,
       "dias_heladera": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
         {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 50, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
@@ -535,6 +554,7 @@
       "tiempo_minutos": 25,
       "dias_heladera": 2,
       "porciones_por_tanda": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para el budín entero", "alergenos": ["huevo"]},
@@ -561,6 +581,7 @@
       "fit": true,
       "tiempo_minutos": 20,
       "dias_heladera": 2,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
@@ -589,6 +610,7 @@
       "tiempo_minutos": 70,
       "dias_heladera": 3,
       "porciones_por_tanda": 4,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -619,6 +641,7 @@
       "fit": false,
       "tiempo_minutos": 60,
       "dias_heladera": 3,
+      "nivel": 3,
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
@@ -649,6 +672,7 @@
       "tiempo_minutos": 60,
       "dias_heladera": 3,
       "porciones_por_tanda": 4,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
@@ -677,6 +701,7 @@
       "fit": true,
       "tiempo_minutos": 25,
       "dias_heladera": 2,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
@@ -703,6 +728,7 @@
       "fit": false,
       "tiempo_minutos": 30,
       "dias_heladera": 1,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
@@ -727,6 +753,7 @@
       "fit": false,
       "tiempo_minutos": 45,
       "dias_heladera": 3,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 70, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 60, "unidad": "g", "alergenos": []},
@@ -757,6 +784,7 @@
       "fit": true,
       "tiempo_minutos": 45,
       "dias_heladera": 3,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 50, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 50, "unidad": "g", "alergenos": []},
@@ -786,6 +814,7 @@
       "fit": false,
       "tiempo_minutos": 25,
       "dias_heladera": 2,
+      "nivel": 1,
       "ingredientes": [
         {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
@@ -812,6 +841,7 @@
       "fit": false,
       "tiempo_minutos": 10,
       "dias_heladera": 0,
+      "nivel": 2,
       "ingredientes": [
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
@@ -827,6 +857,449 @@
         "Cuando los bordes empiecen a estar firmes (2 minutos), poné el jamón y el queso sobre una mitad.",
         "Doblá la otra mitad por encima con una espátula y cociná 1 minuto más, hasta que el queso se derrita.",
         "Cortá el tomate en rodajas, condimentalo con sal y un chorrito de aceite, y servilo al lado."
+      ]
+    },
+    {
+      "id": "bife-con-ensalada",
+      "nombre": "Bife de chorizo con ensalada",
+      "descripcion": "Un bife a la sartén con ensalada fresca. Rápido y completo.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 20,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
+        {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Sacá el bife de la heladera 10 minutos antes, así se cocina parejo. Secalo con papel de cocina.",
+        "Lavá bien las hojas de lechuga y el tomate. Cortá la lechuga con la mano en pedazos y el tomate en gajos.",
+        "Calentá una sartén a fuego fuerte con un chorrito de aceite. Tiene que estar bien caliente (si tirás una gota de agua, chisporrotea).",
+        "Poné el bife y no lo muevas: dejalo 4 minutos. Dalo vuelta con una espátula o un tenedor y cocinalo 3 o 4 minutos más. Si lo querés bien cocido, 2 minutos más de cada lado.",
+        "Sacalo, poné sal arriba y dejalo reposar 2 minutos en el plato antes de cortarlo.",
+        "Condimentá la ensalada con un chorrito de aceite y una pizca de sal justo antes de comer, así no se pone mustia.",
+        "Si sobra, guardá el bife en un táper en la heladera y comelo al día siguiente (frío en la ensalada o calentado 1 minuto en la sartén)."
+      ]
+    },
+    {
+      "id": "bife-con-pure",
+      "nombre": "Bife con puré de papas",
+      "descripcion": "El clásico bife con puré, para un día con ganas de algo rico.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 35,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá las papas, cortalas en cubos de 3 cm y ponelas en una olla con agua fría y una pizca de sal.",
+        "Cuando el agua hierva, cociná las papas unos 15 minutos, hasta que se rompan fácil al pincharlas con un tenedor.",
+        "Escurrilas con un colador y volvé a ponerlas en la olla. Agregá la manteca y la leche y pisalas con un tenedor o un pisapapas hasta que no queden grumos.",
+        "Sacá el bife de la heladera 10 minutos antes y secalo con papel de cocina.",
+        "Calentá una sartén a fuego fuerte con un chorrito de aceite hasta que esté bien caliente.",
+        "Cociná el bife 4 minutos sin moverlo, dalo vuelta y cocinalo 3 o 4 minutos más (2 más de cada lado si lo querés bien cocido).",
+        "Poné sal arriba, dejalo reposar 2 minutos y serví con el puré."
+      ]
+    },
+    {
+      "id": "milanesas-carne-pure",
+      "nombre": "Milanesas de carne con puré",
+      "descripcion": "Milanesas caseras a la sartén con puré. Un clásico que siempre gusta.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 45,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 40, "unidad": "ml", "como_se_mide": "cuatro cucharadas", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "En un plato hondo batí el huevo con una pizca de sal. En otro plato poné el pan rallado.",
+        "Pasá cada milanesa por el huevo, dejá que escurra un poco y después pasala por el pan rallado, apretando con la mano para que se pegue de los dos lados.",
+        "Calentá el aceite en una sartén a fuego medio. Cociná las milanesas 3 o 4 minutos de cada lado, hasta que estén doradas.",
+        "Sacalas a un plato con papel de cocina para que suelten el aceite.",
+        "Pelá las papas, cortalas en cubos de 3 cm y ponelas en una olla con agua fría y una pizca de sal.",
+        "Cuando el agua hierva, cociná las papas unos 15 minutos, hasta que se rompan fácil al pincharlas con un tenedor.",
+        "Escurrilas con un colador y volvé a ponerlas en la olla. Agregá la manteca y la leche y pisalas con un tenedor o un pisapapas hasta que no queden grumos.",
+        "Serví las milanesas con el puré. Las que sobran se guardan en la heladera y se calientan en la sartén o el microondas."
+      ]
+    },
+    {
+      "id": "milanesas-carne-horno-ensalada",
+      "nombre": "Milanesas de carne al horno con ensalada",
+      "descripcion": "Milanesas al horno, sin freír, con ensalada.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["horno"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Prendé el horno a temperatura alta (200 °C) para que se vaya calentando.",
+        "En un plato hondo batí el huevo con una pizca de sal. En otro plato poné el pan rallado.",
+        "Pasá cada milanesa por el huevo, dejá que escurra un poco y después pasala por el pan rallado, apretando con la mano para que se pegue de los dos lados.",
+        "Untá una placa de horno con un poco de aceite y poné las milanesas sin que se toquen. Tirales unas gotas de aceite arriba.",
+        "Horneá 10 minutos, dalas vuelta con una espátula y horneá 8 a 10 minutos más, hasta que estén doradas.",
+        "Lavá bien las hojas de lechuga y el tomate. Cortá la lechuga con la mano en pedazos y el tomate en gajos.",
+        "Condimentá la ensalada con un chorrito de aceite y una pizca de sal justo antes de comer, así no se pone mustia.",
+        "Las milanesas que sobran se guardan en la heladera y se calientan en el horno o el microondas."
+      ]
+    },
+    {
+      "id": "milanesas-pollo-ensalada",
+      "nombre": "Milanesas de pollo con ensalada",
+      "descripcion": "Milanesas de pollo a la sartén con ensalada de lechuga y tomate.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 40, "unidad": "ml", "como_se_mide": "cuatro cucharadas", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Cortá la suprema a lo largo en dos o tres fetas finas (de 1 cm más o menos). Si queda gruesa, aplastala con la mano.",
+        "En un plato hondo batí el huevo con una pizca de sal. En otro plato poné el pan rallado.",
+        "Pasá cada milanesa por el huevo, dejá que escurra un poco y después pasala por el pan rallado, apretando con la mano para que se pegue de los dos lados.",
+        "Calentá el aceite en una sartén a fuego medio. Cociná las milanesas 4 o 5 minutos de cada lado. Cortá una al medio: no tiene que quedar rosada adentro.",
+        "Sacalas a un plato con papel de cocina.",
+        "Lavá bien las hojas de lechuga y el tomate. Cortá la lechuga con la mano en pedazos y el tomate en gajos.",
+        "Condimentá la ensalada con un chorrito de aceite y una pizca de sal justo antes de comer, así no se pone mustia."
+      ]
+    },
+    {
+      "id": "merluza-con-pure",
+      "nombre": "Merluza a la sartén con puré",
+      "descripcion": "Pescado blanco, suave y rápido, con puré.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 35,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá las papas, cortalas en cubos de 3 cm y ponelas en una olla con agua fría y una pizca de sal.",
+        "Cuando el agua hierva, cociná las papas unos 15 minutos, hasta que se rompan fácil al pincharlas con un tenedor.",
+        "Escurrilas con un colador y volvé a ponerlas en la olla. Agregá la manteca y la leche y pisalas con un tenedor o un pisapapas hasta que no queden grumos.",
+        "Si la merluza está congelada, descongelala antes en la heladera (desde la noche anterior). Secala con papel de cocina.",
+        "Calentá el aceite en una sartén a fuego medio. Poné el filet con la piel (si tiene) para abajo y cocinalo 4 minutos.",
+        "Dalo vuelta con cuidado, porque se rompe fácil, y cocinalo 3 minutos más. Está listo cuando se separa en láminas blancas con el tenedor.",
+        "Poné sal y, si tenés limón, exprimile un poco arriba. Serví con el puré."
+      ]
+    },
+    {
+      "id": "merluza-microondas-verduras",
+      "nombre": "Merluza al microondas con verduras",
+      "descripcion": "Pescado con verduras al vapor en el microondas. Liviano y sin ensuciar casi nada.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["microondas"],
+      "fit": true,
+      "tiempo_minutos": 20,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Si la merluza está congelada, descongelala antes en la heladera (desde la noche anterior).",
+        "Lavá el zapallito y cortalo en rodajas finas. Pelá la zanahoria y cortala en rodajas bien finas (así se cocina a tiempo).",
+        "Poné las verduras en una fuente apta para microondas, con 2 cucharadas de agua y una pizca de sal. Tapala con un plato.",
+        "Cociná 4 minutos a máxima potencia.",
+        "Poné el filet arriba de las verduras, con sal y un chorrito de aceite. Volvé a tapar y cociná 3 o 4 minutos más.",
+        "Está listo cuando el pescado se separa en láminas blancas. Si tenés limón, exprimile un poco arriba. Cuidado al destapar, que sale vapor."
+      ]
+    },
+    {
+      "id": "merluza-horno-papas",
+      "nombre": "Merluza al horno con papas",
+      "descripcion": "Pescado al horno con papas doradas, todo en la misma fuente.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["horno"],
+      "fit": true,
+      "tiempo_minutos": 50,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
+        {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Prendé el horno a temperatura alta (200 °C). Si la merluza está congelada, descongelala antes en la heladera.",
+        "Pelá las papas y cortalas en rodajas finas (medio centímetro). Ponelas en una fuente con el aceite, sal y orégano, y mezclá con la mano.",
+        "Horneá las papas 25 minutos, hasta que empiecen a dorarse.",
+        "Pelá el ajo y picalo bien chiquito. Poné el filet arriba de las papas con el ajo, sal y unas gotas de aceite.",
+        "Horneá 12 a 15 minutos más, hasta que el pescado se separe en láminas blancas. Si tenés limón, exprimile un poco arriba."
+      ]
+    },
+    {
+      "id": "carne-al-horno-papas",
+      "nombre": "Carne al horno con papas",
+      "descripcion": "Carne al horno con papas, como la de los domingos. Rinde y se recalienta bien.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["horno"],
+      "fit": false,
+      "tiempo_minutos": 80,
+      "dias_heladera": 3,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 200, "unidad": "g", "como_se_mide": "un pedazo de 200 g", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Prendé el horno a temperatura media-alta (180 °C).",
+        "Cortá la carne en bifes de 2 cm o dejala en un pedazo. Frotala con sal, pimentón, el ajo picado y un chorrito de aceite.",
+        "Pelá las papas y cortalas en gajos. Ponelas en una fuente con un poco de aceite y sal, y la carne en el medio.",
+        "Horneá 50 a 60 minutos. A la mitad, da vuelta la carne y mové las papas para que se doren parejo.",
+        "Está lista cuando la carne está tierna al pincharla y las papas, doradas. Lo que sobra se guarda en la heladera hasta 3 días."
+      ]
+    },
+    {
+      "id": "estofado-carne",
+      "nombre": "Estofado de carne con papas",
+      "descripcion": "Carne cocida despacio en salsa, con papas y zanahoria. Mejor al día siguiente.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 90,
+      "dias_heladera": 3,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 180, "unidad": "g", "como_se_mide": "un pedazo de 180 g", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Cortá la carne en cubos de 3 cm. Pelá y picá la cebolla y el ajo. Pelá la zanahoria y cortala en rodajas.",
+        "En una olla con el aceite a fuego fuerte, dorá la carne de todos lados unos 5 minutos.",
+        "Bajá a fuego medio, agregá la cebolla, el ajo y la zanahoria, y cociná 5 minutos revolviendo.",
+        "Agregá el puré de tomate, el pimentón, la sal y un vaso de agua. Cuando hierva, tapá y bajá el fuego al mínimo. Cociná 45 minutos, revolviendo cada tanto y agregando un poco de agua si se seca.",
+        "Pelá las papas, cortalas en cubos y agregalas. Cociná 20 minutos más, hasta que las papas estén tiernas.",
+        "Lo que sobra se guarda en la heladera hasta 3 días: se calienta en una olla o en el microondas."
+      ]
+    },
+    {
+      "id": "wok-pollo-arroz",
+      "nombre": "Salteado de pollo con verduras y arroz",
+      "descripcion": "Pollo y verduras salteados con salsa de soja, al estilo wok, con arroz blanco.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 35,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 100, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
+        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
+        {"nombre": "salsa de soja", "busqueda": "salsa de soja", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": ["soja", "gluten"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Poné a hervir agua con sal y cociná el arroz el tiempo que dice el paquete. Escurrilo.",
+        "Cortá el pollo en tiras finitas. Pelá la zanahoria y cortala en bastones finos. Cortá el zapallito en bastones (y el morrón en tiras, si tenés).",
+        "Calentá el aceite en una sartén grande a fuego fuerte. Cociná el pollo 5 o 6 minutos, revolviendo, hasta que no quede rosado.",
+        "Agregá las verduras y cociná 5 minutos más, revolviendo seguido. Tienen que quedar un poco crocantes.",
+        "Agregá la salsa de soja, mezclá 1 minuto y serví con el arroz. La salsa de soja ya es salada: no hace falta agregar sal."
+      ]
+    },
+    {
+      "id": "albondigas-con-arroz",
+      "nombre": "Albóndigas con salsa y arroz",
+      "descripcion": "Albóndigas caseras en salsa de tomate, con arroz. Rinden y se congelan bien.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 50,
+      "dias_heladera": 3,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 150, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 150, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "En un bol mezclá con la mano la carne picada, el huevo, el pan rallado, el ajo picado bien chiquito y la sal.",
+        "Armá bolitas del tamaño de una nuez, mojándote las manos para que no se pegue.",
+        "En una olla con el aceite a fuego medio, dorá las albóndigas 5 minutos, moviéndolas para que se doren de todos lados.",
+        "Agregá el puré de tomate, el orégano y medio vaso de agua. Tapá y cociná a fuego bajo 20 minutos.",
+        "Mientras tanto, cociná el arroz en agua hirviendo con sal el tiempo que dice el paquete, y escurrilo.",
+        "Serví las albóndigas con la salsa arriba del arroz."
+      ]
+    },
+    {
+      "id": "pollo-crema-arroz",
+      "nombre": "Pollo a la crema con arroz",
+      "descripcion": "Pollo en una salsa cremosa, con arroz. Suave y rendidor.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 35,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "crema de leche", "busqueda": "crema de leche", "cantidad": 60, "unidad": "ml", "como_se_mide": "un cuarto de cajita", "alergenos": ["lacteos"]},
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Poné a hervir agua con sal y cociná el arroz el tiempo que dice el paquete. Escurrilo.",
+        "Cortá el pollo en cubos de 2 cm y picá el ajo bien chiquito.",
+        "Calentá el aceite en una sartén a fuego medio y cociná el pollo 6 minutos, revolviendo, hasta que no quede rosado.",
+        "Agregá el ajo y cociná 1 minuto. Agregá la crema y la sal, bajá el fuego y cociná 3 minutos, hasta que la salsa se espese un poco.",
+        "Serví el pollo con la salsa arriba del arroz."
+      ]
+    },
+    {
+      "id": "cerdo-pure-batata",
+      "nombre": "Bifes de cerdo con puré de batata",
+      "descripcion": "Carré de cerdo a la sartén con puré de batata, dulce y suave.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 2,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "carré de cerdo", "busqueda": "carre de cerdo", "cantidad": 200, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "cantidad": 250, "unidad": "g", "como_se_mide": "una batata mediana", "alergenos": []},
+        {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la batata, cortala en cubos y ponela en una olla con agua fría y sal. Cuando hierva, cociná 15 minutos, hasta que esté blanda.",
+        "Escurrila y pisala con la manteca y una pizca de sal hasta que quede un puré liso.",
+        "Calentá el aceite en una sartén a fuego medio-fuerte. Cociná los bifes de cerdo 4 o 5 minutos de cada lado.",
+        "El cerdo tiene que quedar bien cocido: cortá uno al medio y fijate que no esté rosado. Poné sal y serví con el puré."
+      ]
+    },
+    {
+      "id": "ensalada-tibia-pollo",
+      "nombre": "Ensalada tibia de pollo",
+      "descripcion": "Pollo a la plancha con lechuga, tomate, zanahoria y huevo. Fresca y completa.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 25,
+      "dias_heladera": 1,
+      "nivel": 3,
+      "ingredientes": [
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Poné el huevo en una olla chica con agua que lo cubra. Cuando hierva, contá 10 minutos. Pasalo a agua fría y pelalo.",
+        "Cortá el pollo en fetas finas. Calentá una sartén con unas gotas de aceite y cociná el pollo 3 o 4 minutos de cada lado, hasta que no quede rosado.",
+        "Lavá la lechuga y el tomate. Cortá la lechuga con la mano, el tomate en gajos y el huevo en cuartos. Pelá y rallá la zanahoria.",
+        "Armá la ensalada en un plato y poné el pollo tibio arriba. Condimentá con aceite y sal."
+      ]
+    },
+    {
+      "id": "fideos-pollo-crema",
+      "nombre": "Fideos con pollo y crema",
+      "descripcion": "Fideos con pollo en salsa de crema y queso.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 30,
+      "dias_heladera": 2,
+      "nivel": 2,
+      "ingredientes": [
+        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 120, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
+        {"nombre": "crema de leche", "busqueda": "crema de leche", "cantidad": 60, "unidad": "ml", "como_se_mide": "un cuarto de cajita", "alergenos": ["lacteos"]},
+        {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Llená una olla grande con agua (más o menos 1 litro por cada 100 g de fideos), agregá sal y ponela a fuego fuerte.",
+        "Cortá el pollo en cubitos. Calentá el aceite en una sartén a fuego medio y cociná el pollo 6 minutos, hasta que no quede rosado.",
+        "Agregá la crema y una pizca de sal y cociná 2 minutos a fuego bajo.",
+        "Cuando el agua hierva, cociná los fideos el tiempo que dice el paquete y escurrilos.",
+        "Mezclá los fideos con la salsa y serví con queso rallado arriba."
       ]
     }
   ]

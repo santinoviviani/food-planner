@@ -6,11 +6,11 @@ dos comidas), armar la lista de compras con paquetes enteros y ajustar al presup
 import math
 from dataclasses import dataclass, field
 
-from .filtros import filtrar_recetas
+from .filtros import filtrar_recetas, menciona
 from .formato import pesos
-from .formulario import DIAS_SEMANA
+from .formulario import COMIDAS, DIAS_SEMANA
 from .precios.eleccion import precio_comparable
-from .recetas import adaptar_receta, elegir_para_ingrediente, es_producto_seco, terminos_de_busqueda
+from .recetas import adaptar_receta, elegir_para_ingrediente, es_producto_seco, proteina, terminos_de_busqueda
 
 NOMBRE_DIA = {"miercoles": "miércoles", "sabado": "sábado"}
 REVISA_LA_ETIQUETA = "Revisá la etiqueta de cada producto: cada marca puede tener alérgenos distintos."
@@ -36,8 +36,13 @@ def comidas_de_la_semana(formulario):
 
 
 def agrupar_de_a_dos(comidas):
-    """Cocinar una vez, comer dos: agrupa las comidas de a dos, en orden."""
-    return [comidas[i:i + 2] for i in range(0, len(comidas), 2)]
+    """Cocinar una vez, comer dos: lo que sobra se come en la misma comida (almuerzo o cena) del
+    siguiente día elegido, nunca el mismo día. Devuelve los grupos ordenados por cuándo se cocinan."""
+    grupos = []
+    for tipo in COMIDAS:
+        de_ese_tipo = [c for c in comidas if c.comida == tipo]
+        grupos += [de_ese_tipo[i:i + 2] for i in range(0, len(de_ese_tipo), 2)]
+    return sorted(grupos, key=lambda g: (g[0].indice_dia, COMIDAS.index(g[0].comida)))
 
 
 def puede_cubrir(receta, grupo):
@@ -210,6 +215,7 @@ class Resultado:
     recetas_con_faltantes: list = field(default_factory=list)   # (receta, [(ingrediente, motivo)])
     descartadas: list = field(default_factory=list)             # (receta, motivo)
     avisos: list = field(default_factory=list)
+    favoritas: set = field(default_factory=set)                 # Ids de recetas que son favoritas.
 
     @property
     def falta(self):
@@ -258,8 +264,12 @@ def _lista_de_compras(asignacion, catalogo, formulario):
         if ingrediente.get("basico") and nombre in formulario.basicos_en_casa:
             ya_tenes.append(nombre)
             continue
-        opciones, _ = catalogo.opciones(ingrediente, formulario.alergias)
-        mejores = _mejor_por_super(ingrediente, normal, seco, opciones)
+        clave = (nombre, round(normal, 6), round(seco, 6), "gluten" in formulario.alergias)
+        cache = catalogo.__dict__.setdefault("_compras", {})
+        if clave not in cache:
+            opciones, _ = catalogo.opciones(ingrediente, formulario.alergias)
+            cache[clave] = _mejor_por_super(ingrediente, normal, seco, opciones)
+        mejores = cache[clave]
         if mejores:
             a_comprar[nombre] = (ingrediente, recetas, mejores)
         else:
@@ -329,14 +339,34 @@ def _veces(asignacion):
     return veces
 
 
+def _mismo_dia(receta, grupo, asignacion):
+    """True si la receta ya se come alguno de los días de `grupo` (en otra comida de ese día)."""
+    dias = {c.dia for c in grupo}
+    return any(r["id"] == receta["id"] and dias & {c.dia for c in g} for r, g in asignacion)
+
+
+def _valida(asignacion):
+    """Nunca más de MAXIMO_POR_RECETA veces la misma receta, ni la misma receta dos veces el mismo día."""
+    if asignacion and max(_veces(asignacion).values()) > MAXIMO_POR_RECETA:
+        return False
+    vistas = set()
+    for receta, grupo in asignacion:
+        for c in grupo:
+            if (receta["id"], c.dia) in vistas:
+                return False
+            vistas.add((receta["id"], c.dia))
+    return True
+
+
 def _asignar(grupos, candidatas):
-    """Elige una receta por grupo: la más barata, sin repetir mientras haya otras y
-    nunca más de MAXIMO_POR_RECETA veces la misma."""
+    """Elige una receta por grupo: la más barata, sin repetir mientras haya otras,
+    nunca más de MAXIMO_POR_RECETA veces la misma ni la misma dos veces el mismo día."""
     asignacion, veces, anterior = [], {}, None
     pendientes = list(grupos)
     while pendientes:
         grupo = pendientes.pop(0)
-        posibles = [r for r in candidatas if puede_cubrir(r, grupo) and veces.get(r["id"], 0) < MAXIMO_POR_RECETA]
+        posibles = [r for r in candidatas if puede_cubrir(r, grupo) and veces.get(r["id"], 0) < MAXIMO_POR_RECETA
+                    and not _mismo_dia(r, grupo, asignacion)]
         if not posibles:
             if len(grupo) == 2:   # Se prueba cocinar cada comida por separado.
                 pendientes[0:0] = [[grupo[0]], [grupo[1]]]
@@ -366,7 +396,7 @@ def _abaratar(asignacion, candidatas, total_de, presupuesto):
                     cambios.append([(r, [grupo[0]]), (r, [grupo[1]])])
                 for cambio in cambios:
                     prueba = asignacion[:i] + cambio + asignacion[i + 1:]
-                    if max(_veces(prueba).values()) > MAXIMO_POR_RECETA:
+                    if not _valida(prueba):
                         continue
                     t = total_de(prueba)
                     if t < total - 0.01 and (mejor is None or t < mejor[0]):
@@ -375,6 +405,60 @@ def _abaratar(asignacion, candidatas, total_de, presupuesto):
             break
         total, asignacion = mejor
     return asignacion, total
+
+
+def recetas_favoritas(recetas, favoritos):
+    """{favorito: ids de las recetas que lo mencionan en el nombre o en un ingrediente}."""
+    return {f: {r["id"] for r in recetas
+                if menciona(r["nombre"], f) or any(menciona(i["nombre"], f) for i in r["ingredientes"])}
+            for f in favoritos}
+
+
+def puntaje(asignacion, favoritas_por_favorito):
+    """Qué tan bueno es un plan, sin contar la plata:
+    (favoritos incluidos, recetas distintas, nivel, proteínas distintas).
+    El nivel suma el de cada receta por cada comida que cubre."""
+    ids = {r["id"] for r, _ in asignacion}
+    favoritos = sum(1 for ids_favorito in favoritas_por_favorito.values() if ids_favorito & ids)
+    proteinas = {proteina(r) for r, _ in asignacion} - {None}
+    return favoritos, len(ids), sum(r.get("nivel", 1) * len(g) for r, g in asignacion), len(proteinas)
+
+
+def _mejorar(asignacion, candidatas, total_de, presupuesto, puntaje_de):
+    """El presupuesto es un tope: mientras sobre plata, cambia recetas de a una quedándose con el
+    mejor cambio (más favoritos, más variedad, más nivel y, a igual puntaje, más barato)."""
+    total = total_de(asignacion)
+    actual = (puntaje_de(asignacion), -total)
+    while True:
+        mejor = None
+        for i, (anterior, grupo) in enumerate(asignacion):
+            for r in candidatas:
+                if r["id"] == anterior["id"] or not puede_cubrir(r, grupo):
+                    continue
+                prueba = asignacion[:i] + [(r, grupo)] + asignacion[i + 1:]
+                p = puntaje_de(prueba)
+                if p < actual[0] or not _valida(prueba):
+                    continue
+                t = total_de(prueba)
+                clave = (p, -t)
+                if t <= presupuesto + 1e-6 and clave > actual and (mejor is None or clave > mejor[0]):
+                    mejor = (clave, prueba, t)
+        if mejor is None:
+            return asignacion, total
+        actual, asignacion, total = mejor
+
+
+def _aviso_favorito(favorito, ids, en_plan, candidatas, con_faltantes, descartadas):
+    if ids & en_plan:
+        return None
+    if any(r["id"] in ids for r in candidatas):
+        return f"Tu favorito \"{favorito}\" no entró en el presupuesto."
+    if any(r["id"] in ids for r, _ in con_faltantes):
+        return f"A tu favorito \"{favorito}\" le falta un producto en el súper: mirá las preguntas de abajo."
+    motivos = [m for r, m in descartadas if r["id"] in ids]
+    if motivos:
+        return f"Tu favorito \"{favorito}\" no entra: {motivos[0]}."
+    return f"Todavía no tenemos recetas con \"{favorito}\"."
 
 
 def armar_plan(recetas, formulario, catalogo):
@@ -405,15 +489,21 @@ def armar_plan(recetas, formulario, catalogo):
     def total_de(asignacion):
         return _lista_de_compras(asignacion, catalogo, formulario).total
 
+    favoritas = set().union(*recetas_favoritas(recetas, formulario.favoritos).values()) if formulario.favoritos else set()
     if not candidatas:
         avisos.append("No hay recetas que cumplan con todo lo que elegiste y tengan todos sus productos en el súper.")
         plan = Plan([], [], 0.0, [], comidas)
-        return Resultado(formulario.presupuesto, plan, True, 0.0, [], con_faltantes, descartadas, avisos)
+        return Resultado(formulario.presupuesto, plan, True, 0.0, [], con_faltantes, descartadas, avisos, favoritas)
 
     def mejor_para(primeras):
         """El plan más barato posible para las primeras comidas de la semana."""
         asignacion = _asignar(agrupar_de_a_dos(primeras), candidatas)
         return _abaratar(asignacion, candidatas, total_de, formulario.presupuesto)
+
+    favoritas_por_favorito = recetas_favoritas(recetas, formulario.favoritos)
+
+    def puntaje_de(asignacion):
+        return puntaje(asignacion, favoritas_por_favorito)
 
     asignacion, total = mejor_para(comidas)
     if sum(len(g) for _, g in asignacion) < len(comidas):
@@ -437,11 +527,19 @@ def armar_plan(recetas, formulario, catalogo):
                 recetas_sacadas.append(receta["nombre"])
         recortes.append(Recorte(recetas_sacadas, sacadas, total_sin_recortes - total))
 
+    # El presupuesto es un tope: con la plata que sobra, el plan mejora.
+    asignacion, total = _mejorar(asignacion, candidatas, total_de, formulario.presupuesto, puntaje_de)
+
     plan = _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas)
     assert plan.total <= formulario.presupuesto + 1e-6
+    en_plan = {r["id"] for r, _ in asignacion}
+    for favorito, ids in favoritas_por_favorito.items():
+        aviso = _aviso_favorito(favorito, ids, en_plan, candidatas, con_faltantes, descartadas)
+        if aviso:
+            avisos.append(aviso)
     alcanza = not recortes
     if not alcanza:
         avisos.append(f"Con {pesos(formulario.presupuesto)} no alcanza para toda la semana: faltan "
                       f"{pesos(total_sin_recortes - formulario.presupuesto)}. Abajo están los recortes que proponemos.")
     return Resultado(formulario.presupuesto, plan, alcanza, total_sin_recortes, recortes, con_faltantes,
-                     descartadas, avisos)
+                     descartadas, avisos, favoritas)
