@@ -27,3 +27,4 @@
 ## Commits
 - Mensajes cortos en español que digan qué cambió.
 - No subir claves, tokens ni datos personales.
+- Después de cada commit, si los tests pasan, hacer push a origin main. Si el push pide iniciar sesión, avisarle al usuario para que lo haga en el navegador.
