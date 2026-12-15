@@ -1,0 +1,5 @@
+{
+  "_nota": "Copiá este archivo como config_local.json y poné tu clave. config_local.json nunca se sube (está en .gitignore).",
+  "anthropic_api_key": "",
+  "modelo": "claude-opus-5-5"
+}

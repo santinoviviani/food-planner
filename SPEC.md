@@ -114,18 +114,118 @@ Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 
 - Menú, lista de compras con total y recetas paso a paso.
 
 ## Qué NO hace todavía
-- IA: la versión 1 arma el plan sin IA. Lo que la sección de recetas dice de la IA (elegir y combinar recetas, proponer reemplazos y recetas fuera de la base) queda para más adelante.
+- IA: la versión 1 arma el plan sin IA. Lo que la sección de recetas dice de la IA (proponer recetas fuera de la base y ajustar reemplazos) es la parte 1 de la versión 2.
 - Cuentas de usuario ni guardar semanas anteriores.
 - Comprar o armar el carrito en la página del súper.
 - Información nutricional detallada (calorías, macros).
 - App de celular (por ahora es web, que se abre igual desde el celu).
-- Precios de Coto, Jumbo, Disco y Vea (Coto queda para la versión 2).
-- Lista del nutricionista y precios de carnicería y verdulería (versión 2).
+- Precios de Coto, Jumbo, Disco y Vea (versión 2, parte 4).
+- Lista del nutricionista (versión 2, parte 2) y precios de carnicería y verdulería (versión 2, parte 3).
 
-## Versión 2 (anotado, todavía no se programa)
-- Lista del nutricionista: el usuario pega en texto libre lo que le indicó su nutricionista (por ejemplo "carne magra 3 veces por semana, sin frituras, verdura en todas las comidas"). La IA la convierte en reglas para el plan (qué incluir, cuántas veces, qué evitar). El usuario ve las reglas y las confirma antes de usarlas, y se aplican en código como los demás filtros. Las alergias se siguen filtrando en código, nunca solo con la IA.
-- Carnicería y verdulería: el usuario carga los precios de su carnicería y su verdulería (producto, precio por kilo o por unidad y fecha). Se comparan con los del súper para elegir dónde conviene cada cosa. Si un precio tiene más de 7 días, se avisa que puede estar desactualizado y se le pide que lo actualice. La lista de compras se divide por lugar (súper, carnicería, verdulería).
-- Precios de Coto.
+## Versión 2
+Estado: diseño cerrado; la parte 1 está en curso. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
+
+### Parte 1: IA con la API de Claude
+- Para qué se usa:
+  - Proponer recetas que no están en la base cuando aportan algo al plan (más variedad, un favorito que la base no tiene o recetas para lo que el usuario puede cocinar).
+  - Ajustar los reemplazos cuando falta un producto o hay algo que no le gusta: en vez de "usá Y donde dice X", la IA reescribe los pasos y las cantidades de la receta con el reemplazo.
+- La IA nunca decide sola lo que importa: el plan se sigue armando en código (punto 5 de "Cómo se arma el plan"). Las recetas de la IA entran como candidatas más y compiten con las de la base con el mismo puntaje.
+- Recetas de la IA:
+  - Tienen que ser razonables: comidas comunes en una casa argentina, con ingredientes que se consiguen en el súper y hechas solo con los electrodomésticos que tiene el usuario.
+  - Vienen en el mismo formato que `data/recetas.json` (ingredientes con cantidades por porción en gramos, mililitros o unidades, electrodomésticos, si es fit, días de heladera, nivel, popularidad, guarnición y paso a paso para alguien que nunca cocinó). El código revisa el formato y descarta la receta que no lo cumpla.
+  - Pasan por los mismos filtros, en código, que las de la base: alergias, electrodomésticos, lo que no le gusta, fit y presupuesto. Los precios salen del súper como siempre, nunca de la IA.
+  - Los alérgenos no los decide la IA: cada ingrediente de una receta de la IA tiene que ser uno de los que ya están en la base (con sus alérgenos marcados a lo seguro y su término de búsqueda). Si la IA usa un ingrediente que no existe en la base, la receta se descarta.
+  - En el menú y en la receta se marcan como "receta propuesta por la IA".
+- Si no hay clave, se acabó el crédito o la API no responde, el plan se arma igual sin IA y se avisa.
+- La clave va en `config_local.json`, que nunca se sube (está en `.gitignore`). En el repo está `config_local.example.json` con los campos vacíos.
+- **Decidido (1a):** cómo se llama a la API.
+  - Se decidió: con el paquete oficial `anthropic` de Python, que sería la única dependencia de la app.
+  - La otra opción es seguir solo con la biblioteca estándar y armar los pedidos HTTP a mano: es más código propio para mantener y a la larga más frágil.
+- **Decidido (1b):** qué modelo.
+  - Se decidió: Claude Opus 5.5 (`claude-opus-5-5`), el más capaz de uso general. Cuesta US$4 por millón de tokens de entrada y US$20 por millón de salida.
+  - Más barato: Claude Sonnet 5.5 (US$2 / US$10) o Claude Haiku 5.5 (US$0,10 / US$0,50).
+  - El modelo va en `config_local.json`, así se puede cambiar sin tocar código.
+- **Decidido (1c):** cuándo pide recetas a la IA.
+  - Se decidió: con una casilla en el formulario, "sumar recetas nuevas propuestas por la IA", que viene destildada, y solo si el plan no llega al límite de variedad o falta un favorito.
+  - La otra opción es pedirlas siempre que haya clave.
+- **Decidido (1d):** cuántas recetas de la IA como máximo por plan. Se decidió: 2.
+- **Decidido (1e):** si las recetas de la IA que el usuario cocinó se guardan para la próxima.
+  - Se decidió: no en la versión 2. Guardarlas obliga a revisar la base a mano y a tener cuentas o archivos por usuario.
+- **Decidido (1f):** si la IA puede usar ingredientes nuevos.
+  - Se decidió: no, solo los de la base, porque los alérgenos de un ingrediente nuevo los tendría que decidir la IA.
+  - Si se permiten, alguien tiene que revisarlos y sumarlos a la base antes de usarlos.
+- Cómo sé que está terminada:
+  - Sin clave en `config_local.json`, el caso de la versión 1 da el mismo resultado que hoy y un aviso de que la IA no está activa.
+  - Con clave y la casilla tildada, el caso de la versión 1 con $40.000 (almuerzo y cena) muestra al menos una receta marcada como de la IA, sin maní ni cebolla, hecha con hornalla o microondas, dentro del presupuesto y con su paso a paso.
+  - Con un test que simula la API (sin llamarla de verdad): una receta de la IA con maní, con horno (si no lo tiene), con un ingrediente que no está en la base o con el formato roto no entra nunca al menú.
+  - Si falta un producto y se elige "reemplazarlo", la receta muestra los pasos reescritos con el reemplazo, y el reemplazo pasa los filtros de alergias.
+  - La clave no aparece en el repo ni en ningún mensaje de la app.
+
+### Parte 2: lista del nutricionista
+- El usuario pega en un campo de texto libre lo que le indicó su nutricionista (por ejemplo: "carne magra 3 veces por semana, sin frituras, verdura en todas las comidas").
+- La IA la convierte en reglas con un formato fijo, que el código sabe aplicar:
+  - incluir algo un mínimo de veces por semana (una proteína, una guarnición o un ingrediente);
+  - incluir algo como máximo cierta cantidad de veces;
+  - evitar algo siempre (un ingrediente, una proteína, una forma de cocinar como la fritura);
+  - incluir algo en todas las comidas.
+- Antes de usarlas, la app muestra las reglas en español claro ("Carne de vaca: al menos 3 comidas por semana") y el usuario las confirma, las corrige o las borra una por una. Sin confirmar, no se usan.
+- Lo que la IA no puede convertir en regla (por ejemplo "comer despacio") se muestra como "esto no lo podemos aplicar al plan", sin inventar una regla.
+- Las reglas confirmadas se aplican en código, como los demás filtros:
+  - las de "evitar" son un filtro;
+  - las de "mínimo", "máximo" y "en todas las comidas" pesan en el puntaje justo después de los favoritos.
+  - Las alergias se siguen filtrando en código, nunca solo con la IA.
+- Si una regla no se puede cumplir (no alcanza la plata o no hay recetas), el plan se arma igual y se avisa cuál regla no se cumplió y por qué.
+- Para aplicar reglas como "sin frituras" o "carne magra", las recetas suman datos: cómo se cocina (frito, horno, plancha, hervido, guiso, crudo) y si la proteína es magra. Se cargan en toda la base, con tests, como la guarnición.
+- **Decidido (2a):** si la lista y las reglas confirmadas se guardan para la semana siguiente.
+  - Se decidió: sí, en un archivo local que no se sube (`data/nutricionista.json`), porque es un dato de salud personal.
+- **Decidido (2b):** dónde pesan las reglas del nutricionista frente a los favoritos.
+  - Se decidió: antes que los favoritos, porque es una indicación de salud.
+- **Decidido (2c):** si el usuario puede escribir reglas a mano sin pasar por la IA.
+  - Se decidió: sí, porque la pantalla de confirmación ya permite editarlas.
+- Cómo sé que está terminada:
+  - Pego "carne magra 3 veces por semana, sin frituras, verdura en todas las comidas", veo las tres reglas en español claro, las confirmo y el plan de 5 cenas con $40.000:
+    - tiene 3 comidas con carne magra;
+    - no tiene ninguna receta frita;
+    - tiene verdura en cada comida; si no alcanza la plata para eso, avisa.
+  - Si no confirmo, el plan es igual al de la versión 1.
+  - Un texto que no es una indicación ("comer despacio") no genera reglas y se avisa.
+  - Tests de cada tipo de regla con recetas de prueba, sin llamar a la API.
+
+### Parte 3: carnicería y verdulería
+- En una sección aparte del formulario, el usuario carga los precios de su carnicería y su verdulería: lugar, producto, precio por kilo o por unidad, y fecha. La fecha viene con el día de hoy y se puede cambiar.
+- Cada producto cargado se asocia a un ingrediente de la base (por ejemplo "nalga" → carne para milanesa), eligiéndolo de una lista. Así no se adivina qué es cada cosa.
+- Al armar la lista de compras, cada ingrediente se compra donde sale menos para la cantidad que hace falta: súper, carnicería o verdulería. En la carnicería y la verdulería se compra por peso, la cantidad justa, sin paquetes enteros.
+- Si un precio cargado tiene más de 2 semanas, se avisa ("el precio de la nalga es del 1/3: actualizalo") y se le pide que lo actualice.
+- La lista de compras se divide por lugar (cada súper, la carnicería y la verdulería), con el subtotal de cada uno y el total.
+- Los precios cargados se guardan en un archivo local (`data/precios_locales.json`) que no se sube.
+- **Decidido (3a):** qué pasa con un precio de más de 2 semanas.
+  - Se decidió: se usa igual, con el aviso, porque es mejor que no tener precio.
+  - La otra opción es no usarlo hasta que se actualice.
+- **Decidido (3b):** cuándo conviene sumar la carnicería o la verdulería.
+  - Se decidió: la misma regla que entre súper, es decir solo si ahorra más de $3.000. Así no te manda a tres lugares por $200.
+- **Decidido (3c):** si se puede cargar más de una carnicería o verdulería. Se decidió: una de cada una en la versión 2.
+- Cómo sé que está terminada:
+  - Cargo la nalga a un precio más barato que el súper y el tomate a uno más caro. El plan con milanesas:
+    - compra la carne en la carnicería y el tomate en el súper;
+    - muestra la lista dividida por lugar con los subtotales;
+    - el total sigue sin pasar el presupuesto.
+  - Si la fecha de la nalga es de hace 15 días, aparece el aviso para actualizarla.
+  - Si no cargo nada, el plan es igual al de la versión 1.
+  - Tests de la comparación de precios, la regla de los $3.000 y el aviso de más de 2 semanas.
+
+### Parte 4: Jumbo, Disco y Vea, y Coto al final
+- Jumbo, Disco y Vea usan VTEX, como Carrefour y Día: se suman con el mismo código, con sus términos de búsqueda y la zona de Palermo (CP 1425). En el formulario dejan de aparecer como "próximamente".
+- Como antes, se prueban los términos de búsqueda de todos los ingredientes en cada súper nuevo. Si algún súper necesita palabras para excluir distintas, se agregan sin romper los otros.
+- La regla de comprar en un solo súper salvo que dividir ahorre más de $3.000 sigue igual con más súper.
+- Coto va al final: usa otra plataforma (Endeca). Primero se averigua si se puede consultar sin clave. Si no se puede, sigue como "próximamente" y se avisa.
+- **Decidido (4a):** en cuántos lugares como máximo se puede dividir la compra.
+  - Se decidió: 2 súper, más la carnicería y la verdulería si se cargaron. Con 6 súper, dividir en 4 nunca es práctico.
+- **Decidido (4b):** qué súper vienen tildados en el formulario. Se decidió: los mismos que la última vez, o Carrefour y Día la primera vez.
+- Cómo sé que está terminada:
+  - El caso de la versión 1 con Jumbo, Disco y Vea tildados (además de Carrefour y Día) devuelve precios reales de cada uno, con fecha y zona, y elige el más barato o divide entre 2 si ahorra más de $3.000.
+  - Todos los ingredientes de la base se encuentran en al menos uno de los cinco súper.
+  - Coto: o devuelve precios reales con fecha en el mismo caso, o queda como "próximamente" con una nota en este SPEC de por qué no se pudo.
+  - Tests de cada súper nuevo con respuestas guardadas, sin internet.
 
 ## Cómo sé que la versión 1 está terminada
 Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy alérgico al maní y que no me gusta la cebolla, y me devuelve un menú sin maní ni cebolla, una lista de compras de un súper real con total menor al presupuesto, y cada receta con su paso a paso.
@@ -155,4 +255,4 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Variedad por proteína y guarnición: si se puede, ninguna proteína ni guarnición más de 2 comidas por semana. A las guarniciones de la lista (puré, arroz, ensalada, fideos, verduras) se sumó "papas" (al horno o fritas) y "ninguna" para los platos solos.
 - Si la plata no alcanza para la variedad, se avisa cuánto más haría falta ("Con $X más, el plan no repite ninguna proteína ni guarnición"). La búsqueda prueba también cambios de varias recetas a la vez, con tope de unos 2 segundos.
 - Botón "cambiar" en cada comida del menú: otra receta válida que entre en el presupuesto, sin volver a llenar el formulario.
-- Versión 2: lista del nutricionista convertida en reglas por la IA, y precios de carnicería y verdulería cargados por el usuario (aviso si tienen más de 7 días).
+- Versión 2, en este orden: (1) IA con la API de Claude para recetas fuera de la base y reemplazos, con la clave en `config_local.json`; (2) lista del nutricionista convertida en reglas que el usuario confirma; (3) carnicería y verdulería con precios cargados por el usuario, aviso si tienen más de 2 semanas y lista dividida por lugar; (4) Jumbo, Disco y Vea con VTEX, y Coto al final.
