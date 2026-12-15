@@ -390,3 +390,87 @@ class TestCambiar(unittest.TestCase):
             cambiar_receta(self.RECETAS, f, catalogo(), [("no-existe", [Comida("lunes", "cena")])], 0)
         with self.assertRaises(ValueError):
             cambiar_receta(self.RECETAS, f, catalogo(), [("arroz", [Comida("lunes", "cena")])], 3)
+
+
+class TestBusquedaConVariosCambios(unittest.TestCase):
+    """Cambiar de a una receta se puede trabar; se prueban cambios de varias a la vez (ver SPEC.md, punto 5)."""
+    PRODUCTOS = {"arroz": [producto("Arroz 1 kg", 1000, 1000)],
+                 "fideos": [producto("Fideos 500 g", 800, 500)],
+                 "zapallo": [producto("Zapallo 1 kg", 10000, 1000)]}
+    ARROZ = receta("arroz-solo", [ing("arroz", 100)], nivel=1)
+    FIDEOS = receta("fideos-solos", [ing("fideos", 100)], nivel=1)
+    # Las dos usan medio kilo de zapallo: juntas comparten el paquete de 1 kg ($10.000), solas pagan el kilo entero.
+    SOPA = receta("sopa-zapallo", [ing("zapallo", 250)], nivel=3)
+    TARTA = receta("tarta-zapallo", [ing("zapallo", 250)], nivel=3)
+
+    def armar(self):
+        f = formulario(presupuesto=10500, comidas=["almuerzo", "cena"], dias=["lunes", "martes"])
+        return armar_plan([self.ARROZ, self.FIDEOS, self.SOPA, self.TARTA], f,
+                          Catalogo([SuperFalso("Carrefour", self.PRODUCTOS)]))
+
+    def test_encuentra_un_plan_que_pide_cambiar_dos_recetas_juntas(self):
+        from food_planner.plan import _Armado, _asignar, _mejorar
+        # De a una no se puede: zapallo + arroz o zapallo + fideos se pasan de $10.500.
+        f = formulario(presupuesto=10500, comidas=["almuerzo", "cena"], dias=["lunes", "martes"])
+        recetas = [self.ARROZ, self.FIDEOS, self.SOPA, self.TARTA]
+        a = _Armado(recetas, f, Catalogo([SuperFalso("Carrefour", self.PRODUCTOS)]))
+        inicial = _asignar(agrupar_de_a_dos(a.comidas), a.candidatas)
+        de_a_una, _ = _mejorar(inicial, a.candidatas, a.total_de, f.presupuesto, a.puntaje_de)
+        self.assertEqual({r["id"] for r, _ in de_a_una}, {"arroz-solo", "fideos-solos"})
+        # Cambiando las dos juntas sí: comparten el paquete de zapallo.
+        r = self.armar()
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"sopa-zapallo", "tarta-zapallo"})
+        self.assertLessEqual(r.plan.total, 10500)
+
+    def test_da_siempre_el_mismo_plan(self):
+        planes = {tuple(c.receta["id"] for c in self.armar().plan.cocciones) for _ in range(3)}
+        self.assertEqual(len(planes), 1)
+
+    def test_respeta_el_tope_de_tiempo(self):
+        import time
+        from food_planner.plan import _Armado, _asignar, _buscar
+        f = formulario(presupuesto=10500, comidas=["almuerzo", "cena"], dias=["lunes", "martes"])
+        a = _Armado([self.ARROZ, self.FIDEOS, self.SOPA, self.TARTA], f,
+                    Catalogo([SuperFalso("Carrefour", self.PRODUCTOS)]))
+        inicial = _asignar(agrupar_de_a_dos(a.comidas), a.candidatas)
+        t0 = time.monotonic()
+        _buscar(inicial, a.candidatas, a.total_de, f.presupuesto, a.puntaje_de, segundos=0)
+        self.assertLess(time.monotonic() - t0, 1)
+
+
+class TestCuantoMasParaLaVariedad(unittest.TestCase):
+    """Si por la plata se pasa del límite de variedad, avisa cuánto más haría falta (redondeado a miles)."""
+    PRODUCTOS = {"suprema de pollo": [producto("Suprema de pollo 1 kg", 9000, 1000)],
+                 "carré de cerdo": [producto("Carré de cerdo 1 kg", 20000, 1000)]}
+    POLLO_A = receta("pollo-a", [ing("suprema de pollo", 200)], guarnicion="arroz")
+    POLLO_B = receta("pollo-b", [ing("suprema de pollo", 150)], guarnicion="puré")
+    CERDO = receta("cerdo", [ing("carré de cerdo", 150)], guarnicion="ensalada")
+
+    def armar(self, presupuesto, recetas=None):
+        f = formulario(presupuesto=presupuesto, dias=["lunes", "martes", "miercoles", "jueves"])
+        return armar_plan(recetas or [self.POLLO_A, self.POLLO_B, self.CERDO], f,
+                          Catalogo([SuperFalso("Carrefour", self.PRODUCTOS)]))
+
+    def test_avisa_cuanto_mas_haria_falta(self):
+        # Con $15.000 solo entra pollo las 4 comidas ($9.000). Pollo + cerdo sale $29.000: faltan $14.000.
+        r = self.armar(15000)
+        self.assertEqual({c.receta["id"] for c in r.plan.cocciones}, {"pollo-a", "pollo-b"})
+        self.assertEqual(r.mas_para_variedad, 14000)
+        self.assertIn("Con $14.000 más, el plan no repite ninguna proteína ni guarnición más de 2 veces por semana.",
+                      r.avisos)
+
+    def test_con_esa_plata_el_plan_ya_no_repite(self):
+        r = self.armar(15000 + 14000)
+        self.assertIn("cerdo", {c.receta["id"] for c in r.plan.cocciones})
+        self.assertIsNone(r.mas_para_variedad)
+        self.assertFalse(any("más, el plan no repite" in a for a in r.avisos))
+
+    def test_no_avisa_si_ni_con_mas_plata_se_puede(self):
+        r = self.armar(100000, [self.POLLO_A, self.POLLO_B])
+        self.assertIsNone(r.mas_para_variedad)
+        self.assertFalse(any("más, el plan no repite" in a for a in r.avisos))
+
+    def test_no_avisa_si_no_alcanza_para_la_semana(self):
+        r = self.armar(5000)
+        self.assertFalse(r.alcanza)
+        self.assertIsNone(r.mas_para_variedad)

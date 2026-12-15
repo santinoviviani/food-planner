@@ -223,6 +223,8 @@ async function cambiar(indice, boton) {
     // El recorte por presupuesto (si hubo) no cambia: es el mismo plan con otra receta.
     const nuevo = { ...cuerpo, alcanza: ultimoResultado.alcanza, falta: ultimoResultado.falta,
       recortes: ultimoResultado.recortes, total_sin_recortes: ultimoResultado.total_sin_recortes };
+    // El aviso de "con $X más" se calculó para el plan entero: después de cambiar a mano ya no vale.
+    nuevo.avisos = nuevo.avisos.filter((a) => !a.includes("más, el plan no repite"));
     ultimoResultado = nuevo;
     const arriba = boton.getBoundingClientRect().top;
     mostrarResultado(nuevo, { desplazar: false, cambiadas: [indice] });
@@ -238,7 +240,7 @@ async function cambiar(indice, boton) {
 }
 
 function seccionAvisos(r) {
-  const avisos = r.avisos.filter((a) => !a.startsWith("Con $"));
+  const avisos = r.avisos.filter((a) => !(a.startsWith("Con $") && a.includes("no alcanza")));
   const items = avisos.map((a) => el("li", { class: "aviso" }, "⚠ ", a));
   if (!r.alcanza) {
     const recortes = r.recortes.map((x) =>
@@ -288,12 +290,19 @@ function seccionCompras(r) {
         el("label", { class: "detalle", for: id },
           el("div", { class: "nombre" }, `${i.paquetes} × ${p.nombre}`,
             p.en_oferta ? el("span", { class: "oferta" }, `oferta, antes ${pesos(p.precio_lista)}`) : ""),
-          el("div", { class: "chico" }, `${pesos(p.precio)} c/u${p.contenido ? ` (${p.contenido} cada uno)` : ""} · para ${i.ingrediente}: necesitás ${i.necesitas}`)),
+          el("div", { class: "chico" }, `${pesos(p.precio)} c/u${p.contenido ? ` (${p.contenido} cada uno)` : ""} · para ${i.ingrediente}: necesitás ${i.necesitas}`),
+          i.alternativas.length ? el("div", { class: "chico alternativas" }, "Si no lo encontrás: ",
+            i.alternativas.map((a) => `${a.paquetes} × ${a.producto.nombre} (${pesos(a.costo)})`).join(" o ")) : ""),
         el("span", { class: "precio" }, pesos(i.costo)));
     }))));
 
+  const productos = c.por_super.flatMap((s) => s.items.map((i) => i.producto));
+  const sinZona = productos.filter((p) => !p.zona || !p.zona.startsWith("Palermo") || p.zona.includes("sin confirmar"));
+  const zona = sinZona.length
+    ? ` Ojo: ${sinZona.length === productos.length ? "no" : `para ${sinZona.length} de los productos no`} pudimos confirmar el precio de la zona de Palermo, así que se muestra el precio por defecto de la página del súper.`
+    : ", para Palermo (CABA).";
   const fechaPrecios = c.fecha_desde
-    ? `Precios consultados el ${fecha(c.fecha_desde)}${c.fecha_hasta && fecha(c.fecha_hasta) !== fecha(c.fecha_desde) ? ` al ${fecha(c.fecha_hasta)}` : ""}, para Palermo (CABA).`
+    ? `Precios consultados el ${fecha(c.fecha_desde)}${c.fecha_hasta && fecha(c.fecha_hasta) !== fecha(c.fecha_desde) ? ` al ${fecha(c.fecha_hasta)}` : ""}${sinZona.length ? "." : ""}${zona}`
     : "";
   return el("section", { class: "tarjeta" },
     el("h2", {}, "Lista de compras"),

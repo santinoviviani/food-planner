@@ -349,3 +349,25 @@ class TestCasoDelSpec(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class TestAlternativas(unittest.TestCase):
+    """En la lista de compras se muestran 1 o 2 alternativas del mismo súper (ver SPEC.md, "De dónde salen los precios")."""
+
+    def test_muestra_las_dos_que_siguen(self):
+        productos = {"arroz": [producto("Arroz A 1 kg", 1000, 1000), producto("Arroz B 1 kg", 1200, 1000),
+                               producto("Arroz C 500 g", 700, 500), producto("Arroz D 1 kg", 3000, 1000)]}
+        f = Formulario(presupuesto=100000, dias=["lunes", "martes"], comidas=["cena"], electrodomesticos={"hornalla"})
+        r = armar_plan([receta("arroz", [ing("arroz", 100)])], f, Catalogo([SuperFalso("Carrefour", productos)]))
+        item = r.plan.lista[0]
+        # Hacen falta 200 g: conviene el de 500 g; siguen el A y el B (el D queda afuera).
+        self.assertEqual(item.producto.nombre, "Arroz C 500 g")
+        self.assertEqual([(p.nombre, n, c) for p, n, c in item.alternativas],
+                         [("Arroz A 1 kg", 1, 1000), ("Arroz B 1 kg", 1, 1200)])
+
+    def test_sin_otras_opciones_no_hay_alternativas(self):
+        productos = {"arroz": [producto("Arroz A 1 kg", 1000, 1000)]}
+        f = Formulario(presupuesto=100000, dias=["lunes"], comidas=["cena"], electrodomesticos={"hornalla"})
+        r = armar_plan([receta("arroz", [ing("arroz", 100)])], f, Catalogo([SuperFalso("Carrefour", productos)]))
+        self.assertEqual(r.plan.lista[0].alternativas, [])

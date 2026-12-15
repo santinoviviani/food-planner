@@ -32,7 +32,8 @@ def resultado_a_json(resultado, formulario, recetas):
     for item in plan.lista:
         por_super.setdefault(item.producto.supermercado, []).append({
             "ingrediente": item.ingrediente, "producto": _producto(item.producto), "paquetes": item.paquetes,
-            "costo": item.costo, "necesitas": cantidad(item.cantidad_necesaria, item.unidad), "recetas": item.recetas})
+            "costo": item.costo, "necesitas": cantidad(item.cantidad_necesaria, item.unidad), "recetas": item.recetas,
+            "alternativas": [{"producto": _producto(p), "paquetes": n, "costo": c} for p, n, c in item.alternativas]})
     fechas = sorted(item.producto.fecha_consulta for item in plan.lista)
 
     faltantes = []
@@ -62,6 +63,7 @@ def resultado_a_json(resultado, formulario, recetas):
         "presupuesto": resultado.presupuesto,
         "alcanza": resultado.alcanza,
         "falta": resultado.falta,
+        "mas_para_variedad": resultado.mas_para_variedad,
         "total_sin_recortes": resultado.total_sin_recortes,
         "avisos": resultado.avisos,
         "menu": menu,

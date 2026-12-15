@@ -42,8 +42,10 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 5. Elección de recetas: el presupuesto es un tope, no un objetivo de gastar lo mínimo.
    - Primero se arma el plan más barato posible (las recetas más baratas por porción, sin repetir mientras haya otras).
    - Si sobra plata, se mejora: se cambian recetas de a una, quedándose siempre con el mejor cambio, mientras el total siga dentro del presupuesto.
+   - Como cambiar de a una se puede trabar (a veces hace falta cambiar varias recetas juntas para mejorar), después se prueban cambios de 2, 3 o 4 recetas a la vez elegidas al azar, y desde cada uno se vuelve a mejorar de a una. Se queda con el mejor plan encontrado. La búsqueda tiene un tope de intentos y de tiempo (unos 2 segundos), y con los mismos datos y precios da siempre el mismo resultado (salvo que se corte por tiempo, en una computadora muy lenta).
    - Un plan es mejor que otro, en este orden: (a) incluye más favoritos; (b) tiene menos comidas con recetas de popularidad 1 (la popularidad funciona como filtro: entre recetas de popularidad 2 y 3 no se ordena por popularidad, sino por variedad); (c) tiene más variedad de proteínas y guarniciones (ver abajo); (d) tiene más recetas distintas; (e) tiene comidas más completas (suma del nivel de cada receta por cada comida que cubre); (f) tiene recetas más populares (la de popularidad 3 le gana a la de 2 solo si en todo lo anterior empatan); (g) es más barato.
    - Variedad: cada receta tiene una proteína (vaca, pollo, cerdo, pescado, huevo, legumbre, embutido o ninguna) y una guarnición (puré, arroz, ensalada, fideos, verduras, papas o ninguna). Se cuentan las comidas de la semana con cada proteína y cada guarnición (un plato que rinde para dos cuenta dos veces). Si se puede, ninguna proteína ni guarnición pasa de 2 comidas por semana: primero se elige el plan que menos se pasa de ese límite (sumando lo que se pasa cada una) y, entre los que empatan, el que tiene más proteínas y guarniciones distintas. "Ninguna" no cuenta para el límite.
+   - Si por la plata el plan se pasa del límite de variedad, la app calcula el plan más barato que no se pasa (con los mismos favoritos y sin sumar recetas de popularidad 1) y avisa cuánto más haría falta: "Con $X más, el plan no repite ninguna proteína ni guarnición más de 2 veces por semana". $X se redondea para arriba a miles. No se avisa si ni con más plata se puede (por ejemplo, porque hay pocas recetas que cumplan los filtros) ni si ya no alcanza para toda la semana.
    - Las recetas de popularidad 1 (poco comunes, como la hamburguesa de lentejas) solo aparecen si no hay otra opción: si no alcanza la plata para otra, o si no hay otra receta que se pueda hacer en esa comida. Si el usuario pidió comida fit, las recetas fit de popularidad 1 cuentan como popularidad 2.
    - Así, con más plata el plan tiene más favoritos, más variedad y recetas más completas (con carne, pollo o pescado), y con poca plata se parece al más barato.
    - Una misma receta se cocina como máximo 2 veces por semana, también cuando no alcanza la plata. Si no hay suficientes recetas distintas, las comidas que faltan quedan sin receta y se avisa.
@@ -65,7 +67,7 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 ## Interfaz web (versión 1)
 - Un servidor en Python, solo con la biblioteca estándar, sirve una página y una API en la misma computadora.
 - Una sola pantalla con el formulario: presupuesto, días, comidas, personas, electrodomésticos, fit, alergias (con "otro"), lo que no le gusta, favoritos, básicos que tiene en casa (casillas) y súper. Coto, Jumbo, Disco y Vea aparecen como "próximamente", sin poder elegirse.
-- Al enviar, muestra: los avisos (también si algún favorito no entró) ("revisá la etiqueta", si no alcanza), el menú de la semana (con los favoritos marcados), la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
+- Al enviar, muestra: los avisos (también si algún favorito no entró) ("revisá la etiqueta", si no alcanza, y cuánto más haría falta para no repetir proteína ni guarnición), el menú de la semana (con los favoritos marcados), la lista de compras por súper con el total y la fecha de los precios, las preguntas por los productos que faltan y cada receta con su paso a paso.
 - Se tiene que ver bien en el celular.
 - En el menú, cada comida tiene un botón "cambiar". Reemplaza la receta de esa cocción (las dos comidas, si es una que rinde para dos) por otra receta válida que entre en el presupuesto, sin volver a llenar el formulario, y actualiza la lista de compras y el total.
   - Válida quiere decir que pasa los mismos filtros (alergias, electrodomésticos, lo que no le gusta, fit, productos en el súper), que aguanta en la heladera hasta la segunda comida, que no pasa de 2 veces por semana y que no se repite en el mismo día.
@@ -102,6 +104,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Si un producto no está en el súper elegido, la app le pregunta al usuario qué hacer: buscarlo en otro súper, reemplazarlo por otro producto o sacar la receta del menú.
 
 ## Versión 1: lo mínimo que funciona
+Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 1 está terminada" con precios reales de Carrefour y Día.
+
 - Formulario con todas las preguntas de arriba, en una sola pantalla.
 - Base de unas 100 recetas simples, priorizando platos comunes en una casa argentina: baratas, de precio medio y de precio alto.
 - Botón "cambiar" en cada comida del menú.
@@ -110,6 +114,7 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Menú, lista de compras con total y recetas paso a paso.
 
 ## Qué NO hace todavía
+- IA: la versión 1 arma el plan sin IA. Lo que la sección de recetas dice de la IA (elegir y combinar recetas, proponer reemplazos y recetas fuera de la base) queda para más adelante.
 - Cuentas de usuario ni guardar semanas anteriores.
 - Comprar o armar el carrito en la página del súper.
 - Información nutricional detallada (calorías, macros).
@@ -148,5 +153,6 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Favoritos en texto libre: el plan los incluye si pasan los filtros y entran en el presupuesto; si no, avisa por qué.
 - Base de unas 100 recetas con platos comunes de casa argentina. Cada receta tiene popularidad (1 a 3): funciona como filtro (las de popularidad 1 solo aparecen si no hay otra opción o si el usuario pidió fit), y entre las de 2 y 3 se ordena por variedad.
 - Variedad por proteína y guarnición: si se puede, ninguna proteína ni guarnición más de 2 comidas por semana. A las guarniciones de la lista (puré, arroz, ensalada, fideos, verduras) se sumó "papas" (al horno o fritas) y "ninguna" para los platos solos.
+- Si la plata no alcanza para la variedad, se avisa cuánto más haría falta ("Con $X más, el plan no repite ninguna proteína ni guarnición"). La búsqueda prueba también cambios de varias recetas a la vez, con tope de unos 2 segundos.
 - Botón "cambiar" en cada comida del menú: otra receta válida que entre en el presupuesto, sin volver a llenar el formulario.
 - Versión 2: lista del nutricionista convertida en reglas por la IA, y precios de carnicería y verdulería cargados por el usuario (aviso si tienen más de 7 días).

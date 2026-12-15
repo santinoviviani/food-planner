@@ -107,6 +107,7 @@ class TestServidor(unittest.TestCase):
     def test_cambiar(self):
         _, r = self.post({"formulario": FORMULARIO})
         self.assertEqual(r["menu"][0]["coccion"], 0)
+        self.assertIn("mas_para_variedad", r)
         self.assertEqual(r["asignacion"][0], {"receta_id": "arroz", "comidas": [{"dia": "lunes", "comida": "cena"},
                                                                                 {"dia": "martes", "comida": "cena"}]})
         pedido = {"formulario": FORMULARIO, "asignacion": r["asignacion"], "indice": 0, "descartar": []}

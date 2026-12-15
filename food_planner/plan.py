@@ -4,6 +4,8 @@ Pasos: filtrar recetas, ver qué productos hay, elegir recetas (aprovechando las
 dos comidas), armar la lista de compras con paquetes enteros y ajustar al presupuesto.
 """
 import math
+import random
+import time
 from dataclasses import dataclass, field
 
 from .filtros import filtrar_recetas, menciona
@@ -168,6 +170,7 @@ class ItemCompra:
     cantidad_necesaria: float
     unidad: str
     recetas: list
+    alternativas: list = field(default_factory=list)   # [(producto, paquetes, costo)], 1 o 2 del mismo súper.
 
 
 @dataclass
@@ -216,6 +219,7 @@ class Resultado:
     descartadas: list = field(default_factory=list)             # (receta, motivo)
     avisos: list = field(default_factory=list)
     favoritas: set = field(default_factory=set)                 # Ids de recetas que son favoritas.
+    mas_para_variedad: float = None   # Cuánta plata más haría falta para no pasar el límite de variedad.
 
     @property
     def falta(self):
@@ -234,17 +238,22 @@ class ListaDeCompras:
 
 
 def _mejor_por_super(ingrediente, normal, seco, opciones):
-    """{súper: (costo, producto, paquetes, cantidad)} con la compra más barata de cada súper."""
-    mejores = {}
+    """{súper: (costo, producto, paquetes, cantidad, precio comparable, alternativas)} con la compra más
+    barata de cada súper. Las alternativas son las 2 compras que siguen en ese súper: [(producto, paquetes, costo)]."""
+    por_super = {}
     for producto in opciones:
         compra = compra_minima(ingrediente, normal, seco, producto)
         if not compra:
             continue
         paquetes, costo, cantidad = compra
         unitario = precio_comparable(producto, ingrediente["unidad"], ingrediente.get("gramos_por_unidad")) or 0
-        actual = mejores.get(producto.supermercado)
-        if actual is None or (costo, unitario) < (actual[0], actual[4]):
-            mejores[producto.supermercado] = (costo, producto, paquetes, cantidad, unitario)
+        por_super.setdefault(producto.supermercado, []).append((costo, unitario, producto, paquetes, cantidad))
+    mejores = {}
+    for supermercado, compras in por_super.items():
+        compras.sort(key=lambda c: (c[0], c[1]))
+        costo, unitario, producto, paquetes, cantidad = compras[0]
+        alternativas = [(p, n, c) for c, _, p, n, _ in compras[1:3]]
+        mejores[supermercado] = (costo, producto, paquetes, cantidad, unitario, alternativas)
     return mejores
 
 
@@ -308,9 +317,10 @@ def _lista_de_compras(asignacion, catalogo, formulario):
 
     items = []
     for nombre, (ingrediente, recetas, _) in a_comprar.items():
-        costo, producto, paquetes, cantidad, _ = elegir(nombre, supermercado)
+        costo, producto, paquetes, cantidad, _, alternativas = elegir(nombre, supermercado)
         elegidos[nombre] = producto
-        items.append(ItemCompra(nombre, producto, paquetes, costo, cantidad, ingrediente["unidad"], recetas))
+        items.append(ItemCompra(nombre, producto, paquetes, costo, cantidad, ingrediente["unidad"], recetas,
+                                alternativas))
     return ListaDeCompras(items, sum(i.costo for i in items), ya_tenes, elegidos, aviso)
 
 
@@ -472,6 +482,51 @@ def _mejorar(asignacion, candidatas, total_de, presupuesto, puntaje_de):
         actual, asignacion, total = mejor
 
 
+# Búsqueda con cambios de varias recetas a la vez (ver SPEC.md, punto 5).
+INTENTOS_DE_BUSQUEDA = 40
+SEGUNDOS_DE_BUSQUEDA = 2.0
+
+
+def _buscar(asignacion, candidatas, total_de, presupuesto, puntaje_de, segundos=SEGUNDOS_DE_BUSQUEDA):
+    """Mejora de a una (`_mejorar`) y después prueba cambiar 2, 3 o 4 recetas juntas al azar (con semilla
+    fija, para que dé siempre lo mismo) y vuelve a mejorar desde ahí. Devuelve el mejor plan encontrado."""
+    mejor, total = _mejorar(asignacion, candidatas, total_de, presupuesto, puntaje_de)
+    if len(mejor) < 2:
+        return mejor, total
+    clave = (puntaje_de(mejor), -total)
+    azar, fin = random.Random(0), time.monotonic() + segundos
+    for _ in range(INTENTOS_DE_BUSQUEDA):
+        if time.monotonic() > fin:
+            break
+        prueba = list(mejor)
+        for i in azar.sample(range(len(prueba)), min(len(prueba), azar.choice((2, 3, 4)))):
+            grupo = prueba[i][1]
+            opciones = [r for r in candidatas if puede_cubrir(r, grupo)]
+            if opciones:
+                prueba[i] = (azar.choice(opciones), grupo)
+        if not _valida(prueba):
+            continue
+        prueba, t = _abaratar(prueba, candidatas, total_de, presupuesto)
+        if t > presupuesto + 1e-6:
+            continue
+        prueba, t = _mejorar(prueba, candidatas, total_de, presupuesto, puntaje_de)
+        nueva = (puntaje_de(prueba), -t)
+        if nueva > clave:
+            mejor, total, clave = prueba, t, nueva
+    return mejor, total
+
+
+def _mas_para_variedad(asignacion, candidatas, total_de, presupuesto, puntaje_de):
+    """Si el plan se pasa del límite de variedad: (plata que faltaría, plan más barato que no se pasa), con
+    los mismos favoritos y sin sumar recetas de popularidad 1. (None, None) si ni con más plata se puede."""
+    def sin_pasarse(a):   # (favoritos, -comidas de popularidad 1, -exceso de variedad)
+        return puntaje_de(a)[:3]
+    plan, total = _buscar(asignacion, candidatas, total_de, math.inf, sin_pasarse)
+    if variedad(plan)[0] > 0 or sin_pasarse(plan)[:2] < puntaje_de(asignacion)[:2]:
+        return None, None
+    return total - presupuesto, plan
+
+
 def _aviso_favorito(favorito, ids, en_plan, candidatas, con_faltantes, descartadas):
     if ids & en_plan:
         return None
@@ -521,7 +576,8 @@ class _Armado:
     def puntaje_de(self, asignacion):
         return puntaje(asignacion, self.favoritas_por_favorito, self.formulario.fit)
 
-    def resultado(self, asignacion, alcanza=True, total_sin_recortes=None, recortes=(), avisos=()):
+    def resultado(self, asignacion, alcanza=True, total_sin_recortes=None, recortes=(), avisos=(),
+                  mas_para_variedad=None):
         plan = _armar_plan(asignacion, self.catalogo, self.formulario, self.avisos_por_receta, self.comidas)
         assert plan.total <= self.formulario.presupuesto + 1e-6
         todos = list(self.avisos) + list(avisos)
@@ -532,7 +588,7 @@ class _Armado:
                 todos.append(aviso)
         total = plan.total if total_sin_recortes is None else total_sin_recortes
         return Resultado(self.formulario.presupuesto, plan, alcanza, total, list(recortes), self.con_faltantes,
-                         self.descartadas, todos, self.favoritas)
+                         self.descartadas, todos, self.favoritas, mas_para_variedad)
 
 
 class SinOtraReceta(ValueError):
@@ -618,10 +674,23 @@ def armar_plan(recetas, formulario, catalogo):
         recortes.append(Recorte(recetas_sacadas, sacadas, total_sin_recortes - total))
 
     # El presupuesto es un tope: con la plata que sobra, el plan mejora.
-    asignacion, total = _mejorar(asignacion, candidatas, total_de, formulario.presupuesto, puntaje_de)
+    asignacion, total = _buscar(asignacion, candidatas, total_de, formulario.presupuesto, puntaje_de)
 
     alcanza = not recortes
+    mas = None
     if not alcanza:
         avisos.append(f"Con {pesos(formulario.presupuesto)} no alcanza para toda la semana: faltan "
                       f"{pesos(total_sin_recortes - formulario.presupuesto)}. Abajo están los recortes que proponemos.")
-    return armado.resultado(asignacion, alcanza, total_sin_recortes, recortes, avisos)
+    elif variedad(asignacion)[0] > 0:
+        mas, sin_pasarse = _mas_para_variedad(asignacion, candidatas, total_de, formulario.presupuesto, puntaje_de)
+        if mas is not None and mas <= 0:
+            # Había un plan sin pasarse del límite dentro del presupuesto: se mejora desde ahí.
+            otra, t = _mejorar(sin_pasarse, candidatas, total_de, formulario.presupuesto, puntaje_de)
+            if (puntaje_de(otra), -t) > (puntaje_de(asignacion), -total):
+                asignacion, total = otra, t
+            mas = None
+        elif mas is not None:
+            mas = math.ceil(mas / 1000) * 1000
+            avisos.append(f"Con {pesos(mas)} más, el plan no repite ninguna proteína ni guarnición más de "
+                          f"{MAXIMO_POR_PROTEINA_O_GUARNICION} veces por semana.")
+    return armado.resultado(asignacion, alcanza, total_sin_recortes, recortes, avisos, mas)
