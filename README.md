@@ -4,7 +4,7 @@ App web que arma la semana de comidas a partir de un presupuesto: qué comprar y
 
 Pensada para gente que recién empieza a vivir sola o que no sabe por dónde arrancar con las compras y la cocina.
 
-Estado: versión 1 terminada (sin IA). El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
+Estado: versión 1 terminada. Versión 2 en curso: la parte 1 (IA con la API de Claude) está programada y falta probarla con una clave real. El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
 
 ## Qué hace
 
@@ -38,17 +38,23 @@ Las alergias se filtran en el código, receta por receta, y la app siempre te re
 
 ## Cómo abrirla
 
-Hace falta Python 3 (está probada con Python 3.15). No necesita instalar nada más: usa solo la biblioteca estándar.
+Hace falta Python 3 (está probada con Python 3.15).
 
 1. Abrí una terminal en la carpeta del proyecto.
-2. Arrancá la app:
+2. Instalá lo que usa la IA (el paquete oficial `anthropic`). Es lo único que hay que instalar; sin la IA la app anda igual:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+3. Arrancá la app:
 
    ```powershell
    python -m food_planner.web
    ```
 
-3. Entrá a http://localhost:8000 en el navegador.
-4. Para cerrarla, apretá Ctrl+C en la terminal.
+4. Entrá a http://localhost:8000 en el navegador.
+5. Para cerrarla, apretá Ctrl+C en la terminal.
 
 Para abrirla desde el celular en la misma red wifi, arrancala así y entrá desde el celular a `http://<la IP de tu computadora>:8000`:
 
@@ -59,6 +65,17 @@ python -m food_planner.web --host 0.0.0.0
 Para usar otro puerto, sumá `--puerto 8080`.
 
 Necesita internet para consultar los precios. La primera vez que armás un plan tarda alrededor de medio minuto, porque consulta todos los productos en los dos súper; después los precios quedan guardados en memoria una hora y armar o cambiar el plan tarda unos segundos. Las consultas también se guardan en `data/precios.json`, que no se sube al repo.
+
+## La IA (opcional)
+
+Con la IA, la app puede sumar hasta 2 recetas caseras nuevas cuando al menú le falta variedad o alguno de tus favoritos, y reescribe los pasos cuando reemplazás un ingrediente. Las recetas de la IA solo pueden usar ingredientes de la base y pasan por los mismos filtros que las demás (alergias, lo que no te gusta, con qué cocinás y la plata).
+
+1. Copiá `config_local.example.json` como `config_local.json`.
+2. Poné tu clave de la API de Claude en `anthropic_api_key`. La sacás de la consola de Claude (platform.claude.com), en "API keys".
+3. Si querés, cambiá el modelo en `modelo` (por defecto `claude-opus-5-5`).
+4. Volvé a arrancar la app. En la terminal tiene que decir "IA: activa".
+
+`config_local.json` nunca se sube al repo (está en `.gitignore`). Sin clave, la casilla de la IA aparece apagada y el plan se arma solo con las recetas de la base.
 
 ## Otras formas de usarla
 
@@ -80,11 +97,11 @@ Necesita internet para consultar los precios. La primera vez que armás un plan 
 python -m unittest
 ```
 
-Cubren los filtros (alergias, electrodomésticos, lo que no te gusta, fit), el presupuesto, la variedad, los favoritos, el botón "cambiar" y la API web. No consultan los súper: usan precios de prueba.
+Cubren los filtros (alergias, electrodomésticos, lo que no te gusta, fit), el presupuesto, la variedad, los favoritos, el botón "cambiar", la IA y la API web. No consultan los súper ni la IA: usan precios y respuestas de prueba.
 
 ## Archivos
 
 - `SPEC.md`: qué hace la app y cómo decide. Es la fuente de verdad.
 - `data/recetas.json`: la base de recetas.
-- `food_planner/`: el código. `plan.py` arma el plan, `precios/` consulta los súper y `web/` tiene el servidor y la página.
+- `food_planner/`: el código. `plan.py` arma el plan, `precios/` consulta los súper, `ia.py` y `con_ia.py` hablan con la IA y validan lo que propone, y `web/` tiene el servidor y la página.
 - `tests/`: los tests.

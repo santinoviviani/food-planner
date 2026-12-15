@@ -334,6 +334,8 @@ def _armar_plan(asignacion, catalogo, formulario, avisos_por_receta, comidas):
         p = porciones(receta, formulario, grupo)
         ingredientes = [dict(i, cantidad=i["cantidad"] * p) for i in adaptada.ingredientes]
         avisos = list(avisos_por_receta.get(receta["id"], [])) + adaptada.avisos
+        if receta.get("aviso_reemplazo"):
+            avisos.insert(0, receta["aviso_reemplazo"])
         if len(grupo) == 2:
             avisos.append(f"Cociná para {p} porciones y guardá la mitad para {grupo[1]}.")
         cocciones.append(Coccion(receta, list(grupo), p, ingredientes, adaptada.pasos, avisos))

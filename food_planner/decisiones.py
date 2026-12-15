@@ -45,7 +45,10 @@ def opciones_de_reemplazo(receta, nombre_ingrediente, recetas, formulario):
     return sorted(opciones)
 
 
-def _reemplazar(receta, original, nuevo, conocidos):
+def _reemplazar(receta, original, nuevo, conocidos, reescribir=None):
+    """Cambia el ingrediente (los datos salen siempre de la base). Si hay IA (`reescribir`), los pasos se
+    reescriben con el reemplazo; si no, o si la IA falla, se suma al principio "donde diga X, usá Y"."""
+    anterior = receta
     receta = copy.deepcopy(receta)
     viejo = next(i for i in receta["ingredientes"] if i["nombre"] == original)
     reemplazo = copy.deepcopy(conocidos[nuevo])
@@ -56,17 +59,32 @@ def _reemplazar(receta, original, nuevo, conocidos):
     reemplazo.pop("como_se_mide", None)
     reemplazo["reemplaza_a"] = original
     receta["ingredientes"][receta["ingredientes"].index(viejo)] = reemplazo
-    receta["pasos"] = [f"En esta receta reemplazamos {original} por {nuevo}: donde diga {original}, usá {nuevo}."] \
-        + receta["pasos"]
+    pasos = None
+    if reescribir is not None:
+        from .ia import ErrorIA, pasos_reescritos_validos
+        try:
+            pasos = reescribir(anterior, original, nuevo)
+        except ErrorIA:
+            pasos = None
+        if not pasos_reescritos_validos(pasos, nuevo):
+            pasos = None
+    if pasos:
+        receta["pasos"] = [p.strip() for p in pasos]
+        receta["pasos_de_la_ia"] = True
+        receta["aviso_reemplazo"] = f"Reemplazamos {original} por {nuevo}: la IA ajustó los pasos."
+    else:
+        receta["pasos"] = [f"En esta receta reemplazamos {original} por {nuevo}: donde diga {original}, usá {nuevo}."] \
+            + receta["pasos"]
     return receta
 
 
-def aplicar_decisiones(recetas, formulario, decisiones):
+def aplicar_decisiones(recetas, formulario, decisiones, reescribir=None):
     """Devuelve (recetas, formulario) con las respuestas aplicadas.
 
     `decisiones`: {id de receta: {"accion": "otro_super" | "sacar"}
                    o {"accion": "reemplazar", "reemplazos": {ingrediente que falta: ingrediente nuevo}}}.
     Si una respuesta no es válida, tira ValueError con un mensaje para el usuario.
+    `reescribir(receta, original, nuevo) -> pasos`: opcional, la IA que ajusta los pasos de un reemplazo.
     """
     por_id = {r["id"]: r for r in recetas}
     conocidos = ingredientes_conocidos(recetas)
@@ -91,7 +109,7 @@ def aplicar_decisiones(recetas, formulario, decisiones):
                     raise ValueError(f"\"{receta['nombre']}\" no lleva {original}.")
                 if nuevo not in opciones_de_reemplazo(receta, original, recetas, formulario):
                     raise ValueError(f"No se puede reemplazar {original} por {nuevo}.")
-                receta = _reemplazar(receta, original, nuevo, conocidos)
+                receta = _reemplazar(receta, original, nuevo, conocidos, reescribir)
             cambiadas[receta_id] = receta
         else:
             raise ValueError(f"No entiendo qué hacer con \"{receta['nombre']}\".")

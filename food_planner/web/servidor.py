@@ -3,14 +3,22 @@
 GET  /              la página
 GET  /api/opciones  lo que necesita el formulario (básicos, súper, electrodomésticos, alergias)
 POST /api/plan      {"formulario": {...}, "decisiones": {...}} -> el plan en JSON
+POST /api/cambiar   botón "cambiar" de una comida del menú
+
+Con clave en config_local.json se usa la IA (versión 2, parte 1): recetas nuevas si el usuario tilda la
+casilla, y pasos reescritos cuando se reemplaza un ingrediente.
 """
+import dataclasses
+import threading
 import json
 import mimetypes
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from ..con_ia import aviso_de_las_que_entraron, sumar_recetas_ia
 from ..decisiones import aplicar_decisiones
+from ..ia import ErrorIA, crear_asistente
 from ..formulario import COMIDAS, DIAS_SEMANA, Formulario, SUPERMERCADOS_V1
 from ..plan import Catalogo, Comida, SinOtraReceta, armar_plan, cambiar_receta
 from ..precios.cache import SuperConCache, precargar
@@ -37,23 +45,58 @@ class App:
     """Todo lo que el servidor necesita. En los tests se le pasan súper de mentira."""
 
     def __init__(self, supermercados=None, recetas=None, al_buscar=guardar_consulta, precargar_precios=True,
-                 registrar=True):
+                 registrar=True, asistente=None):
         self.supermercados = supermercados if supermercados is not None else supermercados_reales()
         self.recetas = recetas if recetas is not None else cargar_recetas()
         self.al_buscar = al_buscar
         self.precargar_precios = precargar_precios
         self.registrar = registrar   # Mostrar cada pedido en la consola.
+        # La IA: "config" la arma desde config_local.json (None si no hay clave). En los tests va una de mentira.
+        self.error_ia = None
+        if asistente == "config":
+            try:
+                asistente = crear_asistente()
+            except (ErrorIA, ImportError) as error:
+                asistente = None
+                self.error_ia = (f"No pudimos activar la IA: {error}" if isinstance(error, ErrorIA)
+                                 else "No pudimos activar la IA: falta instalar el paquete anthropic "
+                                      "(pip install -r requirements.txt).")
+        self.asistente = asistente
+        # Lo que ya respondió la IA, para no volver a pedirlo al responder una pregunta o tocar "cambiar".
+        self._recetas_ia, self._pasos_ia, self._lock = {}, {}, threading.Lock()
 
     def opciones(self):
         basicos = sorted({i["nombre"] for r in self.recetas for i in r["ingredientes"] if i.get("basico")})
         return {"supermercados": SUPERMERCADOS_V1, "proximamente": PROXIMAMENTE,
                 "electrodomesticos": ELECTRODOMESTICOS,
                 "alergias": [{"id": a, "nombre": n} for a, n in ALERGIAS], "basicos": basicos,
-                "recetas": sorted(r["nombre"] for r in self.recetas)}
+                "recetas": sorted(r["nombre"] for r in self.recetas),
+                "ia_activa": self.asistente is not None,
+                "ia_aviso": self.error_ia or (None if self.asistente else
+                                              "Para usarla, poné tu clave en config_local.json "
+                                              "(copiá config_local.example.json).")}
+
+    def _clave_ia(self, formulario):
+        return json.dumps(dataclasses.asdict(formulario), sort_keys=True, default=sorted, ensure_ascii=False)
+
+    def _reescribir(self, receta, original, nuevo):
+        """Pasos de un reemplazo reescritos por la IA, guardados para no pedirlos dos veces."""
+        clave = (receta["id"], original, nuevo, tuple(receta["pasos"]))
+        with self._lock:
+            if clave in self._pasos_ia:
+                return self._pasos_ia[clave]
+        pasos = self.asistente.reescribir_pasos(receta, original, nuevo)
+        with self._lock:
+            self._pasos_ia[clave] = pasos
+        return pasos
 
     def _preparar(self, datos):
         formulario = Formulario(**_campos_formulario(datos.get("formulario") or {}))
-        recetas, formulario = aplicar_decisiones(self.recetas, formulario, datos.get("decisiones") or {})
+        with self._lock:
+            ya_propuestas = self._recetas_ia.get(self._clave_ia(formulario), []) if formulario.recetas_ia else []
+        recetas, formulario = aplicar_decisiones(self.recetas + ya_propuestas, formulario,
+                                                 datos.get("decisiones") or {},
+                                                 self._reescribir if self.asistente else None)
         supers = [self.supermercados[s] for s in formulario.supermercados]
         if self.precargar_precios:
             terminos = {t for r in recetas for i in r["ingredientes"] for t in terminos_de_busqueda(i, formulario.alergias)}
@@ -62,7 +105,35 @@ class App:
 
     def plan(self, datos):
         formulario, recetas, catalogo = self._preparar(datos)
-        return resultado_a_json(armar_plan(recetas, formulario, catalogo), formulario, recetas)
+        resultado = armar_plan(recetas, formulario, catalogo)
+        if formulario.recetas_ia:
+            resultado, recetas = self._con_ia(formulario, recetas, catalogo, resultado)
+        return resultado_a_json(resultado, formulario, recetas)
+
+    def _con_ia(self, formulario, recetas, catalogo, resultado):
+        """Si el usuario tildó la casilla: pide recetas a la IA (una sola vez por formulario) y rearma el plan."""
+        if self.asistente is None:
+            resultado.avisos.append("La IA no está activa, así que el plan se armó solo con las recetas de la base. "
+                                    + (self.error_ia or "Para usarla, poné tu clave en config_local.json."))
+            return resultado, recetas
+        clave = self._clave_ia(formulario)
+        with self._lock:
+            ya_estaban = clave in self._recetas_ia
+            nuevas = self._recetas_ia.get(clave, [])
+        avisos = []
+        if not ya_estaban:
+            try:
+                nuevas, avisos = sumar_recetas_ia(self.asistente, recetas, formulario, catalogo, resultado)
+            except ErrorIA as error:
+                resultado.avisos.append(f"No pudimos usar la IA: {error} El plan se armó solo con las recetas de la base.")
+                return resultado, recetas
+            with self._lock:
+                self._recetas_ia[clave] = nuevas
+            if nuevas:
+                recetas = recetas + nuevas
+                resultado = armar_plan(recetas, formulario, catalogo)
+        resultado.avisos.extend(avisos + aviso_de_las_que_entraron(nuevas, resultado))
+        return resultado, recetas
 
     def cambiar(self, datos):
         """Botón "cambiar": {"formulario", "decisiones", "asignacion", "indice", "descartar"} -> el plan nuevo."""
@@ -112,7 +183,7 @@ def _campos_formulario(d):
                 electrodomesticos=set(lista("electrodomesticos")), fit=bool(d.get("fit")),
                 alergias=set(lista("alergias")), otras_alergias=lista("otras_alergias"),
                 no_le_gusta=lista("no_le_gusta"), basicos_en_casa=set(lista("basicos_en_casa")),
-                supermercados=supers, favoritos=lista("favoritos"))
+                supermercados=supers, favoritos=lista("favoritos"), recetas_ia=bool(d.get("recetas_ia")))
 
 
 def crear_manejador(app):

@@ -123,7 +123,7 @@ Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 
 - Lista del nutricionista (versión 2, parte 2) y precios de carnicería y verdulería (versión 2, parte 3).
 
 ## Versión 2
-Estado: diseño cerrado; la parte 1 está en curso. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
+Estado: diseño cerrado. Parte 1 programada, con tests; falta probarla con una clave real. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
 
 ### Parte 1: IA con la API de Claude
 - Para qué se usa:
@@ -155,7 +155,7 @@ Estado: diseño cerrado; la parte 1 está en curso. Se hace en este orden, una p
   - Se decidió: no, solo los de la base, porque los alérgenos de un ingrediente nuevo los tendría que decidir la IA.
   - Si se permiten, alguien tiene que revisarlos y sumarlos a la base antes de usarlos.
 - Cómo sé que está terminada:
-  - Sin clave en `config_local.json`, el caso de la versión 1 da el mismo resultado que hoy y un aviso de que la IA no está activa.
+  - Sin clave en `config_local.json`, el caso de la versión 1 da el mismo resultado que hoy, y la casilla de la IA aparece apagada con el aviso de que la IA no está activa y cómo activarla.
   - Con clave y la casilla tildada, el caso de la versión 1 con $40.000 (almuerzo y cena) muestra al menos una receta marcada como de la IA, sin maní ni cebolla, hecha con hornalla o microondas, dentro del presupuesto y con su paso a paso.
   - Con un test que simula la API (sin llamarla de verdad): una receta de la IA con maní, con horno (si no lo tiene), con un ingrediente que no está en la base o con el formato roto no entra nunca al menú.
   - Si falta un producto y se elige "reemplazarlo", la receta muestra los pasos reescritos con el reemplazo, y el reemplazo pasa los filtros de alergias.

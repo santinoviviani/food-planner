@@ -139,6 +139,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, .opcion:focus-w
 .marca { display: inline-block; font-size: 0.8rem; padding: 1px 8px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-oscuro); margin-left: 6px; white-space: nowrap; }
 .marca-sobra { background: #eef0fb; color: #3a4a8c; }
 .estrella { color: #c98a00; }
+.marca-ia { background: #f6eefb; color: #6b3a8c; }
 .marca-sin { background: #f1f1ec; color: var(--texto-suave); }
 
 .super { margin-bottom: 14px; }

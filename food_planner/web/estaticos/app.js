@@ -76,6 +76,14 @@ async function prepararFormulario() {
     ...opciones.basicos.map((b) => opcion("basicos_en_casa", b, b[0].toUpperCase() + b.slice(1))));
   document.getElementById("sugerencias-favoritos").append(
     ...opciones.recetas.map((nombre) => el("option", { value: nombre })));
+  if (!opciones.ia_activa) {
+    formulario.recetas_ia.checked = false;
+    formulario.recetas_ia.disabled = true;
+    formulario.recetas_ia.closest(".opcion").classList.add("deshabilitada");
+    const aviso = document.getElementById("aviso-ia");
+    aviso.textContent = `La IA no está activa. ${opciones.ia_aviso || ""}`;
+    aviso.hidden = false;
+  }
   document.getElementById("supermercados").append(
     ...opciones.supermercados.map((s) => opcion("supermercados", s, s, { marcada: s === "Carrefour" })),
     ...opciones.proximamente.map((s) => opcion("proximamente", s, s,
@@ -102,6 +110,7 @@ function leerFormulario() {
     otras_alergias: lista(formulario.otras_alergias.value),
     no_le_gusta: lista(formulario.no_le_gusta.value),
     favoritos: lista(formulario.favoritos.value),
+    recetas_ia: formulario.recetas_ia.checked && !formulario.recetas_ia.disabled,
     basicos_en_casa: tildados("basicos_en_casa"),
     supermercados: tildados("supermercados"),
   };
@@ -131,6 +140,7 @@ function recuperar() {
   formulario.otras_alergias.value = (datos.otras_alergias || []).join(", ");
   formulario.no_le_gusta.value = (datos.no_le_gusta || []).join(", ");
   formulario.favoritos.value = (datos.favoritos || []).join(", ");
+  if (!formulario.recetas_ia.disabled) formulario.recetas_ia.checked = !!datos.recetas_ia;
   for (const nombre of ["dias", "comidas", "electrodomesticos", "alergias", "basicos_en_casa", "supermercados"]) {
     const elegidos = datos[nombre] || [];
     for (const caja of formulario.querySelectorAll(`input[name="${nombre}"]`)) caja.checked = elegidos.includes(caja.value);
@@ -265,7 +275,7 @@ function seccionMenu(r) {
     return el("li", { "data-coccion": m.coccion },
       el("span", { class: "cuando" }, `${m.dia_texto} · ${m.comida}`),
       el("span", { class: "que" }, m.favorita ? el("span", { class: "estrella", title: "Favorito" }, "★ ") : "",
-        m.receta || "—", marca),
+        m.receta || "—", m.de_la_ia ? el("span", { class: "marca marca-ia", title: "Receta propuesta por la IA" }, "propuesta por la IA") : "", marca),
       m.receta ? el("button", {
         type: "button", class: "boton-cambiar", title: `Cambiar por otra receta${tambien}`,
         "aria-label": `Cambiar ${m.receta} de ${m.texto}${tambien}`,
@@ -392,6 +402,7 @@ function seccionRecetas(r) {
   const tarjetas = r.recetas.map((c, n) => el("details", { class: "tarjeta receta", open: n === 0 },
     el("summary", {},
       el("span", { class: "titulo" }, el("span", {}, c.favorita ? "★ " : "", c.nombre)),
+      c.de_la_ia ? el("span", { class: "marca marca-ia" }, "receta propuesta por la IA") : "",
       el("span", { class: "chico" },
         `${c.porciones} ${c.porciones === 1 ? "porción" : "porciones"} · ${c.tiempo_minutos} minutos · ${c.electrodomesticos.join(", ")}`),
       el("span", { class: "chico" }, `Para: ${c.comidas.map((x) => x.texto).join(", ")}`)),
@@ -402,6 +413,9 @@ function seccionRecetas(r) {
       el("ul", { class: "ingredientes" }, c.ingredientes.map((i) => el("li", {},
         `${i.nombre}: ${i.cantidad}`, i.por_porcion ? ` (por porción: ${i.por_porcion})` : "", i.opcional ? " — opcional" : ""))),
       el("h3", {}, "Paso a paso"),
+      c.de_la_ia || c.pasos_de_la_ia ? el("p", { class: "ayuda" },
+        c.de_la_ia ? "Esta receta la escribió la IA. Las cantidades y los productos los revisa la app, pero leé los pasos antes de empezar."
+          : "La IA ajustó estos pasos por el reemplazo.") : "",
       el("ol", { class: "pasos" }, c.pasos.map((p) => el("li", {}, p))))));
   return el("section", {}, el("h2", {}, "Recetas"), tarjetas);
 }

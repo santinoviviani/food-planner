@@ -27,6 +27,7 @@ class Formulario:
     basicos_en_casa: set = field(default_factory=set)     # Nombres de ingredientes básicos que ya tiene.
     supermercados: list = field(default_factory=lambda: ["Carrefour"])
     favoritos: list = field(default_factory=list)          # Comidas o recetas favoritas, texto libre.
+    recetas_ia: bool = False                               # Sumar recetas nuevas propuestas por la IA.
 
     def __post_init__(self):
         self.dias = sorted({normalizar(d) for d in self.dias}, key=DIAS_SEMANA.index)
