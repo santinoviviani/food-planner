@@ -28,6 +28,9 @@ class TestCantidades(unittest.TestCase):
             "Leche entera 1 lt": (1000, "ml"),
             "Huevos frescos blancos Carrefour 12 u.": (12, "un"),
             "Yogur bebible x 6 200 g": (1200, "g"),
+            "Papas Fritas Acanaladas Pehuamar X 135 Gr.": (135, "g"),
+            "Pimiento rojo x unidad": (1, "un"),
+            "Tapas para pascualinas Carrefour Classic x 2 un": (2, "un"),
         }
         for nombre, esperado in casos.items():
             with self.subTest(nombre=nombre):
@@ -103,6 +106,29 @@ class TestElegirProducto(unittest.TestCase):
     def test_descarta_otra_unidad(self):
         e = elegir_producto([producto("Leche 1 kg en polvo", 100, 1000, "g")], "leche", "ml")
         self.assertFalse(e.encontrado)
+
+    def test_excluir(self):
+        productos = [
+            producto("Papas fritas McCain 400 g", 900, 400, "g"),
+            producto("Papas bastón congeladas 700 g", 1000, 700, "g"),
+            producto("Papa negra x kg", 1990, 1000, "g"),
+        ]
+        e = elegir_producto(productos, "papa", "g", excluir=["fritas", "congelada"])
+        self.assertEqual(e.elegido.nombre, "Papa negra x kg")
+        self.assertEqual(e.alternativas, [])
+
+    def test_compara_unidades_con_gramos(self):
+        productos = [
+            producto("Tapas para tarta x 2 un", 2350, 2, "un"),     # $1.175 por tapa
+            producto("Tapa para tarta 400 g", 2200, 400, "g"),      # 2 tapas de 200 g: $1.100 por tapa
+        ]
+        e = elegir_producto(productos, "tapa para tarta", "un", gramos_por_unidad=200)
+        self.assertEqual(e.elegido.nombre, "Tapa para tarta 400 g")
+        self.assertEqual(len(e.alternativas), 1)
+        # Sin el dato de gramos por unidad, el de gramos no se puede comparar.
+        e = elegir_producto(productos, "tapa para tarta", "un")
+        self.assertEqual(e.elegido.nombre, "Tapas para tarta x 2 un")
+        self.assertEqual(e.alternativas, [])
 
     def test_oferta(self):
         self.assertTrue(producto("A", 1033.5, 1000, "g", lista=1590).en_oferta)

@@ -1,0 +1,145 @@
+{
+  "version_formato": 1,
+  "recetas": [
+    {
+      "id": "fideos-salsa-tomate",
+      "nombre": "Fideos con salsa de tomate",
+      "descripcion": "Un clásico rápido y barato. Ideal para arrancar.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 25,
+      "dias_heladera": 2,
+      "ingredientes": [
+        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado"], "cantidad": 3, "unidad": "g", "como_se_mide": "medio diente", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Pelá la cebolla y el ajo y cortalos en cubitos lo más chicos que puedas.",
+        "Poné el aceite en una olla chica a fuego medio. Cuando esté caliente, agregá la cebolla y el ajo y revolvé cada tanto durante 5 minutos, hasta que la cebolla se vea transparente.",
+        "Agregá el puré de tomate y la sal. Bajá el fuego al mínimo y dejalo 10 minutos, revolviendo cada tanto para que no se pegue.",
+        "Mientras tanto, llená una olla grande con agua (más o menos 1 litro por cada 100 g de fideos), agregá una cucharadita de sal y ponela a fuego fuerte.",
+        "Cuando el agua hierva (burbujas grandes), agregá los fideos y revolvé para que no se peguen. Cocinalos el tiempo que dice el paquete.",
+        "Escurrí los fideos con un colador en la pileta, con cuidado porque el vapor quema.",
+        "Serví los fideos y poné la salsa arriba."
+      ]
+    },
+    {
+      "id": "arroz-con-pollo",
+      "nombre": "Arroz con pollo",
+      "descripcion": "Todo en una sola olla. Rinde para comer dos días.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": false,
+      "tiempo_minutos": 40,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Cortá el pollo en cubos de unos 2 cm. Lavate bien las manos y la tabla después de tocar pollo crudo.",
+        "Pelá la cebolla, sacale las semillas al morrón y cortá los dos en cubitos.",
+        "Poné el aceite en una olla a fuego medio. Agregá el pollo y cocinalo 5 minutos, dándolo vuelta, hasta que no quede rosado por fuera.",
+        "Agregá la cebolla y el morrón y cocinalos 5 minutos más, revolviendo cada tanto.",
+        "Agregá el arroz y revolvé 1 minuto para que se mezcle con todo.",
+        "Agregá el puré de tomate, la sal y el doble de agua que de arroz (por ejemplo, si usaste una taza de arroz, dos tazas de agua).",
+        "Cuando empiece a hervir, bajá el fuego al mínimo, tapá la olla y dejalo 18 minutos sin destapar.",
+        "Apagá el fuego y fijate que el arroz esté blando. Si quedó duro, agregá un chorrito de agua y dejalo 5 minutos más tapado.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Se calienta en el microondas 2 minutos."
+      ]
+    },
+    {
+      "id": "guiso-lentejas",
+      "nombre": "Guiso de lentejas",
+      "descripcion": "Llena mucho, es barato y rinde para varios días.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 50,
+      "dias_heladera": 3,
+      "ingredientes": [
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
+        {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Poné las lentejas en un colador y enjuagalas con agua de la canilla. Fijate que no haya piedritas.",
+        "Pelá la cebolla, la papa y la zanahoria. Cortá la cebolla en cubitos y la papa y la zanahoria en cubos de 1 cm.",
+        "Poné el aceite en una olla a fuego medio y cociná la cebolla 5 minutos, revolviendo cada tanto.",
+        "Agregá la zanahoria, la papa, las lentejas, el puré de tomate, la sal y agua hasta cubrir todo con dos dedos de agua por encima.",
+        "Cuando hierva, bajá el fuego al mínimo, tapá la olla dejando una rendija y cociná 35 minutos. Revolvé cada 10 minutos y, si se queda sin líquido, agregá medio vaso de agua.",
+        "Está listo cuando las lentejas y la papa se aplastan fácil con un tenedor.",
+        "Lo que sobre, guardalo en la heladera en un táper cuando se enfríe. Al día siguiente suele estar más rico."
+      ]
+    },
+    {
+      "id": "revuelto-zapallitos",
+      "nombre": "Revuelto de zapallitos",
+      "descripcion": "Liviano y rápido. Mejor comerlo en el momento.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["hornalla"],
+      "fit": true,
+      "tiempo_minutos": 20,
+      "dias_heladera": 1,
+      "ingredientes": [
+        {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos medianos", "alergenos": []},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
+        {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Lavá los zapallitos, cortales las puntas y cortalos en cubos de 1 cm. No hace falta pelarlos.",
+        "Pelá la cebolla y cortala en cubitos.",
+        "Poné el aceite en una sartén a fuego medio y cociná la cebolla 3 minutos.",
+        "Agregá los zapallitos y la sal. Cocinalos 8 minutos, revolviendo cada tanto, hasta que estén blandos.",
+        "Rompé los huevos en un vaso y batilos con un tenedor.",
+        "Echá los huevos en la sartén y revolvé sin parar durante 2 minutos, hasta que el huevo no esté líquido.",
+        "Serví enseguida."
+      ]
+    },
+    {
+      "id": "tarta-jamon-queso",
+      "nombre": "Tarta de jamón y queso",
+      "descripcion": "Se hace una vez y rinde para varias comidas.",
+      "comidas": ["almuerzo", "cena"],
+      "electrodomesticos": ["horno"],
+      "fit": false,
+      "tiempo_minutos": 50,
+      "dias_heladera": 3,
+      "porciones_por_tanda": 4,
+      "ingredientes": [
+        {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
+        {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 50, "unidad": "g", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
+        {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 50, "unidad": "g", "alergenos": ["lacteos"]},
+        {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.75, "unidad": "un", "como_se_mide": "3 huevos por tarta", "alergenos": ["huevo"]},
+        {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 1, "unidad": "ml", "como_se_mide": "unas gotas para la tartera", "alergenos": [], "basico": true}
+      ],
+      "pasos": [
+        "Prendé el horno a temperatura media (180 °C) para que se vaya calentando.",
+        "Pasá un poco de aceite con una servilleta por toda la tartera (molde redondo de unos 26 cm) para que no se pegue.",
+        "Poné una tapa de tarta en la tartera, apretándola contra el fondo y los bordes.",
+        "Cortá el jamón y el queso en cuadraditos.",
+        "Batí los huevos en un bol con un tenedor y mezclalos con el jamón y el queso.",
+        "Echá la mezcla sobre la tapa y emparejala con una cuchara.",
+        "Metela en el horno 30 minutos, hasta que la parte de arriba esté dorada y firme al tocarla con un cuchillo.",
+        "Sacala con un repasador o guante, porque la tartera quema. Dejala enfriar 5 minutos antes de cortar.",
+        "Lo que sobre, guardalo en la heladera tapado. Se calienta en el microondas 1 minuto."
+      ]
+    }
+  ]
+}

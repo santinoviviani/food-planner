@@ -44,20 +44,44 @@ class Eleccion:
         return self.elegido is not None
 
 
-def elegir_producto(productos, ingrediente, unidad=None, alternativas=2):
+def tiene_palabra_excluida(nombre_producto, excluir):
+    palabras = _normalizar(nombre_producto).split()
+    return any(_misma_palabra(p, _normalizar(e)) for e in excluir for p in palabras)
+
+
+def precio_comparable(producto, unidad=None, gramos_por_unidad=None):
+    """Precio por kilo, litro o unidad en la unidad que pide la receta, o None si no se puede comparar.
+
+    Con `gramos_por_unidad` se pueden comparar productos que se venden por unidad con
+    productos que se venden por peso (por ejemplo, tapas de tarta).
+    """
+    if producto.precio_por_unidad is None:
+        return None
+    if unidad is None or producto.unidad == unidad:
+        return producto.precio_por_unidad
+    if gramos_por_unidad:
+        if unidad == "un" and producto.unidad == "g":
+            return producto.precio / (producto.cantidad / gramos_por_unidad)
+        if unidad == "g" and producto.unidad == "un":
+            return producto.precio / (producto.cantidad * gramos_por_unidad) * 1000
+    return None
+
+
+def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir=(), gramos_por_unidad=None):
     """Devuelve una Eleccion. Si `elegido` es None, el súper no tiene el ingrediente
     (y la app tiene que preguntarle al usuario qué hacer, según el spec).
 
     `unidad` ("g", "ml" o "un") descarta productos que no se pueden comparar con lo que pide la receta.
+    `excluir` descarta productos con alguna de esas palabras (por ejemplo "fritas" para papa).
     """
-    candidatos = [
-        p for p in productos
-        if p.disponible
-        and p.precio_por_unidad is not None
-        and (unidad is None or p.unidad == unidad)
-        and coincide(p.nombre, ingrediente)
-    ]
-    candidatos.sort(key=lambda p: (p.precio_por_unidad, p.precio))
+    candidatos = []
+    for p in productos:
+        if not p.disponible or not coincide(p.nombre, ingrediente) or tiene_palabra_excluida(p.nombre, excluir):
+            continue
+        precio = precio_comparable(p, unidad, gramos_por_unidad)
+        if precio is not None:
+            candidatos.append((precio, p.precio, p))
+    candidatos.sort(key=lambda c: (c[0], c[1]))
     if not candidatos:
         return Eleccion(ingrediente, None, [])
-    return Eleccion(ingrediente, candidatos[0], candidatos[1 : 1 + alternativas])
+    return Eleccion(ingrediente, candidatos[0][2], [c[2] for c in candidatos[1 : 1 + alternativas]])

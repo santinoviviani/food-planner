@@ -19,8 +19,14 @@ _PATRON = re.compile(
     r"(\d+(?:[.,]\d+)?)\s*(" + "|".join(sorted(map(re.escape, _UNIDADES), key=len, reverse=True)) + r")\.?(?![a-z])",
     re.IGNORECASE,
 )
-# "x 6", "x6": paquetes de varias unidades.
-_PACK = re.compile(r"\bx\s*(\d+)\b", re.IGNORECASE)
+# "x 6", "x6": paquetes de varias unidades. No cuenta si después del número viene
+# una unidad ("X 135 Gr." es el peso, no un paquete de 135).
+_PACK = re.compile(
+    r"\bx\s*(\d+)\b(?!\s*(?:" + "|".join(sorted(map(re.escape, _UNIDADES), key=len, reverse=True)) + r")\.?(?![a-z]))",
+    re.IGNORECASE,
+)
+# "x unidad", "por unidad", "x un.": se vende de a uno.
+_POR_UNIDAD = re.compile(r"\b(?:x|por)\s*(?:unidad|un|u)\b\.?", re.IGNORECASE)
 
 
 def leer_cantidad(nombre):
@@ -40,6 +46,8 @@ def leer_cantidad(nombre):
     pack = _PACK.search(nombre)
     if pack:
         return float(pack.group(1)), "un"
+    if _POR_UNIDAD.search(nombre):
+        return 1.0, "un"
     return None
 
 

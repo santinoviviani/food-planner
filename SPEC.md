@@ -16,9 +16,10 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Para cuántas personas.
 - Qué electrodomésticos tiene: hornalla, horno, microondas, freidora de aire, pava eléctrica, licuadora, procesadora, olla a presión.
 - Si quiere comida fit.
-- Si es alérgico a algo (gluten, lácteos, huevo, maní, frutos secos, mariscos, pescado, soja, otro).
+- Si es alérgico a algo (gluten, lácteos, huevo, maní, frutos secos, mariscos, pescado, soja, otro). Junto a las alergias, la app siempre muestra "revisá la etiqueta", porque cada marca puede tener alérgenos distintos.
+- Qué básicos tiene en casa (aceite, sal, especias): una sola vez, con casillas. Los que no tilda van a la lista de compras.
 - Si hay algo que no le gusta.
-- En qué súper quiere comprar: Coto, Carrefour, Día, Jumbo, Disco o Vea (puede elegir varios).
+- En qué súper quiere comprar: Coto, Carrefour, Día, Jumbo, Disco o Vea (puede elegir varios). En la versión 1 solo se pueden elegir Carrefour y Día; Coto, Jumbo, Disco y Vea aparecen como "próximamente" y no se pueden elegir.
 
 ## Qué devuelve
 - El menú de la semana: qué se come cada día que eligió.
@@ -29,6 +30,9 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 
 ## De dónde salen las recetas
 - Una base fija de recetas propia (archivo JSON), cada una con: ingredientes y cantidades por porción, electrodomésticos que necesita, alérgenos, si es fit, tiempo y paso a paso.
+- Los alérgenos de cada ingrediente se marcan a lo seguro: si un producto suele tenerlo (por ejemplo soja o leche en el jamón cocido), se marca.
+- Los ingredientes básicos (aceite, sal, especias) están marcados como tales en la receta.
+- Cada ingrediente tiene su propio término de búsqueda para el súper (por ejemplo "arroz largo fino" en vez de "arroz"). Con ese término se busca el producto y se aplica la regla para elegirlo.
 - La IA elige y combina recetas de la base, ajusta porciones y propone reemplazos (por ejemplo, horno por freidora de aire, o un ingrediente que no le gusta).
 - La IA también puede proponer recetas que no están en la base, siempre que sean razonables (comidas comunes, con ingredientes que se consiguen en el súper y que se pueden hacer con los electrodomésticos que tiene) y que entren en el presupuesto. Pasan por los mismos filtros que las recetas de la base.
 - Las alergias se filtran en el código, nunca solo con la IA: una receta con un alérgeno marcado no entra al menú aunque la IA la proponga.
@@ -68,3 +72,8 @@ Pongo un presupuesto, 5 días de cena, que tengo hornalla y microondas, que soy 
 - Se elige el producto más barato por kilo, litro o unidad, con 1 o 2 alternativas.
 - Se guardan precio actual y precio de lista con la fecha de consulta.
 - Zona de precios: Palermo (CABA), si el súper lo permite.
+- Cada ingrediente de las recetas tiene un término de búsqueda propio para el súper (por ejemplo "arroz largo fino").
+- En el formulario de la versión 1, Coto, Jumbo, Disco y Vea aparecen como "próximamente" y no se pueden elegir.
+- Básicos: el formulario pregunta una vez, con casillas, cuáles tiene en casa; los que no tilda van a la lista de compras.
+- Alérgenos marcados a lo seguro, y la app siempre muestra "revisá la etiqueta" junto a las alergias.
+- Un ingrediente puede excluir palabras en la búsqueda (por ejemplo, el ajo excluye "deshidratado"). Si con eso el súper no lo tiene, se aplica la regla de preguntarle al usuario.
