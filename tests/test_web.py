@@ -39,6 +39,10 @@ class TestServidor(unittest.TestCase):
         cls.servidor.shutdown()
         cls.servidor.server_close()
 
+    def test_no_se_abren_dos_copias_en_el_mismo_puerto(self):
+        with self.assertRaises(OSError):
+            crear_servidor(App({}, RECETAS, al_buscar=None, registrar=False), puerto=self.servidor.server_address[1])
+
     def get(self, ruta):
         with urllib.request.urlopen(self.base + ruta) as r:
             return r.status, r.headers.get("Content-Type"), r.read().decode("utf-8")

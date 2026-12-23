@@ -12,6 +12,7 @@ import dataclasses
 import threading
 import json
 import mimetypes
+import os
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -241,5 +242,11 @@ def crear_manejador(app):
     return Manejador
 
 
+class _Servidor(ThreadingHTTPServer):
+    # En Windows, reusar la dirección deja abrir dos copias en el mismo puerto, y contesta la más vieja.
+    allow_reuse_address = os.name != "nt"
+    allow_reuse_port = False
+
+
 def crear_servidor(app, host="127.0.0.1", puerto=8000):
-    return ThreadingHTTPServer((host, puerto), crear_manejador(app))
+    return _Servidor((host, puerto), crear_manejador(app))

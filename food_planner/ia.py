@@ -145,7 +145,7 @@ class AsistenteGemini(Asistente):
         turnos = [(self.modelo, (0, 2))]
         if self.modelo != RESPALDO_GEMINI:
             turnos.append((RESPALDO_GEMINI, (0, 5)))
-        falla, saturado = None, False
+        falla = None
         for modelo, esperas in turnos:
             for espera in esperas:
                 if espera:
@@ -154,11 +154,10 @@ class AsistenteGemini(Asistente):
                     return _texto_gemini(self._pedir(modelo, datos_http))
                 except urllib.error.HTTPError as error:
                     falla = _error_gemini(error, modelo)
-                    if error.code == 429 and saturado and modelo != RESPALDO_GEMINI:
+                    if error.code == 429 and self.modelo != RESPALDO_GEMINI and modelo == self.modelo:
                         break   # El límite es de cada modelo: el de respaldo puede andar.
                     if error.code not in self.SATURADO:
                         raise falla from None
-                    saturado = True
                 except TimeoutError:
                     falla = ErrorIA("Gemini tardó demasiado en contestar. Probá de nuevo en unos minutos.")
                     break   # Insistir con el mismo modelo sería esperar otro tanto.

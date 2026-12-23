@@ -392,9 +392,11 @@ class TestAsistenteGemini(unittest.TestCase):
 
     def test_el_limite_y_la_falta_de_internet_no_se_reintentan(self):
         limite = AbrirFalso({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}}, 429)
-        error, modelos = self.con_turnos(limite)
+        error, modelos = self.con_turnos(limite, limite)
         self.assertIsInstance(error, LimiteIA)
-        self.assertEqual(len(modelos), 1)
+        self.assertEqual((modelos, self.esperas), ([self.PRINCIPAL, self.RESPALDO], []))   # Uno por modelo.
+        anda = AbrirFalso(respuesta_gemini('{"recetas": []}'))
+        self.assertEqual(self.con_turnos(limite, anda), ([], [self.PRINCIPAL, self.RESPALDO]))
         error, modelos = self.con_turnos(urllib.error.URLError("sin red"))
         self.assertIn("internet", str(error))
         self.assertEqual(len(modelos), 1)
