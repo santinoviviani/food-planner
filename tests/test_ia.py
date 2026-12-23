@@ -151,6 +151,8 @@ class TestValidacionEnCodigo(unittest.TestCase):
             "un solo ingrediente": de_la_ia("Papa sola", [("papa", 200)]),
             "formato roto": "una tortilla",
             "sin comidas": dict(TORTILLA, comidas=["merienda"]),
+            "al horno sin declararlo": dict(TORTILLA, nombre="Papas al horno"),
+            "horno escondido en los pasos": dict(TORTILLA, pasos=["Cortá las papas.", "Horneá todo 40 minutos."]),
         }
         for caso, cruda in casos.items():
             with self.subTest(caso=caso):
@@ -159,7 +161,21 @@ class TestValidacionEnCodigo(unittest.TestCase):
                 self.assertTrue(motivo)
 
 
+    def test_recalentar_en_el_microondas_o_declarar_el_horno_esta_bien(self):
+        pasos = ["Cociná la papa en la hornalla.", "Si sobra, calentala en el horno microondas."]
+        self.assertIsNone(self.validar(dict(TORTILLA, pasos=pasos))[1])
+        self.assertIsNone(self.validar(AL_HORNO)[1])
+
+
 class TestRecetasDeLaIAEnElPlan(unittest.TestCase):
+    def test_no_entra_si_los_pasos_nombran_algo_prohibido(self):
+        for texto in ("Agregá el maní picado.", "Sumá la cebolla, bien picada.", "Decorá con cebollas."):
+            with self.subTest(texto=texto):
+                trampa = dict(TORTILLA, pasos=TORTILLA["pasos"] + [texto])
+                r = app(AsistenteFalso([trampa])).plan({"formulario": dict(FORMULARIO, no_le_gusta=["cebolla"])})
+                self.assertNotIn("Tortilla de papa", menu(r))
+                self.assertTrue(any("Descartamos 1 receta" in a for a in r["avisos"]))
+
     def test_suma_una_receta_valida_cuando_falta_variedad(self):
         asistente = AsistenteFalso([TORTILLA])
         r = app(asistente).plan({"formulario": FORMULARIO})
@@ -266,6 +282,11 @@ class TestReemplazoConIA(unittest.TestCase):
         self.assertTrue(r["pasos"][0].startswith("En esta receta reemplazamos papa por batata"))
         self.assertIn("límite gratuito", r["aviso_reemplazo"])
 
+    def test_los_pasos_nuevos_no_pueden_sumar_ingredientes_ni_electrodomesticos(self):
+        for paso in ("Horneá la batata 40 minutos.", "Mezclá la batata con el huevo."):
+            with self.subTest(paso=paso):
+                self.assertNotIn("pasos_de_la_ia", self.aplicar(AsistenteFalso(pasos=[paso])))
+
     def test_si_la_ia_falla_o_no_nombra_el_reemplazo_queda_como_antes(self):
         for asistente in (AsistenteFalso(error="la IA está ocupada."), AsistenteFalso(pasos=["Cociná la papa."]),
                           AsistenteFalso(pasos=None)):
@@ -325,23 +346,58 @@ class TestAsistenteGemini(unittest.TestCase):
         self.esperas = []
         return AsistenteGemini("clave-de-prueba", "gemini-4-hydrogen", abrir=abrir, esperar=self.esperas.append)
 
-    def test_si_esta_saturado_reintenta(self):
+    def con_turnos(self, *turnos, modelo=None):
+        """Cada turno contesta un pedido. Devuelve (lo que respondió o el error, modelos pedidos)."""
+        turnos, modelos = list(turnos), []
+
+        def abrir(pedido, timeout=None):
+            modelos.append(pedido.full_url.split("/models/")[1].split(":")[0])
+            turno = turnos.pop(0)
+            if isinstance(turno, Exception):
+                raise turno
+            return turno(pedido, timeout=timeout)
+        asistente = self.gemini(abrir)
+        asistente.modelo = modelo or asistente.modelo
+        try:
+            return asistente.proponer_recetas(self.PEDIDO), modelos
+        except ErrorIA as error:
+            return error, modelos
+
+    PRINCIPAL, RESPALDO = "gemini-4-hydrogen", "gemini-3.5-flash-lite"
+
+    def test_si_esta_saturado_reintenta_y_pasa_al_respaldo(self):
         falla = AbrirFalso({"error": {"code": 503, "status": "UNAVAILABLE"}}, 503)
         anda = AbrirFalso(respuesta_gemini('{"recetas": [{"nombre": "Tortilla"}]}'))
-        turnos = [falla, falla, anda]
-        recetas = self.gemini(lambda *a, **k: turnos.pop(0)(*a, **k)).proponer_recetas(self.PEDIDO)
-        self.assertEqual(recetas, [{"nombre": "Tortilla"}])
-        self.assertEqual(self.esperas, [2, 5])
+        bien = [{"nombre": "Tortilla"}]
+        self.assertEqual(self.con_turnos(falla, anda), (bien, [self.PRINCIPAL] * 2))
+        self.assertEqual(self.esperas, [2])
+        self.assertEqual(self.con_turnos(falla, falla, anda), (bien, [self.PRINCIPAL] * 2 + [self.RESPALDO]))
+        self.assertEqual(self.esperas, [2])
+        # Si no contesta a tiempo, pasa directo al respaldo.
+        self.assertEqual(self.con_turnos(TimeoutError(), anda), (bien, [self.PRINCIPAL, self.RESPALDO]))
 
-    def test_si_sigue_saturado_avisa_y_el_limite_no_se_reintenta(self):
-        saturado = AbrirFalso({"error": {"code": 503}}, 503)
-        with self.assertRaisesRegex(ErrorIA, "saturado"):
-            self.gemini(saturado).proponer_recetas(self.PEDIDO)
-        self.assertEqual((len(saturado.pedidos), self.esperas), (4, [2, 5, 10]))
+    def test_si_despues_de_saturado_llega_el_limite_usa_el_respaldo(self):
+        falla = AbrirFalso({"error": {"code": 503}}, 503)
         limite = AbrirFalso({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}}, 429)
-        with self.assertRaises(LimiteIA):
-            self.gemini(limite).proponer_recetas(self.PEDIDO)
-        self.assertEqual((len(limite.pedidos), self.esperas), (1, []))
+        anda = AbrirFalso(respuesta_gemini('{"recetas": []}'))
+        self.assertEqual(self.con_turnos(falla, limite, anda), ([], [self.PRINCIPAL] * 2 + [self.RESPALDO]))
+
+    def test_si_el_respaldo_tambien_falla_avisa(self):
+        falla = AbrirFalso({"error": {"code": 503}}, 503)
+        error, modelos = self.con_turnos(falla, falla, falla, falla)
+        self.assertIn("saturado", str(error))
+        self.assertEqual((modelos, self.esperas), ([self.PRINCIPAL] * 2 + [self.RESPALDO] * 2, [2, 5]))
+        error, modelos = self.con_turnos(falla, falla, modelo=self.RESPALDO)
+        self.assertEqual((str(error)[:6], modelos), ("Gemini", [self.RESPALDO] * 2))
+
+    def test_el_limite_y_la_falta_de_internet_no_se_reintentan(self):
+        limite = AbrirFalso({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}}, 429)
+        error, modelos = self.con_turnos(limite)
+        self.assertIsInstance(error, LimiteIA)
+        self.assertEqual(len(modelos), 1)
+        error, modelos = self.con_turnos(urllib.error.URLError("sin red"))
+        self.assertIn("internet", str(error))
+        self.assertEqual(len(modelos), 1)
 
     def test_pide_json_con_esquema_y_lee_la_respuesta(self):
         abrir = AbrirFalso(respuesta_gemini('{"recetas": [{"nombre": "Tortilla"}]}'))

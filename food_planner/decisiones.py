@@ -66,7 +66,7 @@ def _reemplazar(receta, original, nuevo, conocidos, reescribir=None):
             pasos = reescribir(anterior, original, nuevo)
         except ErrorIA as error:
             pasos, problema = None, str(error)
-        if not pasos_reescritos_validos(pasos, nuevo):
+        if not pasos_reescritos_validos(pasos, nuevo, receta, conocidos):
             pasos = None
     if pasos:
         receta["pasos"] = [p.strip() for p in pasos]

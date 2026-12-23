@@ -5,7 +5,7 @@ algún favorito. Como máximo MAXIMO_RECETAS_IA. Las recetas vuelven validadas p
 y después compiten con las de la base en `armar_plan`, con los mismos filtros y el mismo puntaje.
 """
 from .decisiones import ingredientes_conocidos
-from .filtros import motivo_prohibido
+from .filtros import motivo_prohibido, prohibido_en_el_texto
 from .formato import pesos
 from .ia import MAXIMO_RECETAS_IA, receta_de_la_ia
 from .plan import MAXIMO_POR_PROTEINA_O_GUARNICION, recetas_favoritas, variedad
@@ -71,6 +71,10 @@ def sumar_recetas_ia(asistente, recetas, formulario, catalogo, resultado):
     nuevas, descartadas = [], []
     for cruda in asistente.proponer_recetas(pedido):
         receta, motivo = receta_de_la_ia(cruda, conocidos, recetas + nuevas)
+        if receta is not None:
+            prohibido = prohibido_en_el_texto(receta, conocidos, formulario)
+            if prohibido:
+                receta, motivo = None, f"nombra {prohibido}, que no podés o no querés comer"
         if receta is None:
             nombre = cruda.get("nombre") if isinstance(cruda, dict) else None
             descartadas.append(f"\"{nombre}\" ({motivo})" if nombre else motivo)

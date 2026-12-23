@@ -78,7 +78,7 @@ Usa Gemini con el nivel gratuito de Google AI Studio: no hace falta tarjeta.
 El nivel gratuito tiene un límite de pedidos por minuto y por día; el diario se renueva a la madrugada (medianoche de California). Si se llega al límite, la app sigue andando sin IA y te avisa. En el nivel gratuito Google puede usar lo que se le manda para mejorar sus productos. La app no le manda tus datos personales: solo ingredientes, precios, electrodomésticos y nombres de recetas.
 
 Para cambiar de proveedor o de modelo, editá `config_local.json`:
-- `"modelo"`: vacío usa el de por defecto (`gemini-4-hydrogen`).
+- `"modelo"`: vacío usa el de por defecto (`gemini-4-hydrogen`). Si está saturado, la app usa sola uno más liviano (`gemini-3.5-flash-lite`).
 - `"proveedor": "claude"` usa la API de Claude (paga) con `anthropic_api_key`. Para eso hay que instalar el paquete `anthropic` (`python -m pip install anthropic`).
 
 ## Otras formas de usarla

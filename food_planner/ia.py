@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from .filtros import electrodomesticos_sin_declarar, menciona, menciona_en_texto, texto_de
 from .formulario import COMIDAS, normalizar
 from .recetas import GUARNICIONES
 
@@ -29,6 +30,7 @@ PROVEEDOR_POR_DEFECTO = "gemini"
 MODELOS_POR_DEFECTO = {"gemini": "gemini-4-hydrogen", "claude": "claude-opus-5-5"}
 CLAVES = {"gemini": "gemini_api_key", "claude": "anthropic_api_key"}
 NOMBRES = {"gemini": "Gemini", "claude": "Claude"}
+RESPALDO_GEMINI = "gemini-3.5-flash-lite"   # Más liviano: se usa si el modelo elegido está saturado.
 MAXIMO_RECETAS_IA = 2
 ELECTRODOMESTICOS = ["hornalla", "horno", "microondas", "freidora de aire", "pava eléctrica", "licuadora",
                      "procesadora", "olla a presión"]
@@ -70,7 +72,7 @@ SISTEMA_RECETAS = """Sos un cocinero argentino que escribe recetas caseras para 
 Proponés comidas comunes en una casa argentina (nada raro ni gourmet), baratas y fáciles.
 Reglas:
 - Usá solo los ingredientes de la lista que te pasan, con esos nombres exactos. La sal y el aceite también están ahí si se pueden usar.
-- Usá solo los electrodomésticos que te pasan.
+- Usá solo los electrodomésticos que te pasan, y poné en la receta todos los que usa. Si no hay horno, nada "al horno".
 - Las cantidades son por porción, en la unidad de cada ingrediente (g, ml o un), realistas para una persona.
 - Los pasos están en español rioplatense, son concretos (tiempos, fuego, cómo darse cuenta de que está listo) y se entienden sin saber cocinar.
 - No repitas recetas que ya están en la base."""
@@ -123,11 +125,10 @@ class AsistenteGemini(Asistente):
     proveedor = "gemini"
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 
-    # En el nivel gratuito es común que el modelo esté saturado un momento: se reintenta con estas esperas.
-    ESPERAS = (2, 5, 10)
+    # En el nivel gratuito es común que el modelo esté saturado: se reintenta y después se pasa al de respaldo.
     SATURADO = {500, 502, 503, 504}
 
-    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["gemini"], abrir=urllib.request.urlopen, segundos=120,
+    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["gemini"], abrir=urllib.request.urlopen, segundos=60,
                  esperar=time.sleep):
         self._clave, self.modelo, self._abrir, self._segundos = clave, modelo, abrir, segundos
         self._esperar = esperar
@@ -139,22 +140,38 @@ class AsistenteGemini(Asistente):
             "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": esquema,
                                  "maxOutputTokens": 16000},
         }
+        datos_http = json.dumps(cuerpo).encode("utf-8")
+        # (modelo, segundos de espera antes de cada intento)
+        turnos = [(self.modelo, (0, 2))]
+        if self.modelo != RESPALDO_GEMINI:
+            turnos.append((RESPALDO_GEMINI, (0, 5)))
+        falla, saturado = None, False
+        for modelo, esperas in turnos:
+            for espera in esperas:
+                if espera:
+                    self._esperar(espera)
+                try:
+                    return _texto_gemini(self._pedir(modelo, datos_http))
+                except urllib.error.HTTPError as error:
+                    falla = _error_gemini(error, modelo)
+                    if error.code == 429 and saturado and modelo != RESPALDO_GEMINI:
+                        break   # El límite es de cada modelo: el de respaldo puede andar.
+                    if error.code not in self.SATURADO:
+                        raise falla from None
+                    saturado = True
+                except TimeoutError:
+                    falla = ErrorIA("Gemini tardó demasiado en contestar. Probá de nuevo en unos minutos.")
+                    break   # Insistir con el mismo modelo sería esperar otro tanto.
+                except OSError:   # Incluye URLError.
+                    raise ErrorIA("no pudimos conectarnos con Gemini. ¿Hay internet?") from None
+        raise falla
+
+    def _pedir(self, modelo, datos_http):
         pedido_http = urllib.request.Request(
-            self.URL.format(modelo=urllib.parse.quote(self.modelo, safe="")),
-            data=json.dumps(cuerpo).encode("utf-8"), method="POST",
+            self.URL.format(modelo=urllib.parse.quote(modelo, safe="")), data=datos_http, method="POST",
             headers={"Content-Type": "application/json", "x-goog-api-key": self._clave})
-        for espera in (*self.ESPERAS, None):
-            try:
-                with self._abrir(pedido_http, timeout=self._segundos) as respuesta:
-                    datos = _leer_json(respuesta.read().decode("utf-8"), "Gemini")
-                return _texto_gemini(datos)
-            except urllib.error.HTTPError as error:
-                if error.code not in self.SATURADO or espera is None:
-                    raise _error_gemini(error, self.modelo) from None
-                error.close()
-            except (urllib.error.URLError, TimeoutError, OSError):
-                raise ErrorIA("no pudimos conectarnos con Gemini. ¿Hay internet?") from None
-            self._esperar(espera)
+        with self._abrir(pedido_http, timeout=self._segundos) as respuesta:
+            return _leer_json(respuesta.read().decode("utf-8"), "Gemini")
 
 
 def _error_gemini(error, modelo):
@@ -352,13 +369,29 @@ def receta_de_la_ia(cruda, conocidos, recetas_base):
               "comidas": [c for c in COMIDAS if c in comidas], "electrodomesticos": list(dict.fromkeys(electro)),
               "fit": cruda["fit"], **numeros, "guarnicion": cruda["guarnicion"], "ingredientes": ingredientes,
               "pasos": [p.strip() for p in pasos], "de_la_ia": True}
+    sin_declarar = electrodomesticos_sin_declarar(texto_de(receta), electro)
+    if sin_declarar:
+        return None, f"usa {', '.join(sin_declarar)} y no lo dice"
     return receta, None
 
 
-def pasos_reescritos_validos(pasos, nuevo):
-    """Los pasos que reescribió la IA sirven si son una lista razonable y nombran el ingrediente nuevo."""
+def pasos_reescritos_validos(pasos, nuevo, receta=None, conocidos=()):
+    """Los pasos que reescribió la IA sirven si son una lista razonable, nombran el ingrediente nuevo y no suman
+    electrodomésticos ni ingredientes de la base que la receta no tenía. `receta`: la que ya tiene el reemplazo,
+    con los pasos viejos."""
     if not isinstance(pasos, list) or not 1 <= len(pasos) <= 25:
         return False
     if not all(isinstance(p, str) and 3 <= len(p.strip()) <= 800 for p in pasos):
         return False
-    return normalizar(nuevo) in normalizar(" ".join(pasos))
+    texto = " . ".join(pasos)
+    if normalizar(nuevo) not in normalizar(texto):
+        return False
+    if receta is None:
+        return True
+    antes = texto_de(receta)
+    if set(electrodomesticos_sin_declarar(texto, receta["electrodomesticos"])) \
+            - set(electrodomesticos_sin_declarar(antes, receta["electrodomesticos"])):
+        return False
+    nombres = [i["nombre"] for i in receta["ingredientes"]]
+    return not any(menciona_en_texto(texto, c) and not menciona_en_texto(antes, c)
+                   and not any(menciona(n, c) for n in nombres) for c in conocidos)

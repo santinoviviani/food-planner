@@ -1,5 +1,6 @@
 """Filtros de recetas según el formulario. Se hacen en código, nunca solo con IA (ver AGENTS.md)."""
 import copy
+import re
 
 from .formulario import normalizar
 
@@ -23,6 +24,44 @@ def menciona(nombre_ingrediente, cosa):
         if all(_misma_palabra(a, b) for a, b in zip(nombre[i:], buscado)):
             return True
     return False
+
+
+def menciona_en_texto(texto, cosa):
+    """Como `menciona`, pero para un texto con puntuación (los pasos de una receta)."""
+    return menciona(re.sub(r"[^\w]+", " ", normalizar(texto)), cosa)
+
+
+# El microondas no está: las recetas lo nombran para recalentar.
+PALABRAS_DE_ELECTRODOMESTICOS = {
+    "horno": r"horno|hornea\w*|horneo|hornear\w*", "freidora de aire": r"freidora|air ?fryer",
+    "licuadora": r"licuadora|licua\w*", "procesadora": r"procesadora", "olla a presión": r"olla a presion"}
+
+
+def electrodomesticos_sin_declarar(texto, declarados):
+    """Los que nombra el texto y no están en `declarados`. "horno microondas" no cuenta como horno."""
+    texto = re.sub(r"\bhorno (de )?microondas\b", "microondas", normalizar(texto))
+    return [e for e, palabras in PALABRAS_DE_ELECTRODOMESTICOS.items()
+            if e not in declarados and re.search(rf"\b({palabras})\b", texto)]
+
+
+def prohibido_en_el_texto(receta, conocidos, formulario):
+    """Algo que el usuario no puede o no quiere comer y que la receta nombra en el texto, o None.
+    `conocidos`: los ingredientes de la base, por nombre."""
+    texto = texto_de(receta)
+    permitidos = [i["nombre"] for i in receta["ingredientes"] if not motivo_prohibido(i, formulario)]
+    cosas = [n for n, i in conocidos.items() if motivo_prohibido(i, formulario)]
+    # "gluten" y "lácteos" no: aparecen en frases como "sin gluten". Sus ingredientes ya están en la lista.
+    cosas += [a.replace("_", " ") for a in formulario.alergias - {"gluten", "lacteos"}]
+    cosas += formulario.otras_alergias + formulario.no_le_gusta
+    for cosa in cosas:
+        # Si forma parte de un ingrediente permitido de la receta ("fideos" en "fideos sin tacc"), no cuenta.
+        if menciona_en_texto(texto, cosa) and not any(menciona(p, cosa) for p in permitidos):
+            return cosa
+    return None
+
+
+def texto_de(receta):
+    return " . ".join([receta["nombre"], receta.get("descripcion") or "", *receta["pasos"]])
 
 
 def falta_electrodomestico(receta, tiene):
