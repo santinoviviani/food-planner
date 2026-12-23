@@ -300,7 +300,7 @@ function seccionCompras(r) {
         el("label", { class: "detalle", for: id },
           el("div", { class: "nombre" }, `${i.paquetes} × ${p.nombre}`,
             p.en_oferta ? el("span", { class: "oferta" }, `oferta, antes ${pesos(p.precio_lista)}`) : ""),
-          el("div", { class: "chico" }, `${pesos(p.precio)} c/u${p.contenido ? ` (${p.contenido} cada uno)` : ""} · para ${i.ingrediente}: necesitás ${i.necesitas}`),
+          el("div", { class: "chico" }, `${pesos(p.precio)} c/u${p.contenido ? ` (${p.contenido}${p.por_medida ? `, sale ${p.por_medida}` : ""})` : ""} · para ${i.ingrediente}: necesitás ${i.necesitas}`),
           i.alternativas.length ? el("div", { class: "chico alternativas" }, "Si no lo encontrás: ",
             i.alternativas.map((a) => `${a.paquetes} × ${a.producto.nombre} (${pesos(a.costo)})`).join(" o ")) : ""),
         el("span", { class: "precio" }, pesos(i.costo)));

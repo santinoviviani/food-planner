@@ -88,6 +88,18 @@ def motivo_prohibido(ingrediente, formulario):
     return None
 
 
+def plato_prohibido(receta, formulario):
+    """Motivo si el nombre del plato es algo que no le gusta o a lo que es alérgico ("sopa", "tarta"), o None.
+    Los ingredientes se miran aparte, en `adaptar_a_gustos_y_alergias`."""
+    for otra in formulario.otras_alergias:
+        if menciona(receta["nombre"], otra):
+            return f"el plato es con {otra} (alergia)"
+    for cosa in formulario.no_le_gusta:
+        if menciona(receta["nombre"], cosa):
+            return f"\"{cosa}\" no te gusta"
+    return None
+
+
 def adaptar_a_gustos_y_alergias(receta, formulario):
     """Devuelve (receta, avisos, motivo).
 
@@ -118,7 +130,8 @@ def filtrar_recetas(recetas, formulario):
     aptas, descartadas = [], []
     for receta in recetas:
         motivo = (falta_electrodomestico(receta, formulario.electrodomesticos)
-                  or no_es_fit(receta, formulario.fit))
+                  or no_es_fit(receta, formulario.fit)
+                  or plato_prohibido(receta, formulario))
         if motivo is None and not set(formulario.comidas) & set(receta["comidas"]):
             motivo = "no es para esas comidas"
         if motivo is None:

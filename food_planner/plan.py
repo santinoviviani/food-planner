@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 
 from .filtros import filtrar_recetas, menciona
 from .formato import pesos
-from .formulario import COMIDAS, DIAS_SEMANA
+from .formulario import COMIDAS, DIAS_SEMANA, separar_cosas
 from .precios.eleccion import precio_comparable
 from .recetas import adaptar_receta, elegir_para_ingrediente, es_producto_seco, guarnicion, proteina, terminos_de_busqueda
 
@@ -421,9 +421,17 @@ def _abaratar(asignacion, candidatas, total_de, presupuesto):
 
 def recetas_favoritas(recetas, favoritos):
     """{favorito: ids de las recetas que lo mencionan en el nombre o en un ingrediente}."""
-    return {f: {r["id"] for r in recetas
-                if menciona(r["nombre"], f) or any(menciona(i["nombre"], f) for i in r["ingredientes"])}
-            for f in favoritos}
+    def ids(f):
+        return {r["id"] for r in recetas if _receta_menciona(r, f)}
+    favoritas = {}
+    for f in favoritos:
+        partes = [f] if ids(f) else separar_cosas([f])   # "milanesa y pizza" son dos; "jamón y queso", uno.
+        favoritas.update({parte: ids(parte) for parte in partes or [f]})
+    return favoritas
+
+
+def _receta_menciona(receta, cosa):
+    return menciona(receta["nombre"], cosa) or any(menciona(i["nombre"], cosa) for i in receta["ingredientes"])
 
 
 def popularidad(receta, fit=False):
@@ -548,6 +556,10 @@ class _Armado:
     def __init__(self, recetas, formulario, catalogo):
         self.formulario, self.catalogo = formulario, catalogo
         self.avisos = [REVISA_LA_ETIQUETA] if formulario.alergias or formulario.otras_alergias else []
+        for cosa in formulario.no_le_gusta + formulario.otras_alergias:
+            if not any(_receta_menciona(r, cosa) for r in recetas):
+                self.avisos.append(f"Ninguna receta nombra \"{cosa}\", así que no sacamos nada por eso. "
+                                   "Si esperabas otra cosa, fijate cómo está escrito.")
         self.comidas = comidas_de_la_semana(formulario)
         aptas, self.descartadas = filtrar_recetas(recetas, formulario)
         self.avisos_por_receta = {r["id"]: a for r, a in aptas}

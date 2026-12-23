@@ -33,6 +33,18 @@ def coincide(nombre_producto, ingrediente):
     return all(_misma_palabra(a, b) for a, b in zip(palabras_producto, palabras_ingrediente))
 
 
+def coincide_con_otro_nombre(nombre_producto, otros_nombres):
+    """Otras formas en que se vende lo mismo: el producto empieza con la primera palabra y tiene todas las demás,
+    en cualquier lugar. "lomito atun natural" acepta "Lomito de atún Carrefour al natural 170 g"."""
+    producto = _normalizar(nombre_producto).split()
+    for otro in otros_nombres:
+        palabras = _normalizar(otro).split()
+        if producto and palabras and _misma_palabra(producto[0], palabras[0]) and all(
+                any(_misma_palabra(p, q) for q in producto) for p in palabras):
+            return True
+    return False
+
+
 @dataclass
 class Eleccion:
     ingrediente: str
@@ -73,18 +85,21 @@ def precio_comparable(producto, unidad=None, gramos_por_unidad=None):
 
 
 def elegir_producto(productos, ingrediente, unidad=None, alternativas=2, excluir=(), gramos_por_unidad=None,
-                    solo_sin_tacc=False):
+                    solo_sin_tacc=False, tambien=()):
     """Devuelve una Eleccion. Si `elegido` es None, el súper no tiene el ingrediente
     (y la app tiene que preguntarle al usuario qué hacer, según el spec).
 
     `unidad` ("g", "ml" o "un") descarta productos que no se pueden comparar con lo que pide la receta.
     `excluir` descarta productos con alguna de esas palabras (por ejemplo "fritas" para papa).
+    `tambien`: otros nombres con que se vende el mismo ingrediente (ver `coincide_con_otro_nombre`).
     `solo_sin_tacc` deja solo los productos sin TACC (por el nombre o por la colección del súper).
     `alternativas=None` devuelve todos los demás candidatos como alternativas.
     """
     candidatos = []
     for p in productos:
-        if not p.disponible or not coincide(p.nombre, ingrediente) or tiene_palabra_excluida(p.nombre, excluir):
+        if not (coincide(p.nombre, ingrediente) or coincide_con_otro_nombre(p.nombre, tambien)):
+            continue
+        if not p.disponible or tiene_palabra_excluida(p.nombre, excluir):
             continue
         if solo_sin_tacc and not (p.sin_tacc or es_sin_tacc(p.nombre)):
             continue

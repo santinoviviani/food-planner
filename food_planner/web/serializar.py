@@ -1,6 +1,7 @@
 """Pasa un Resultado a JSON para la página."""
 from ..decisiones import opciones_de_reemplazo, puede_buscar_en_otro_super
 from ..formulario import SUPERMERCADOS_V1
+from ..formato import pesos
 from ..mostrar import cantidad
 from ..plan import NOMBRE_DIA
 
@@ -9,9 +10,16 @@ def _comida(c):
     return {"dia": c.dia, "dia_texto": NOMBRE_DIA.get(c.dia, c.dia), "comida": c.comida, "texto": str(c)}
 
 
+def _precio_por_medida(p):
+    """"$6.445 el litro", para comparar envases. En productos por unidad, solo si trae más de una."""
+    if p.precio_por_unidad is None or (p.unidad == "un" and p.cantidad == 1):
+        return None
+    return f"{pesos(p.precio_por_unidad)} {({'g': 'el kilo', 'ml': 'el litro'}).get(p.unidad, 'cada unidad')}"
+
+
 def _producto(p):
     return {"supermercado": p.supermercado, "nombre": p.nombre, "precio": p.precio, "precio_lista": p.precio_lista,
-            "en_oferta": p.en_oferta, "contenido": cantidad(p.cantidad, p.unidad) if p.cantidad else None, "fecha_consulta": p.fecha_consulta, "zona": p.zona, "url": p.url}
+            "en_oferta": p.en_oferta, "por_medida": _precio_por_medida(p), "contenido": cantidad(p.cantidad, p.unidad) if p.cantidad else None, "fecha_consulta": p.fecha_consulta, "zona": p.zona, "url": p.url}
 
 
 def resultado_a_json(resultado, formulario, recetas):

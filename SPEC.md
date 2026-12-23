@@ -34,7 +34,8 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 2. Filtros, en código y con tests:
    - Electrodomésticos: la receta solo usa los que tiene.
    - Alergias: si un ingrediente obligatorio tiene el alérgeno, la receta no entra. Si es opcional, se saca el ingrediente y se avisa. Las alergias escritas en "otro" se tratan como ingredientes prohibidos (se buscan en el nombre del ingrediente).
-   - Lo que no le gusta: igual que "otro": si es un ingrediente obligatorio, la receta no entra; si es opcional, se saca y se avisa.
+   - Lo que no le gusta: puede ser un ingrediente o un plato. Si es un ingrediente obligatorio, la receta no entra; si es opcional, se saca y se avisa. Si el nombre del plato lo menciona ("sopa" en "Sopa de verduras"), la receta no entra. Lo mismo vale para las alergias escritas en "otro".
+   - "El choclo y la sopa" se entiende como dos cosas, sin necesidad de comas. Si algo no coincide con ninguna receta, se avisa por si está mal escrito.
    - Fit: si quiere comida fit, solo entran recetas fit.
    - Si a la receta le falta en el súper un producto obligatorio, no se elige sola: queda en una lista de "recetas con faltantes" para preguntarle al usuario.
 3. Cocinar una vez, comer dos: cada vez que se cocina, lo que sobra se come en la misma comida (almuerzo o cena) del siguiente día elegido, si la receta aguanta en la heladera los días que hay entre las dos (`dias_heladera`). Las sobras nunca se comen el mismo día. Máximo dos comidas por vez.
@@ -101,6 +102,9 @@ Gente que recién se muda sola o que no sabe manejarse con las compras y la coci
 - Si se puede, los precios se consultan para la zona de Palermo (CABA). Si no se puede, se usan los precios por defecto del sitio y se avisa.
 - Para cada producto se guardan el precio actual y el precio de lista, con la fecha en que se consultaron, y se muestran con esa fecha. Si el precio actual es menor que el de lista, se muestra como oferta.
 - Regla para elegir producto: entre los productos que coinciden con el ingrediente, se elige el más barato por kilo (o por litro, o por unidad). Se muestran además 1 o 2 alternativas.
+- Un producto coincide si su nombre empieza con lo que se busca, o con alguno de los otros nombres con que se vende (`tambien` en `data/recetas.json`; por ejemplo, "lomito de atún al natural" para atún al natural).
+- En la lista de compras cada producto muestra el tamaño del envase y cuánto sale el litro, el kilo o la unidad.
+- No se cuentan las promociones que piden llevar varias unidades (3x2) o pagar con una tarjeta del súper, así que en la caja o en la app del súper puede salir menos.
 - Si un producto no está en el súper elegido, la app le pregunta al usuario qué hacer: buscarlo en otro súper, reemplazarlo por otro producto o sacar la receta del menú.
 
 ## Versión 1: lo mínimo que funciona

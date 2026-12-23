@@ -94,7 +94,7 @@ class TestFormatoRecetas(unittest.TestCase):
 
     def test_mismo_ingrediente_mismos_datos(self):
         """Un ingrediente con el mismo nombre se busca igual y tiene los mismos alérgenos en todas las recetas."""
-        campos = ("busqueda", "unidad", "excluir", "gramos_por_unidad", "alergenos", "trazas", "nota_alergenos",
+        campos = ("busqueda", "unidad", "excluir", "tambien", "gramos_por_unidad", "alergenos", "trazas", "nota_alergenos",
                   "basico", "opcional", "pasos_si_es_seco")
         vistos = {}
         for r in self.recetas:

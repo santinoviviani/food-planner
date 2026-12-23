@@ -76,6 +76,7 @@ def elegir_para_ingrediente(productos, ingrediente, alergias=(), alternativas=2)
         ingrediente["unidad"],
         alternativas=alternativas,
         excluir=ingrediente.get("excluir", ()),
+        tambien=ingrediente.get("tambien", ()),
         gramos_por_unidad=ingrediente.get("gramos_por_unidad"),
         solo_sin_tacc=necesita_sin_tacc(ingrediente, alergias),
     )

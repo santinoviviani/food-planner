@@ -14,9 +14,9 @@
       "popularidad": 3,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -45,8 +45,8 @@
       "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "alergenos": []},
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -77,10 +77,10 @@
       "popularidad": 3,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas", "chocolate"], "cantidad": 80, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
@@ -110,7 +110,7 @@
       "ingredientes": [
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos medianos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -169,9 +169,9 @@
       "popularidad": 2,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "polenta instantánea", "busqueda": "polenta", "excluir": ["quesos", "espinaca", "vegetales"], "cantidad": 70, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -199,10 +199,10 @@
       "popularidad": 2,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
-        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "excluir": ["huevo"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "tambien": ["atun natural", "lomito atun natural", "lomo atun natural"], "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -232,9 +232,9 @@
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 120, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 8, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -265,7 +265,7 @@
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 80, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -291,10 +291,10 @@
       "popularidad": 3,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 120, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de zanahoria", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
@@ -325,7 +325,7 @@
       "ingredientes": [
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para la tortilla entera", "alergenos": ["huevo"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -355,8 +355,8 @@
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 80, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
-        {"nombre": "batata", "busqueda": "batata", "cantidad": 80, "unidad": "g", "como_se_mide": "media batata chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "excluir": ["quento", "sabor", "fritas"], "cantidad": 80, "unidad": "g", "como_se_mide": "media batata chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -384,9 +384,9 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 120, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 50, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
-        {"nombre": "batata", "busqueda": "batata", "cantidad": 120, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "excluir": ["quento", "sabor", "fritas"], "cantidad": 120, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -416,10 +416,10 @@
       "popularidad": 3,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "1 huevo alcanza para 2 porciones", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 40, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 40, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -475,9 +475,9 @@
       "popularidad": 1,
       "guarnicion": "verduras",
       "ingredientes": [
-        {"nombre": "batata", "busqueda": "batata", "cantidad": 150, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "excluir": ["quento", "sabor", "fritas"], "cantidad": 150, "unidad": "g", "como_se_mide": "una batata chica", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 120, "unidad": "g", "como_se_mide": "un zapallito grande", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "garbanzos", "busqueda": "garbanzos", "cantidad": 100, "unidad": "g", "como_se_mide": "un cuarto de lata", "alergenos": [], "trazas": ["gluten"], "cantidad_si_es_seco": 40, "pasos_si_es_seco": ["La noche anterior: poné los garbanzos secos en un bol, cubrilos con el triple de agua y dejalos en remojo toda la noche (8 a 12 horas).", "Al otro día, tirá esa agua, poné los garbanzos en una olla con agua nueva que los cubra bien y hervilos a fuego bajo 1 hora, hasta que se aplasten fácil con un tenedor. Escurrilos."]},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -506,10 +506,10 @@
       "popularidad": 1,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 60, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
-        {"nombre": "avena", "busqueda": "avena", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"], "nota_alergenos": "La avena casi siempre tiene trazas de trigo. Se marca por las dudas."},
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas", "chocolate"], "cantidad": 60, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "avena", "busqueda": "avena", "excluir": ["box"], "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["gluten"], "nota_alergenos": "La avena casi siempre tiene trazas de trigo. Se marca por las dudas."},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.25, "unidad": "un", "como_se_mide": "1 huevo para 4 hamburguesas", "alergenos": ["huevo"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de zanahoria", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
@@ -566,9 +566,9 @@
       "guarnicion": "arroz",
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
-        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 50, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
-        {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio tomate", "alergenos": []},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "tambien": ["atun natural", "lomito atun natural", "lomo atun natural"], "cantidad": 50, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
+        {"nombre": "choclo en granos", "busqueda": "choclo", "tambien": ["granos de choclo"], "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio tomate", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -599,7 +599,7 @@
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 200, "unidad": "g", "como_se_mide": "dos zapallitos", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1.5, "unidad": "un", "como_se_mide": "3 huevos para el budín entero", "alergenos": ["huevo"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de cebolla chica", "alergenos": []},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
       "pasos": [
@@ -625,10 +625,10 @@
       "popularidad": 1,
       "guarnicion": "verduras",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 100, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
@@ -658,9 +658,9 @@
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 40, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 40, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
@@ -691,8 +691,8 @@
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 250, "unidad": "g", "como_se_mide": "un muslo grande", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
-        {"nombre": "batata", "busqueda": "batata", "cantidad": 100, "unidad": "g", "como_se_mide": "media batata", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "excluir": ["quento", "sabor", "fritas"], "cantidad": 100, "unidad": "g", "como_se_mide": "media batata", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 4, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
@@ -726,7 +726,7 @@
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.75, "unidad": "un", "como_se_mide": "3 huevos por tarta", "alergenos": ["huevo"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -755,9 +755,9 @@
       "ingredientes": [
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 100, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 100, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 40, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": []},
+        {"nombre": "choclo en granos", "busqueda": "choclo", "tambien": ["granos de choclo"], "excluir": ["crema", "cremoso"], "cantidad": 40, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -784,7 +784,7 @@
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 3, "unidad": "g", "como_se_mide": "media cucharadita", "alergenos": [], "basico": true}
       ],
@@ -809,11 +809,11 @@
       "popularidad": 3,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 70, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "excluir": ["huevo"], "cantidad": 70, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 60, "unidad": "g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 80, "unidad": "g", "como_se_mide": "media papa", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 40, "unidad": "g", "como_se_mide": "un tercio de zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
@@ -842,9 +842,9 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 50, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas", "chocolate"], "cantidad": 50, "unidad": "g", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 50, "unidad": "g", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 40, "unidad": "g", "como_se_mide": "un tercio de zanahoria", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 30, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -874,7 +874,7 @@
       "popularidad": 2,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
@@ -906,7 +906,7 @@
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 30, "unidad": "g", "como_se_mide": "una feta", "alergenos": ["lacteos"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 5, "unidad": "ml", "como_se_mide": "media cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -934,7 +934,7 @@
       "ingredientes": [
         {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -963,7 +963,7 @@
       "ingredientes": [
         {"nombre": "bife de chorizo", "busqueda": "bife de chorizo", "cantidad": 200, "unidad": "g", "como_se_mide": "un bife mediano", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -991,11 +991,11 @@
       "popularidad": 3,
       "guarnicion": "puré",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 40, "unidad": "ml", "como_se_mide": "cuatro cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1024,11 +1024,11 @@
       "popularidad": 3,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -1056,11 +1056,11 @@
       "popularidad": 3,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 40, "unidad": "ml", "como_se_mide": "cuatro cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -1087,10 +1087,10 @@
       "popularidad": 2,
       "guarnicion": "puré",
       "ingredientes": [
-        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado", "romana", "provenzal"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1118,7 +1118,7 @@
       "popularidad": 1,
       "guarnicion": "verduras",
       "ingredientes": [
-        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado", "romana", "provenzal"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
@@ -1147,7 +1147,7 @@
       "popularidad": 2,
       "guarnicion": "papas",
       "ingredientes": [
-        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado", "romana", "provenzal"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
@@ -1207,7 +1207,7 @@
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 180, "unidad": "g", "como_se_mide": "un pedazo de 180 g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -1236,7 +1236,7 @@
       "popularidad": 3,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 100, "unidad": "g", "como_se_mide": "un zapallito", "alergenos": []},
@@ -1267,7 +1267,7 @@
       "ingredientes": [
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 150, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 150, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
@@ -1297,7 +1297,7 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "crema de leche", "busqueda": "crema de leche", "cantidad": 60, "unidad": "ml", "como_se_mide": "un cuarto de cajita", "alergenos": ["lacteos"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
@@ -1326,7 +1326,7 @@
       "guarnicion": "puré",
       "ingredientes": [
         {"nombre": "carré de cerdo", "busqueda": "carre de cerdo", "cantidad": 200, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
-        {"nombre": "batata", "busqueda": "batata", "cantidad": 250, "unidad": "g", "como_se_mide": "una batata mediana", "alergenos": []},
+        {"nombre": "batata", "busqueda": "batata", "excluir": ["quento", "sabor", "fritas"], "cantidad": 250, "unidad": "g", "como_se_mide": "una batata mediana", "alergenos": []},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1351,9 +1351,9 @@
       "popularidad": 2,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
@@ -1379,8 +1379,8 @@
       "popularidad": 2,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 120, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 120, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
         {"nombre": "crema de leche", "busqueda": "crema de leche", "cantidad": 60, "unidad": "ml", "como_se_mide": "un cuarto de cajita", "alergenos": ["lacteos"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -1409,7 +1409,7 @@
       "ingredientes": [
         {"nombre": "ñoquis", "busqueda": "ñoquis", "excluir": ["rellenos", "sorrentinos"], "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo"], "nota_alergenos": "Muchos ñoquis tienen huevo además de harina. Se marca por las dudas."},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -1440,7 +1440,7 @@
         {"nombre": "ñoquis", "busqueda": "ñoquis", "excluir": ["rellenos", "sorrentinos"], "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo"], "nota_alergenos": "Muchos ñoquis tienen huevo además de harina. Se marca por las dudas."},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 40, "unidad": "g", "como_se_mide": "un pedazo", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1468,7 +1468,7 @@
       "ingredientes": [
         {"nombre": "ravioles", "busqueda": "ravioles", "cantidad": 150, "unidad": "g", "como_se_mide": "un plato", "alergenos": ["gluten", "huevo", "lacteos"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -1496,7 +1496,7 @@
       "popularidad": 3,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 15, "unidad": "g", "como_se_mide": "una cucharada", "alergenos": ["lacteos"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1521,7 +1521,7 @@
       "popularidad": 1,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos secos", "busqueda": "fideos tallarines", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "fideos secos", "busqueda": "fideos spaghetti", "tambien": ["fideos tallarin", "fideos tallarines"], "excluir": ["huevo", "vaso"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de paquete", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -1547,8 +1547,8 @@
       "popularidad": 2,
       "guarnicion": "fideos",
       "ingredientes": [
-        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "excluir": ["huevo"], "cantidad": 100, "unidad": "g", "alergenos": ["gluten"]},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
         {"nombre": "brócoli", "busqueda": "brocoli", "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
@@ -1578,9 +1578,9 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 40, "unidad": "g", "como_se_mide": "cuatro cucharadas", "alergenos": ["gluten"]},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "medio huevo (uno cada dos porciones)", "alergenos": ["huevo"]},
-        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones"], "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
+        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones", "deshidratada"], "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "ricota", "busqueda": "ricota", "excluir": ["ravioles", "sorrentinos"], "cantidad": 80, "unidad": "g", "como_se_mide": "cuatro cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de paquete", "alergenos": []},
@@ -1613,11 +1613,11 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 40, "unidad": "g", "como_se_mide": "cuatro cucharadas", "alergenos": ["gluten"]},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 100, "unidad": "ml", "como_se_mide": "medio vaso", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "medio huevo (uno cada dos porciones)", "alergenos": ["huevo"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
-        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones"], "cantidad": 60, "unidad": "g", "como_se_mide": "medio puñado", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones", "deshidratada"], "cantidad": 60, "unidad": "g", "como_se_mide": "medio puñado", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de paquete", "alergenos": []},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
@@ -1653,7 +1653,7 @@
         {"nombre": "acelga", "busqueda": "acelga", "cantidad": 150, "unidad": "g", "como_se_mide": "un atado chico", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -1683,7 +1683,7 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
-        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones"], "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
+        {"nombre": "espinaca", "busqueda": "espinaca", "excluir": ["soja", "merluza", "medallon", "milanesa", "ravioles", "canelones", "deshidratada"], "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "ricota", "busqueda": "ricota", "excluir": ["ravioles", "sorrentinos"], "cantidad": 60, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
@@ -1716,7 +1716,7 @@
         {"nombre": "choclo cremoso", "busqueda": "choclo cremoso", "cantidad": 85, "unidad": "g", "como_se_mide": "un cuarto de lata", "alergenos": []},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 40, "unidad": "g", "como_se_mide": "un cubo de 3 cm", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un pedacito", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 30, "unidad": "g", "como_se_mide": "un pedacito", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -1745,7 +1745,7 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
-        {"nombre": "zapallo anco", "busqueda": "zapallo anco", "cantidad": 150, "unidad": "g", "como_se_mide": "una rodaja grande", "alergenos": []},
+        {"nombre": "zapallo anco", "busqueda": "zapallo anco", "tambien": ["anco"], "cantidad": 150, "unidad": "g", "como_se_mide": "una rodaja grande", "alergenos": []},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 40, "unidad": "g", "como_se_mide": "un cubo de 3 cm", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1775,10 +1775,10 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
-        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 60, "unidad": "g", "como_se_mide": "medio tomate", "alergenos": []},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "tambien": ["atun natural", "lomito atun natural", "lomo atun natural"], "cantidad": 60, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": ["pescado"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 60, "unidad": "g", "como_se_mide": "medio tomate", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 30, "unidad": "g", "como_se_mide": "un pedacito", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 30, "unidad": "g", "como_se_mide": "un pedacito", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -1807,8 +1807,8 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapa para tarta", "busqueda": "tapa para pascualina", "cantidad": 0.25, "unidad": "un", "gramos_por_unidad": 200, "como_se_mide": "una tapa por tarta", "alergenos": ["gluten"]},
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 80, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 80, "unidad": "g", "como_se_mide": "media suprema chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 20, "unidad": "g", "como_se_mide": "un pedacito", "opcional": true, "alergenos": []},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 30, "unidad": "g", "como_se_mide": "un cubo chico", "alergenos": ["lacteos"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "dos huevos por tarta", "alergenos": ["huevo"]},
@@ -1841,7 +1841,7 @@
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 100, "unidad": "g", "como_se_mide": "un puñado", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 0.5, "unidad": "un", "como_se_mide": "medio huevo duro", "alergenos": ["huevo"]},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -1873,8 +1873,8 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 100, "unidad": "g", "como_se_mide": "media suprema", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 20, "unidad": "g", "como_se_mide": "un pedacito", "opcional": true, "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -1906,7 +1906,7 @@
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 45, "unidad": "g", "como_se_mide": "tres fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
-        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 60, "unidad": "g", "como_se_mide": "un pedazo de 60 g", "alergenos": ["lacteos"]}
+        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "tambien": ["queso mozzarella", "mozzarella", "muzzarella"], "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 60, "unidad": "g", "como_se_mide": "un pedazo de 60 g", "alergenos": ["lacteos"]}
       ],
       "pasos": [
         "Cortá el jamón en tiras y la muzzarella en bastoncitos.",
@@ -1932,7 +1932,7 @@
       "ingredientes": [
         {"nombre": "tapas para empanadas", "busqueda": "tapas para empanadas", "excluir": ["copetin"], "cantidad": 3, "unidad": "un", "como_se_mide": "tres tapas", "alergenos": ["gluten"]},
         {"nombre": "choclo cremoso", "busqueda": "choclo cremoso", "cantidad": 100, "unidad": "g", "como_se_mide": "un tercio de lata", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 30, "unidad": "g", "como_se_mide": "un cubo chico", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1963,7 +1963,7 @@
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 125, "unidad": "g", "como_se_mide": "una taza", "alergenos": ["gluten"]},
         {"nombre": "levadura", "busqueda": "levadura", "excluir": ["nutricional", "cerveza"], "cantidad": 5, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
-        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 100, "unidad": "g", "como_se_mide": "un pedazo de 100 g", "alergenos": ["lacteos"]},
+        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "tambien": ["queso mozzarella", "mozzarella", "muzzarella"], "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 100, "unidad": "g", "como_se_mide": "un pedazo de 100 g", "alergenos": ["lacteos"]},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -1995,7 +1995,7 @@
         {"nombre": "harina", "busqueda": "harina", "excluir": ["leudante", "integral", "maiz", "pizza", "almendra", "arroz", "garbanzo", "premezcla", "mandioca", "avena"], "cantidad": 125, "unidad": "g", "como_se_mide": "una taza", "alergenos": ["gluten"]},
         {"nombre": "levadura", "busqueda": "levadura", "excluir": ["nutricional", "cerveza"], "cantidad": 5, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
-        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 90, "unidad": "g", "como_se_mide": "un pedazo de 90 g", "alergenos": ["lacteos"]},
+        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "tambien": ["queso mozzarella", "mozzarella", "muzzarella"], "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 90, "unidad": "g", "como_se_mide": "un pedazo de 90 g", "alergenos": ["lacteos"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 40, "unidad": "g", "como_se_mide": "dos o tres fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2025,7 +2025,7 @@
       "ingredientes": [
         {"nombre": "matambre", "busqueda": "matambre", "excluir": ["pollo", "cerdo", "arrollado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un pedazo de 200 g", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
-        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 60, "unidad": "g", "como_se_mide": "un pedazo de 60 g", "alergenos": ["lacteos"]},
+        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "tambien": ["queso mozzarella", "mozzarella", "muzzarella"], "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 60, "unidad": "g", "como_se_mide": "un pedazo de 60 g", "alergenos": ["lacteos"]},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2049,11 +2049,11 @@
       "popularidad": 3,
       "guarnicion": "papas",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 30, "unidad": "g", "como_se_mide": "dos fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
-        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 50, "unidad": "g", "como_se_mide": "un pedazo de 50 g", "alergenos": ["lacteos"]},
+        {"nombre": "muzzarella", "busqueda": "queso muzzarella", "tambien": ["queso mozzarella", "mozzarella", "muzzarella"], "excluir": ["vegana", "palitos", "pizza", "lactosa", "rallado"], "cantidad": 50, "unidad": "g", "como_se_mide": "un pedazo de 50 g", "alergenos": ["lacteos"]},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 40, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 30, "unidad": "ml", "como_se_mide": "tres cucharadas", "alergenos": [], "basico": true},
@@ -2082,9 +2082,9 @@
       "popularidad": 3,
       "guarnicion": "papas",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 30, "unidad": "ml", "como_se_mide": "tres cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2111,11 +2111,11 @@
       "popularidad": 3,
       "guarnicion": "puré",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 180, "unidad": "g", "como_se_mide": "una suprema", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2145,9 +2145,9 @@
       "popularidad": 3,
       "guarnicion": "papas",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos milanesas", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2176,7 +2176,7 @@
       "ingredientes": [
         {"nombre": "hamburguesas de carne", "busqueda": "hamburguesas de carne", "excluir": ["pollo", "soja", "vegetal", "vegana", "lentejas", "pescado", "cerdo"], "cantidad": 2, "unidad": "un", "gramos_por_unidad": 80, "como_se_mide": "dos hamburguesas", "alergenos": ["soja"], "nota_alergenos": "Algunas hamburguesas compradas tienen soja. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2251,11 +2251,11 @@
       "popularidad": 2,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2280,11 +2280,11 @@
       "popularidad": 2,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado", "romana", "provenzal"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 40, "unidad": "g", "como_se_mide": "medio plato chico", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 40, "unidad": "g", "como_se_mide": "medio plato chico", "alergenos": ["gluten"]},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2309,10 +2309,10 @@
       "popularidad": 3,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
+        {"nombre": "carne para milanesa", "busqueda": "milanesa de nalga", "excluir": ["rebozada", "congelada", "holis", "ganadera", "rebozado"], "cantidad": 180, "unidad": "g", "como_se_mide": "dos bifes finos", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 60, "unidad": "g", "como_se_mide": "media cebolla", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 30, "unidad": "g", "como_se_mide": "un pedacito", "opcional": true, "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -2343,7 +2343,7 @@
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2372,7 +2372,7 @@
         {"nombre": "roast beef", "busqueda": "roast beef", "cantidad": 180, "unidad": "g", "como_se_mide": "un pedazo de 180 g", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 200, "unidad": "g", "como_se_mide": "una papa grande", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2399,10 +2399,10 @@
       "popularidad": 2,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "lentejas secas", "busqueda": "lentejas", "excluir": ["remojadas", "chocolate"], "cantidad": 80, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2458,9 +2458,9 @@
       "popularidad": 2,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche"], "cantidad": 250, "unidad": "g", "como_se_mide": "una berenjena", "alergenos": []},
+        {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche", "condimentada"], "cantidad": 250, "unidad": "g", "como_se_mide": "una berenjena", "alergenos": []},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 60, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2488,9 +2488,9 @@
       "ingredientes": [
         {"nombre": "zapallito redondo", "busqueda": "zapallito redondo", "cantidad": 300, "unidad": "g", "como_se_mide": "dos zapallitos redondos", "alergenos": []},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 15, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": ["lacteos"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada", "alergenos": ["gluten"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2542,9 +2542,9 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "arvejas", "busqueda": "arvejas", "cantidad": 60, "unidad": "g", "como_se_mide": "un quinto de lata", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -2572,9 +2572,9 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "morrón rojo", "busqueda": "pimiento rojo", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de morrón", "opcional": true, "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
         {"nombre": "orégano", "busqueda": "oregano", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
@@ -2602,7 +2602,7 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
         {"nombre": "brócoli", "busqueda": "brocoli", "cantidad": 120, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
@@ -2631,10 +2631,10 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "muslo de pollo", "busqueda": "muslo", "cantidad": 150, "unidad": "g", "como_se_mide": "medio muslo grande", "alergenos": []},
-        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "cantidad": 40, "unidad": "g", "como_se_mide": "un puñado", "alergenos": ["gluten"]},
+        {"nombre": "fideos mostachol", "busqueda": "fideos mostachol", "excluir": ["huevo"], "cantidad": 40, "unidad": "g", "como_se_mide": "un puñado", "alergenos": ["gluten"]},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
       "pasos": [
@@ -2658,7 +2658,7 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
+        {"nombre": "filet de merluza", "busqueda": "filet de merluza", "excluir": ["rebozado", "rebozada", "empanado", "romana", "provenzal"], "cantidad": 200, "unidad": "g", "como_se_mide": "un filet grande", "alergenos": ["pescado"]},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
         {"nombre": "limón", "busqueda": "limon", "excluir": ["jugo", "exprimido", "sabor"], "cantidad": 30, "unidad": "g", "como_se_mide": "medio limón", "opcional": true, "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
@@ -2684,7 +2684,7 @@
       "popularidad": 3,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "papas pay", "busqueda": "papas pay", "cantidad": 60, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
+        {"nombre": "papas pay", "busqueda": "papas pay", "tambien": ["papas fritas pay"], "cantidad": 60, "unidad": "g", "como_se_mide": "un puñado grande", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "jamón cocido", "busqueda": "jamon cocido", "cantidad": 50, "unidad": "g", "como_se_mide": "tres fetas", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos jamones cocidos tienen proteína de soja o leche. Se marca por las dudas."},
         {"nombre": "arvejas", "busqueda": "arvejas", "cantidad": 40, "unidad": "g", "como_se_mide": "dos cucharadas", "alergenos": []},
@@ -2715,7 +2715,7 @@
         {"nombre": "acelga", "busqueda": "acelga", "cantidad": 150, "unidad": "g", "como_se_mide": "un atado chico", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 2, "unidad": "un", "alergenos": ["huevo"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 40, "unidad": "g", "como_se_mide": "un cuarto de cebolla", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2740,11 +2740,11 @@
       "popularidad": 2,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche"], "cantidad": 200, "unidad": "g", "como_se_mide": "una berenjena chica", "alergenos": []},
+        {"nombre": "berenjena", "busqueda": "berenjena", "excluir": ["escabeche", "condimentada"], "cantidad": 200, "unidad": "g", "como_se_mide": "una berenjena chica", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 50, "unidad": "g", "como_se_mide": "medio plato", "alergenos": ["gluten"]},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 20, "unidad": "ml", "como_se_mide": "dos cucharadas", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2769,10 +2769,10 @@
       "popularidad": 2,
       "guarnicion": "ensalada",
       "ingredientes": [
-        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "tambien": ["atun natural", "lomito atun natural", "lomo atun natural"], "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 150, "unidad": "g", "como_se_mide": "una papa mediana", "alergenos": []},
         {"nombre": "huevo", "busqueda": "huevos", "cantidad": 1, "unidad": "un", "alergenos": ["huevo"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "lechuga", "busqueda": "lechuga", "cantidad": 60, "unidad": "g", "como_se_mide": "tres o cuatro hojas", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2801,7 +2801,7 @@
         {"nombre": "chorizo parrillero", "busqueda": "chorizo parrillero", "cantidad": 0.5, "unidad": "un", "gramos_por_unidad": 100, "como_se_mide": "medio chorizo", "alergenos": ["soja", "lacteos"], "nota_alergenos": "Muchos chorizos tienen proteína de soja o leche. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 50, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 80, "unidad": "g", "como_se_mide": "un cuarto de paquete", "alergenos": []},
         {"nombre": "pimentón dulce", "busqueda": "pimenton", "cantidad": 1, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
@@ -2827,10 +2827,10 @@
       "popularidad": 2,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "polenta instantánea", "busqueda": "polenta", "excluir": ["quesos", "espinaca", "vegetales"], "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "carne picada", "busqueda": "picada", "excluir": ["cerdo", "pollo"], "cantidad": 80, "unidad": "g", "como_se_mide": "un puñado chico", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2855,9 +2855,9 @@
       "popularidad": 1,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "polenta instantánea", "busqueda": "polenta", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
+        {"nombre": "polenta instantánea", "busqueda": "polenta", "excluir": ["quesos", "espinaca", "vegetales"], "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": [], "trazas": ["gluten"]},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 50, "unidad": "g", "como_se_mide": "un cubo de 4 cm", "alergenos": ["lacteos"]},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
       "pasos": [
@@ -2881,7 +2881,7 @@
       "ingredientes": [
         {"nombre": "salchichas", "busqueda": "salchichas", "cantidad": 2, "unidad": "un", "alergenos": ["gluten", "soja", "lacteos"], "nota_alergenos": "Muchas salchichas tienen soja, leche o harina. Se marca por las dudas."},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 250, "unidad": "g", "como_se_mide": "dos papas medianas", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "manteca", "busqueda": "manteca", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharadita", "alergenos": ["lacteos"]},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -2906,8 +2906,8 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "cous cous", "busqueda": "cous cous", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
-        {"nombre": "atún al natural", "busqueda": "atun al natural", "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "atún al natural", "busqueda": "atun al natural", "tambien": ["atun natural", "lomito atun natural", "lomo atun natural"], "cantidad": 80, "unidad": "g", "como_se_mide": "media lata chica", "alergenos": ["pescado"]},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "pepino", "busqueda": "pepino", "cantidad": 60, "unidad": "g", "como_se_mide": "un pedazo de 6 cm", "alergenos": []},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2933,8 +2933,8 @@
       "guarnicion": "ninguna",
       "ingredientes": [
         {"nombre": "cous cous", "busqueda": "cous cous", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso", "alergenos": ["gluten"]},
-        {"nombre": "choclo en granos", "busqueda": "choclo", "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
-        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
+        {"nombre": "choclo en granos", "busqueda": "choclo", "tambien": ["granos de choclo"], "excluir": ["crema", "cremoso"], "cantidad": 50, "unidad": "g", "como_se_mide": "tres cucharadas", "alergenos": []},
+        {"nombre": "tomate", "busqueda": "tomate", "excluir": ["pure", "triturado", "extracto", "salsa", "perita", "cubeteado", "pelado", "lata", "condimentado", "secos"], "cantidad": 120, "unidad": "g", "como_se_mide": "un tomate chico", "alergenos": []},
         {"nombre": "queso cremoso", "busqueda": "queso cremoso", "cantidad": 40, "unidad": "g", "como_se_mide": "un cubo de 3 cm", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 15, "unidad": "ml", "como_se_mide": "una cucharada y media", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2959,10 +2959,10 @@
       "popularidad": 2,
       "guarnicion": "ninguna",
       "ingredientes": [
-        {"nombre": "zapallo anco", "busqueda": "zapallo anco", "cantidad": 250, "unidad": "g", "como_se_mide": "un cuarto de calabaza", "alergenos": []},
+        {"nombre": "zapallo anco", "busqueda": "zapallo anco", "tambien": ["anco"], "cantidad": 250, "unidad": "g", "como_se_mide": "un cuarto de calabaza", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "queso rallado", "busqueda": "queso rallado", "cantidad": 10, "unidad": "g", "como_se_mide": "una cucharada y media", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
@@ -2990,8 +2990,8 @@
         {"nombre": "zapallito", "busqueda": "zapallito", "cantidad": 150, "unidad": "g", "como_se_mide": "un zapallito y medio", "alergenos": []},
         {"nombre": "zanahoria", "busqueda": "zanahoria x kg", "cantidad": 60, "unidad": "g", "como_se_mide": "media zanahoria", "alergenos": []},
         {"nombre": "papa", "busqueda": "papa negra", "cantidad": 100, "unidad": "g", "como_se_mide": "una papa chica", "alergenos": []},
-        {"nombre": "cebolla", "busqueda": "cebolla", "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
-        {"nombre": "leche", "busqueda": "leche entera", "excluir": ["polvo"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
+        {"nombre": "cebolla", "busqueda": "cebolla", "excluir": ["deshidratada", "congelada"], "cantidad": 50, "unidad": "g", "como_se_mide": "media cebolla chica", "alergenos": []},
+        {"nombre": "leche", "busqueda": "leche entera", "tambien": ["leche entera", "leche clasica"], "excluir": ["polvo", "descremada", "liviana", "condensada", "fermentada", "chocolatada"], "cantidad": 50, "unidad": "ml", "como_se_mide": "un chorrito", "alergenos": ["lacteos"]},
         {"nombre": "aceite de girasol", "busqueda": "aceite de girasol", "cantidad": 10, "unidad": "ml", "como_se_mide": "una cucharada", "alergenos": [], "basico": true},
         {"nombre": "sal", "busqueda": "sal fina", "cantidad": 2, "unidad": "g", "como_se_mide": "una pizca", "alergenos": [], "basico": true}
       ],
@@ -3015,8 +3015,8 @@
       "popularidad": 2,
       "guarnicion": "arroz",
       "ingredientes": [
-        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
-        {"nombre": "pan rallado", "busqueda": "pan rallado", "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
+        {"nombre": "suprema de pollo", "busqueda": "suprema de pollo", "tambien": ["suprema congelada"], "excluir": ["rebozada", "rebozado", "milanesa", "granja"], "cantidad": 150, "unidad": "g", "como_se_mide": "una suprema chica", "alergenos": []},
+        {"nombre": "pan rallado", "busqueda": "pan rallado", "excluir": ["ajo"], "cantidad": 20, "unidad": "g", "como_se_mide": "dos cucharadas y media", "alergenos": ["gluten"]},
         {"nombre": "ajo", "busqueda": "ajo", "excluir": ["deshidratado", "granulado", "polvo", "triturado"], "cantidad": 3, "unidad": "g", "gramos_por_unidad": 40, "como_se_mide": "medio diente", "alergenos": []},
         {"nombre": "puré de tomate", "busqueda": "pure de tomate", "cantidad": 130, "unidad": "g", "como_se_mide": "medio paquete chico", "alergenos": []},
         {"nombre": "arroz", "busqueda": "arroz largo fino", "cantidad": 70, "unidad": "g", "como_se_mide": "medio vaso chico", "alergenos": []},
