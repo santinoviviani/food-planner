@@ -322,7 +322,26 @@ class TestAsistenteGemini(unittest.TestCase):
     PEDIDO = {"ingredientes": [{"nombre": "papa"}], "electrodomesticos": ["hornalla"], "comidas": ["cena"]}
 
     def gemini(self, abrir):
-        return AsistenteGemini("clave-de-prueba", "gemini-4-hydrogen", abrir=abrir)
+        self.esperas = []
+        return AsistenteGemini("clave-de-prueba", "gemini-4-hydrogen", abrir=abrir, esperar=self.esperas.append)
+
+    def test_si_esta_saturado_reintenta(self):
+        falla = AbrirFalso({"error": {"code": 503, "status": "UNAVAILABLE"}}, 503)
+        anda = AbrirFalso(respuesta_gemini('{"recetas": [{"nombre": "Tortilla"}]}'))
+        turnos = [falla, falla, anda]
+        recetas = self.gemini(lambda *a, **k: turnos.pop(0)(*a, **k)).proponer_recetas(self.PEDIDO)
+        self.assertEqual(recetas, [{"nombre": "Tortilla"}])
+        self.assertEqual(self.esperas, [2, 5])
+
+    def test_si_sigue_saturado_avisa_y_el_limite_no_se_reintenta(self):
+        saturado = AbrirFalso({"error": {"code": 503}}, 503)
+        with self.assertRaisesRegex(ErrorIA, "saturado"):
+            self.gemini(saturado).proponer_recetas(self.PEDIDO)
+        self.assertEqual((len(saturado.pedidos), self.esperas), (4, [2, 5, 10]))
+        limite = AbrirFalso({"error": {"code": 429, "status": "RESOURCE_EXHAUSTED"}}, 429)
+        with self.assertRaises(LimiteIA):
+            self.gemini(limite).proponer_recetas(self.PEDIDO)
+        self.assertEqual((len(limite.pedidos), self.esperas), (1, []))
 
     def test_pide_json_con_esquema_y_lee_la_respuesta(self):
         abrir = AbrirFalso(respuesta_gemini('{"recetas": [{"nombre": "Tortilla"}]}'))

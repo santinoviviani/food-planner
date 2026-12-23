@@ -15,6 +15,7 @@ La IA nunca decide sola lo que importa:
 import copy
 import json
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -122,8 +123,14 @@ class AsistenteGemini(Asistente):
     proveedor = "gemini"
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 
-    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["gemini"], abrir=urllib.request.urlopen, segundos=120):
+    # En el nivel gratuito es común que el modelo esté saturado un momento: se reintenta con estas esperas.
+    ESPERAS = (2, 5, 10)
+    SATURADO = {500, 502, 503, 504}
+
+    def __init__(self, clave, modelo=MODELOS_POR_DEFECTO["gemini"], abrir=urllib.request.urlopen, segundos=120,
+                 esperar=time.sleep):
         self._clave, self.modelo, self._abrir, self._segundos = clave, modelo, abrir, segundos
+        self._esperar = esperar
 
     def _json(self, sistema, pedido, esquema):
         cuerpo = {
@@ -136,14 +143,18 @@ class AsistenteGemini(Asistente):
             self.URL.format(modelo=urllib.parse.quote(self.modelo, safe="")),
             data=json.dumps(cuerpo).encode("utf-8"), method="POST",
             headers={"Content-Type": "application/json", "x-goog-api-key": self._clave})
-        try:
-            with self._abrir(pedido_http, timeout=self._segundos) as respuesta:
-                datos = _leer_json(respuesta.read().decode("utf-8"), "Gemini")
-        except urllib.error.HTTPError as error:
-            raise _error_gemini(error, self.modelo) from None
-        except (urllib.error.URLError, TimeoutError, OSError):
-            raise ErrorIA("no pudimos conectarnos con Gemini. ¿Hay internet?") from None
-        return _texto_gemini(datos)
+        for espera in (*self.ESPERAS, None):
+            try:
+                with self._abrir(pedido_http, timeout=self._segundos) as respuesta:
+                    datos = _leer_json(respuesta.read().decode("utf-8"), "Gemini")
+                return _texto_gemini(datos)
+            except urllib.error.HTTPError as error:
+                if error.code not in self.SATURADO or espera is None:
+                    raise _error_gemini(error, self.modelo) from None
+                error.close()
+            except (urllib.error.URLError, TimeoutError, OSError):
+                raise ErrorIA("no pudimos conectarnos con Gemini. ¿Hay internet?") from None
+            self._esperar(espera)
 
 
 def _error_gemini(error, modelo):
@@ -165,6 +176,8 @@ def _error_gemini(error, modelo):
     if error.code == 404 or estado == "NOT_FOUND":
         return ErrorIA(f"Gemini no tiene el modelo \"{modelo}\" o no está en el nivel gratuito (revisá \"modelo\" "
                        f"en config_local.json).")
+    if error.code == 503:
+        return ErrorIA("Gemini está saturado en este momento. Probá de nuevo en unos minutos.")
     if error.code >= 500:
         return ErrorIA(f"Gemini tuvo un error ({error.code}). Probá de nuevo en un rato.")
     return ErrorIA(f"Gemini respondió con un error ({error.code}).")

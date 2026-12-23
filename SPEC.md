@@ -123,7 +123,7 @@ Estado: terminada (15/12/2026). Se probó el caso de "Cómo sé que la versión 
 - Lista del nutricionista (versión 2, parte 2) y precios de carnicería y verdulería (versión 2, parte 3).
 
 ## Versión 2
-Estado: diseño cerrado. Parte 1 programada, con tests (el 15/12/2026 se cambió el proveedor a Gemini); falta probarla con una clave real. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
+Estado: diseño cerrado. Parte 1 programada, con tests (el 15/12/2026 se cambió el proveedor a Gemini); probada con una clave real el 23/12/2026: con `gemini-3.5-flash-lite` las recetas de la IA entraron al plan y cumplieron los filtros y el presupuesto; con `gemini-4-hydrogen` anduvo reescribir un reemplazo, pero al pedir recetas estuvo siempre saturado. Falta decidir qué hacer cuando el modelo por defecto está saturado. Se hace en este orden, una parte a la vez, y cada parte se da por terminada con su prueba antes de empezar la siguiente. Las preguntas marcadas con **Decidido** las contestó el usuario el 15/12/2026: aceptó todas las propuestas.
 
 ### Parte 1: IA (Gemini por defecto, con su nivel gratuito)
 - Para qué se usa:
@@ -137,6 +137,7 @@ Estado: diseño cerrado. Parte 1 programada, con tests (el 15/12/2026 se cambió
   - Los alérgenos no los decide la IA: cada ingrediente de una receta de la IA tiene que ser uno de los que ya están en la base (con sus alérgenos marcados a lo seguro y su término de búsqueda). Si la IA usa un ingrediente que no existe en la base, la receta se descarta.
   - En el menú y en la receta se marcan como "receta propuesta por la IA".
 - Si no hay clave, se llega al límite gratuito o la IA no responde, la app sigue andando sin IA: el plan se arma solo con las recetas de la base y se avisa por qué. Si falla al reescribir un reemplazo, queda el "donde diga X, usá Y" y la receta lo avisa. Cuando se llega al límite no se guarda nada, así que cuando se renueva se vuelve a probar.
+- Si Gemini está saturado (error 500, 502, 503 o 504, algo común en el nivel gratuito), la app reintenta hasta 3 veces más, esperando 2, 5 y 10 segundos. Si sigue fallando, arma el plan sin IA y avisa. El límite gratuito (429) no se reintenta.
 - La clave va en `config_local.json`, que nunca se sube (está en `.gitignore`). En el repo está `config_local.example.json` con los campos vacíos.
 - **Proveedor (decidido el 15/12/2026, reemplaza lo anterior):** el usuario no va a pagar una API.
   - Por defecto se usa Gemini con el nivel gratuito de Google AI Studio (sin tarjeta), con la clave en `gemini_api_key`.
