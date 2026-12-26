@@ -4,7 +4,7 @@ App web que arma la semana de comidas a partir de un presupuesto: qué comprar y
 
 Pensada para gente que recién empieza a vivir sola o que no sabe por dónde arrancar con las compras y la cocina.
 
-Estado: versión 1 terminada. Versión 2 en curso: la parte 1 (IA con Gemini, gratis) está programada y falta probarla con una clave real. El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
+Estado: versión 1 terminada. Versión 2 en curso: la parte 1 (IA con Gemini, gratis) está terminada y probada con una clave real. El detalle de qué hace y cómo decide está en [SPEC.md](SPEC.md).
 
 ## Qué hace
 
